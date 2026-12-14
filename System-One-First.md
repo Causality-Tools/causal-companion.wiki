@@ -61,8 +61,8 @@ in this order.
 | The Wiki | Code, then the chat model | Code writes the pages, places links and events in chapters and builds the index; the chat model writes each changed chapter's digest and page overviews |
 
 A map the app starts on its own reads what is new or changed and skips categories, focus, joining and the
-step across projects. With System One first off, a map reads every part with the chat model and skips the
-same four steps.
+step across projects. With System One first off, a map reads every part with the chat model and skips
+categories, focus and joining.
 
 ## In an ask, step by step
 

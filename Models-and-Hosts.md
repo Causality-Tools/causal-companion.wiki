@@ -57,9 +57,10 @@ Every host joins one pool, and every model is measured on its host, never truste
 | **Thinking**, and the effort levels its server takes | Whether thinking is on, by role |
 | **Speed**: time to the first token, then tokens a second | Which role it can serve, and every time estimate |
 | **Structured outputs**: the harness's own schemas, filled from short passages | Whether its answers keep their meaning under a schema |
-| **Tool calls**: one call with one tool offered | Whether it calls tools natively |
+| **Tool calls**: one call with one tool offered, on an Ollama host that declares tools; other servers are not measured, and no step uses them there | Whether it calls tools natively |
 | **Context**: what the server declares, held at 32,768 tokens until usable context is measured at depth (`assumption`) | The most it is asked to read at once; past it, reading is in parts |
 | **Parallel slots**: calls at once, at rising levels, while each level still gains | How many calls the host is given at once |
+| **Writing**: a short passage rewritten as a three-paragraph report, measured last | Whether it may draft documents (the drafter role) |
 
 The harness asks for a **role**, never a model by name:
 

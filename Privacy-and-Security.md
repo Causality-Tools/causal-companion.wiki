@@ -48,9 +48,10 @@ or mistaken agent, a lost or copied disk, and a compromised dependency.
 - **Every model call goes through the gateway** to a configured host, by exact host and port, and only to a host
   the project's level allows.
 - **A chat model is pulled by the person's own host**, on their yes, with its size and licence shown first.
-- **A decision model passes a gate before it is used**: its publisher and licence confirmed, every file pinned by
-  digest (never a moving tag), run offline on made-up text first, and shown to give the same answers as the maker's
-  reference before it reads any project.
+- **Only listed decision models fill a decision role**: those in `crates/models/decision-models.json`, each with
+  its maker and licence. The team's rule before a model is listed, a process and not code: its publisher and
+  licence confirmed, run offline on made-up text first, and shown to give the same answers as the maker's
+  reference.
 
 ## Shared and Private projects
 

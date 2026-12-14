@@ -60,7 +60,7 @@ A checked answer never rests on the person's work in progress: their Working Doc
 - **A gap is marked, not filled.** Where a draft needs something the files do not hold, the writer puts `[missing: what is needed]` at that place, and the window highlights it. Nothing is invented to fill it.
 - **What it drew on** is listed under every result: the documents and passages used, each opening at the place used.
 - **Done means the work is there to see**: the text written, any changes suggested to the open document with why, and the files changed, each with what changed and Undo on the step list.
-- **No lesson** is learned from an unchecked kind, and it cannot be improved by the improve pass, since both measure supported claims ([Asking](Asking#learning)).
+- **Lessons and the improve pass measure supported claims**, so neither is meant for an unchecked kind (`assumption`: not checked in code) ([Asking](Asking#learning)).
 - **Proposed, not built: "Check sources"**, which the person could ask on a draft or a transformed file. It would look for each sentence that states a fact in the project's sources, as the support check does, and mark it in the margin, never taking words out of the file (`assumption`).
 
 ## Drafts, edits and the open file

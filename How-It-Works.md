@@ -107,7 +107,7 @@ Each page says what of it is built.
 
 - **One setting turns it off** for every project: **System One first**, in Settings under Harness, or
   `harness system-one first off`. A map then reads every part with the chat model and skips the folder's own
-  categories, links by decision, joining and the step across projects; a question takes its slower paths. Nothing is lost from the
+  categories, links by decision and joining; a question takes its slower paths. Nothing is lost from the
   sources or the map.
 - **A decision service that stops answering** pauses a map's step: nothing goes to the chat model in its place,
   and what is unread waits. In an ask, each use takes its slower path, and the step says so.
