@@ -127,7 +127,7 @@ The architecture decisions in force, by area and by number, each in a sentence o
 - **ADR 0112 · The app's own tailnet connection is in every build**, the app's and `harness`'s, before its live check; nothing starts until the person joins, and the Private warning stays. Amends 0068.
 - **ADR 0117 · The window is guarded in proportion**: no text from content ever runs as script (the script policy and Trusted Types are kept); libraries may inject their own styles. Amends 0044, 0080 and 0115.
 - **ADR 0124 · A file the task names is changed with no ask**; any other change to files asks once, in the takeover, showing what changes; every change is shown under the answer. Amends 0033 and 0108; amended by 0132.
-- **ADR 0132 · Only the person's own words grant a change to a file with no ask.** Code gives that yes only when the task, in the person's words, names exactly one file and ties a change to it in the same clause, with no negation; System One may withhold it, never give it; anything else asks, and deleting always asks. The directive v2.3's "a classifier may suggest intent, never grant authority". Amends 0124; the code matches once S402 is built.
+- **ADR 0132 · Only the person's own words grant a change to a file with no ask.** Code gives that yes only when the task, in the person's words, names exactly one file and ties a change to it in the same clause, with no negation; System One may withhold it, never give it; anything else asks, and deleting always asks. The directive v2.3's "a classifier may suggest intent, never grant authority". Amends 0124; built by S402.
 
 ## Delivery
 

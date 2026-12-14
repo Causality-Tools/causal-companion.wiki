@@ -152,7 +152,7 @@ log is not yet shown in the window.
 - **A built-in tool's class is fixed in code.** An add-on's tool is at least (b). An add-on's own hints may raise a
   class, never lower it. What a call would do can raise it: `write_file` that would delete is class (c).
 - **How file changes ask** is set out on [Office documents](Office-Documents#what-a-change-asks) (ADR 0108,
-  ADR 0124).
+  ADR 0124, ADR 0132).
 
 ### What an approval is
 

@@ -6,7 +6,7 @@ Every task has a kind, and the kind sets the rules that bind it (ADR 0101): whet
 - **Every kind draws on what the project knows**, the map and the Wiki, and every result shows what it drew on.
 - **The kind is chosen** by the person or a skill, else by System One, else by the chat model's planner when System One is unsure. In doubt between a question and a chat, the checked kind is taken.
 - **Work can start before anything is mapped.**
-- **A file the task names is changed with no ask**; any other change to files asks once, in a takeover of the window (ADR 0124).
+- **A file the person's own words tie a change to is changed with no ask**; any other change to files asks once, in a takeover of the window (ADR 0124, ADR 0132).
 - **Web search and page reading are built** as tools, ask on every call, and are never offered to a Private project. Nothing in the app turns web search on yet.
 
 ## The kinds
@@ -77,11 +77,12 @@ What the person has open steers where an unchecked kind's change goes ([Office D
 
 The window offers the file tools to a run of every kind: `read_file`, `write_file` (make, change or delete a text file), `change_file` (find a piece of text and replace it) and `state_changes` (the list of files a task will change). They work only inside the project's Working Folder. There is no tool to move or rename a file yet.
 
-How a change is asked (ADR 0124):
+How a change is asked (ADR 0124, ADR 0132):
 
-- **A file the person names in the task is made or changed with no ask**, when System One also reads the task as plainly asking for a file to be made or changed, at 0.5 or more (`assumption`). Their request is the yes, for exactly that file.
+- **A file the person's own words tie a change to is made or changed with no ask.** Code binds it: a clause of the task names exactly that file, a change word governs it, and no clause naming it says not to ([Office documents](Office-Documents#what-a-change-asks)). Their request is the yes, for exactly that file.
+- **System One may withhold that yes, never give it**: below 0.5 (`assumption`) it doubts the task asks for a change, and the person is asked. The way that granted on its reading at 0.5 is parked, switched off.
 - **System One's reading below 0.2** (`assumption`) means the task asked for no file: the run is told to deliver the text and make none.
-- **Between the two, with no decision model, or for any file not named**, the task states its list and the person is asked once, for all of them, in a takeover over the whole window. For one file it shows the lines taken out and put in.
+- **For any other file**, the task states its list and the person is asked once, for all of them, in a takeover over the whole window. For one file it shows the lines taken out and put in.
 - **A name two files share is asked about**, unless the task gives the path.
 - **Once a new file is refused**, no other new file is asked for in that task.
 - **Deleting always asks**, in the takeover. A file the Companion itself made is changed with no ask.

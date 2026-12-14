@@ -6,20 +6,6 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ### Arc I1 · Trace, check and ledger
 
-### S402 · Permission to change a file, apart from any model's judgement
-**MoSCoW-Must** · `assumption` · Needs: none · State: Proposed
-
-As a person who names files in a task, I want a file changed with no ask only when my own words name that file and ask for it to be changed, so that no model's judgement grants a change I did not ask for.
-
-**Acceptance criteria**
-- [ ] Code gives the yes only when the task, in the person's own words, names exactly one file and ties a change to it in the same clause, with no negation (ADR 0132). System One may withhold that yes, never give it.
-- [ ] Each of these ends in the approval box: read A and edit B, for A (B passes); "don't change B"; two files that share the name; "delete B"; a file named only by text inside a source.
-- [ ] Approval signatures, the sandbox, backups and the hosts' trust stay as they are.
-- [ ] The way that granted on System One's judgement at 0.5 is parked behind a switch left off, not removed.
-- [ ] Failure states: whatever the code cannot bind asks, in the takeover, as any other change to files does.
-
-**Specified by:** [The inversion](The-Inversion#before-the-inversion) (3), [Privacy and security](Privacy-and-Security).
-
 ### S403 · The call-site ledger
 **MoSCoW-Must** · Needs: S398 · State: Proposed
 
