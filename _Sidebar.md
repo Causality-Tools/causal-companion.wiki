@@ -35,4 +35,5 @@
 - [Open stories, E01 to E08](Open-Stories)
 - [Open stories, E09 to E14](Open-Stories-2)
 - [Open stories, E15 to E26](Open-Stories-3)
+- [Open stories, E28](Open-Stories-4)
 - [Decisions](Decisions)

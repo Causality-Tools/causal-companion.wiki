@@ -1,4 +1,4 @@
-Every backlog story that is Proposed or Active, grouped by epic in backlog order, with its user story and its acceptance criteria as written. A ticked criterion is met; an unticked one is still to do. This page holds E09 to E14; [Open Stories](Open-Stories) holds E01 to E08 and [Open Stories 3](Open-Stories-3) holds E15 to E26.
+Every backlog story that is Proposed or Active, grouped by epic in backlog order, with its user story and its acceptance criteria as written. A ticked criterion is met; an unticked one is still to do. This page holds E09 to E14; [Open Stories](Open-Stories) holds E01 to E08 [Open Stories 3](Open-Stories-3) holds E15 to E26 and [Open Stories 4](Open-Stories-4) holds E28.
 
 Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet validated, the stories it needs, and its state. How the backlog works, the epics and what built stories still owe are on [Backlog](Backlog); open decisions a story cites, such as O9, are on [Decisions](Decisions#open-decisions).
 
