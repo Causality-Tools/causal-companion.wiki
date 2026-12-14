@@ -11,18 +11,21 @@ This wiki describes the product as it stands, says what is built and what is pro
 
 ## How it decides
 
-Every step goes to the lowest tier that can do it ([System One first](System-One-First)):
+A System One-first causal harness, supported by a generative model ([System One first](System-One-First)):
 
-1. **Code**, when the answer follows from rules.
-2. **System One**, a decision model (Decider v1.3, 27B), for every bounded decision: yes or no, a probability, a label, a choice among listed items.
-3. **The chat model** (Qwen 4 in the team's setup), only for generative work and complex thinking: writing, summarising, extracting, planning.
+1. **System Zero executes**: code, for everything rules, look-ups, permissions and checks can do.
+2. **System One directs**: a decision model (Decider v1.3, 27B) selects, ranks, classifies, judges evidence and
+   chooses the agent's next step.
+3. **The causal graph remembers**: evidence, causal assertions, entities and open gaps, kept outside the prompts.
+4. **System Two invents**: the chat model (Qwen 4 in the team's setup), called as a specialist for genuinely new
+   reasoning, missing categories, complex plans and prose, then handing control back.
 
 ## Status
 
-Causal Companion is in development and not yet released. It is built for one person's desktop: there are no accounts, roles or servers to run ([Privacy and security](Privacy-and-Security)).
+Causal Companion is in development and not yet released. An external review (14 December 2026) found its main paths still generative-first; the work now is [the inversion](The-Inversion) that puts System One in charge of them. It is built for one person's desktop: there are no accounts, roles or servers to run ([Privacy and security](Privacy-and-Security)).
 
 ## Start here
 
 - New to it: [Goals](Goals), [How it works](How-It-Works), [Glossary](Glossary).
-- How it uses its models: [System One first](System-One-First), [Models and hosts](Models-and-Hosts).
+- How it uses its models: [System One first](System-One-First), [The inversion](The-Inversion), [Models and hosts](Models-and-Hosts).
 - Building it: [Architecture](Architecture), [How we work](How-We-Work), [Backlog](Backlog), [Decisions](Decisions).

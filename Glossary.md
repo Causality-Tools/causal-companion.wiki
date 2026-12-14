@@ -146,7 +146,12 @@ read, which models answered.
 **Role**: A job the chat model is given: planner and answerer, part reader, extractor, summariser, checker,
 drafter. The harness asks for a role, never a model by name.
 
-**The chat model**: The model for open-ended work and prose; Qwen 4 in the team's setup.
+**The chat model**: The model for open-ended work and prose; Qwen 4 in the team's setup. In the four roles it
+is **System Two**, which invents: a specialist called for genuinely new reasoning, missing categories, complex
+plans and prose, which hands control back after a bounded piece of work ([System One first](System-One-First)).
+
+**System Zero**: Code, in the four roles: it executes rules, look-ups, candidates, permissions, tools, evidence
+checks and limits, and no model is used where it suffices.
 
 **System One**: The decision tier, between code and the chat model: a decision model answers bounded questions
 about a text in one pass, with probabilities, and writes nothing ([System One first](System-One-First)).
@@ -157,6 +162,18 @@ about a text in one pass, with probabilities, and writes nothing ([System One fi
 
 **Line**: The probability a decision must reach before it acts. Every line is fixed in code and tagged
 `assumption` until measured.
+
+**The inversion**: The work that moves the thinking the chat model does today on the main paths to code and
+System One, removing the replaced calls rather than adding a decision beside them ([The inversion](The-Inversion)).
+
+**Admissible action**: A next step code can run, with its arguments bound, offered to System One after each
+observation; System One chooses among them, and the chat model may only propose new ones.
+
+**Call-site ledger**: The list of every place the chat model is called, each with its reason, its replacement
+and the normal path it should take.
+
+**Path test**: A functional test that asserts which model role was called, in what order and why, often with a
+chat model that refuses every call, so a call that should have gone fails the test even when the answer is right.
 
 **Slower path**: What a use does when System One is unsure, says "unknown" or does not answer: a closer read,
 the chat model, or the person.

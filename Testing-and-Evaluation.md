@@ -5,7 +5,7 @@ This page covers how Causal Companion is checked: the gate and the tests that ho
 - **Two kinds of check.** Tests prove the rules hold, with no model and no network. Evals measure results on real local models; they are runs of `harness eval`, never tests, and never part of the gate.
 - **A story runs the tests it adds or changes. The gate runs once, at the end of an arc** (ADR 0128).
 - **Evaluation is by kind of task** (ADR 0101). A checked kind is scored on supported claims against an answer key. An unchecked kind's measure is not built.
-- **Build, look, then measure.** The app is looked at as each arc lands. Reviews and measurements wait until the office harness works (ADR 0088, ADR 0109), and System One first is measured whole in its last arc (ADR 0125, ADR 0130).
+- **Build, look, then measure.** The app is looked at as each arc lands. Reviews and measurements wait until the office harness works (ADR 0088, ADR 0109). The inversion is proven by path tests ([below](#path-tests)); benchmarks and calibration come after them.
 - **An answer-quality change is judged on three asks**, reported as a spread, never on one ask.
 - **Measure on the setup people run**, and never clear the response cache before tests, evals or live runs.
 
@@ -41,6 +41,19 @@ The gate needs `cargo-deny` and `cargo-vet` installed, and `npm ci` run in `apps
 ### Per story
 
 `cargo check`, then `cargo test -p <crate> <filter>` for the tests the story adds or changes, and `npm run --silent check` in `apps/ui` when the window changes. Never a whole crate's tests or the workspace's per story. A story that changes words the tests assert greps every crate's tests for the old words.
+
+## Path tests
+
+The inversion is proven by functional tests of the execution path, F01 to F20
+([The inversion](The-Inversion#functional-acceptance)), not by benchmarks.
+
+- **A recording model adapter**, or the existing mock and replay, asserts each call's order, role and purpose.
+- **A chat model that refuses every call** stands in where none should be needed: known-domain mapping, answers
+  the graph holds, supported atomic claims, ordinary multi-hop look-ups. A call that should have gone fails the
+  test even when the answer is right; an expected escalation allows only that call.
+- **A fresh fixture folder**, never a cleared cache, where a saved reply could hide a dependency.
+- **The normal defaults**, as the `harness` command and the window run them, never a path only tests use. Each
+  scenario runs once; one live smoke test on the approved hosts checks the wiring.
 
 ## The tests that hold the rules
 

@@ -2,7 +2,7 @@ The architecture decisions in force, by area and by number, each in a sentence o
 
 ## How to read this
 
-- **ADR 0043 onward set the current direction.** ADR 0100 to 0109 set what the product is; ADR 0125 sets how it works: code first, then System One, then the chat model.
+- **ADR 0043 onward set the current direction.** ADR 0100 to 0109 set what the product is; ADR 0125 sets how it works: code first, then System One, then the chat model, made binding as an inversion by the directive of 14 December 2026.
 - **ADR 0001 to 0042 come from the earlier design this product grew out of.** Those still true are listed here; where one names a detail of that design (Node, a hosted provider), the later ADR wins.
 - **Superseded ADRs are left out.** Where an ADR in force supersedes or amends another, its line says so. Where two disagree, the later wins.
 - **Every ADR is open to review** when circumstances change. A change lands as a new ADR that supersedes or amends the old one, which is never edited to say something new.
@@ -22,10 +22,11 @@ The architecture decisions in force, by area and by number, each in a sentence o
 - **ADR 0081 · Every model call is answered once from a response cache**, kept 60 days by default and clearable; an evaluation re-samples only the roles it tests. Amends 0023; amended by 0082 and 0131.
 - **ADR 0082 · Saved replies are shared across projects, except a Private project's.** Saved replies and embeddings sit in their own encrypted file, each entry knowing the projects that used it; a Private project keeps its own in its file. Amends 0081.
 - **ADR 0086 · The model is told its budget once, in fixed words, and warned once near its end.** The time never goes into a prompt, so a run replays from the response cache.
-- **ADR 0125 · System One first.** Each step goes to the lowest tier that can do it: code; else System One (Decider v1.3, 27B) for every bounded decision; else the chat model for open-ended work and prose. A decision model only chooses among what code offers, acts on a provisional line with "unknown" as an answer, and is calibrated at the end; new weights wait behind the product owner's gate; no cloud fallback. Supersedes 0069; amends 0045, 0054, 0055 and 0109; amended by 0129 and 0130.
+- **ADR 0125 · System One first.** Each step goes to the lowest tier that can do it: code; else System One (Decider v1.3, 27B) for every bounded decision; else the chat model for open-ended work and prose. A decision model only chooses among what code offers, acts on a provisional line with "unknown" as an answer, and is calibrated at the end; new weights wait behind the product owner's gate; no cloud fallback. Supersedes 0069; amends 0045, 0054, 0055 and 0109; amended by 0129 and 0130; amended by the directive v2.3.
 - **ADR 0129 · Decider v1.3 is served on the chat model's hosts**, with first claim on them. The app runs on the person's computer, sets decision and chat roles independently, and never starts, stops or changes what a host serves. A decision service that stops answering pauses the step; it is never replaced unseen by the chat model. Amends 0125.
 - **ADR 0130 · System One first's last arc makes the results better from where they stand.** It measures on made-up folders with the models served (Decider v1.3 and Qwen 4), keeps a change when the same folders read better, and compares nothing older. Amends 0125.
 - **ADR 0131 · A saved reply is found by the request and the model alone**: the request as sent, the model with its digest and quantisation, the kind of call and the cache's version. Amends 0081.
+- **The System One first directive, v2.3 (14 December 2026) · An inversion, not an addition.** System Zero (code) executes, System One directs, the causal graph remembers, System Two (the chat model) invents only where its capability is needed. Replaced generative calls leave the normal path; routine ingestion, simple graph answers and routine claim checks need no chat model; System One judges whether evidence is enough before any writing; bounded `Defer` becomes the reader's normal profile once coverage is tested; no silent chat fallback and no hidden planner. Judged by functional path tests (F01 to F20), with benchmarks after. Amends 0125 and 0126; where an earlier wording disagrees, the directive wins ([System One first](System-One-First), [The inversion](The-Inversion)).
 
 ## Knowledge and the map
 
@@ -45,7 +46,7 @@ The architecture decisions in force, by area and by number, each in a sentence o
 - **ADR 0121 · The Wiki is a folder of Markdown files**, the truth; the project's file keeps only an index of it, rebuilt at any time. Amends 0105; amended by 0122.
 - **ADR 0122 · The Wiki is the folder named `wiki` in the Working Folder**, started with every project; one already there is taken over; a link named `wiki` is another source, followed one level. Amends 0121.
 - **ADR 0123 · A page the person wrote in the Wiki's folder is evidence**: mapped and cited like any document. A page the app writes never is, and `Backups` folders are never mapped. Amends 0105.
-- **ADR 0126 · A folder is read in levels, by priority**: structure (code indexes everything), skim (System One), focus (System One with code) and deep (the chat model). The skim orders and defers and sets nothing aside for good; coverage has floors; a span comes only from the source's own text. Amends 0063 and 0065.
+- **ADR 0126 · A folder is read in levels, by priority**: structure (code indexes everything), skim (System One), focus (System One with code) and deep (the chat model). The skim orders and defers and sets nothing aside for good; coverage has floors; a span comes only from the source's own text. Amends 0063 and 0065; amended by the directive v2.3.
 - **ADR 0127 · Relation categories grow with the folder**: proposed by the chat model, checked in code, versioned per project. A link is a proposal before it is committed, and cause is never inferred along a path. Amends 0003.
 
 ## Answers and runs
@@ -158,8 +159,8 @@ Each closes as an ADR or a story.
 - **O15 · Whether the decision model's hosts keep room to spare** beside the chat model under a map's load (`assumption` until seen).
 - **O16 · Which category additions may stand as provisional without the person, and the growth budget**, before a real project is classified with a grown ontology (S365).
 - **O18 · Whether the decision interface and the reader become services of their own**: when a second product needs them; Rust interfaces in this workspace until then.
-- **Whether System One clears facts in the fact check**, once Decider v1.3 is measured on labelled facts.
-- **Whether the skim puts low-scoring parts off by default.**
+- **Whether the final benchmark compares a pinned earlier build.** The directive's last step compares "the pinned old baseline and the new build" once the inversion is complete; ADR 0130 compares nothing older. The directive is the later word: decided before the final benchmark.
+- **Whether functional path tests count as the three asks an answer-quality change gets** (ADR 0130's rule): the directive runs each scenario once, as a test of the path, and leaves quality to the final benchmark.
 Open questions from the epics:
 
 - Whether a hidden window may pause its page (S004).

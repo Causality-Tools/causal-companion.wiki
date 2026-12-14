@@ -7,6 +7,7 @@
 
 **Decision tiers**
 - [System One first](System-One-First)
+- [The inversion](The-Inversion)
 - [Models and hosts](Models-and-Hosts)
 
 **Knowledge**
@@ -29,6 +30,7 @@
 - [Architecture](Architecture)
 - [Testing and evaluation](Testing-and-Evaluation)
 - [How we work](How-We-Work)
+- [Standing instructions](Standing-Instructions)
 - [Backlog](Backlog)
 - [Open stories, E01 to E08](Open-Stories)
 - [Open stories, E09 to E14](Open-Stories-2)

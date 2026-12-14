@@ -1,30 +1,62 @@
-Every step in Causal Companion goes to the lowest tier that can do it: code, then System One, then the chat
-model (ADR 0125). This page states the rule, shows which tier does each step of a map and an ask today, and
-says plainly where the rule holds, where it does not yet, and what is proposed.
+Causal Companion is a **System One-first causal harness, supported by a generative model**. It is not a
+generative-first harness made quicker by a decision model. This is committed, not an experiment whose adoption
+waits on a benchmark (ADR 0125, and the directive of 14 December 2026, v2.3). This page states the rule, shows
+where the code falls short of it today, and says how the work will be judged. The work itself is on
+[The inversion](The-Inversion).
+
+## Where things stand
+
+- **The code does not yet meet the rule.** An external review of the code (directive v2.3, 14 December 2026)
+  found that System One was added beside the chat model's work instead of taking it over. The main paths of a
+  map and an ask are still generative-first.
+- **Every deviation it names holds at the code's tip** (`ddabc7d0`, checked 14 December 2026); see
+  [below](#where-the-code-falls-short).
+- **The next milestone corrects the default paths.** It does not add more System One features beside the old
+  ones ([The inversion](The-Inversion)).
 
 ## The rule
 
-| Tier | Does | Never |
+| Role | Who | What it does |
 |---|---|---|
-| **Code** | Permissions and approvals, the state of the work, parsing, search, walks of the graph, offsets, validation, rendering and every write. Where code suffices, no model is called | Guesses |
-| **System One** | Every bounded decision: a yes or no, a probability, a label, a score on levels, a choice among listed items, the exact words that answer (Locate). It may say "unknown" | Invents a candidate, writes text, grants anything |
-| **The chat model** | Open-ended work: reading a document into things and links, summaries, new categories, plans with no fixed set of answers, prose, and the hard cases handed up | Is asked what a lower tier can answer |
+| **System Zero executes** | Code: deterministic Rust | Rules, cheap look-ups, building candidates, typed state, permission checks, running tools, checking evidence, storing, and limits that stop a run. Neither model is used where ordinary code suffices |
+| **System One directs** | The decision model: Decider v1.3, 27B | Selects, ranks, classifies, assesses evidence, decides where attention goes, and directs the agent's loop. It reads extractively through Locate (the exact words that answer) where a host serves it. The smaller Decider Flash is an explicit fallback, never the default |
+| **The causal graph remembers** | The graph, the Wiki and the project's ontology | Evidence, causal assertions, entities, uncertainties, open gaps and earlier observations, kept outside the prompts and read to inform each decision; the run's working state, typed |
+| **System Two invents** | The chat model (Qwen 4 in the team's setup) | A specialist, called for genuinely new reasoning: a concept or category the ontology lacks, a plan or argument that cannot be bound from existing candidates, ambiguous evidence, and prose. It is not the executive of the loop; after a bounded piece of discovery it hands control back to the same System One-led controller |
 
-- **System One is a decision model**: Decider v1.3, 27B, on a model host
-  ([Models and hosts](Models-and-Hosts#system-one-on-a-model-host)). The chat model is the one
-  the person serves; the team serves Qwen 4.
-- **It chooses among what code shows it.** Code finds the candidates (passages, pairs, options), offers the
-  legal choices and checks the one chosen before anything acts. System One never writes to the graph or a file.
-- **A decision acts on a provisional line fixed in code**, each tagged `assumption`. Below its line, or
-  answered "unknown", a use takes its slower path: a closer read, the chat model, or the person.
-- **Never the only check on something that matters.** A decision's confidence never authorises an action and
-  never stands in for a source.
-- **The direction is committed, not on trial.** Decider v1.3 and Qwen 4 are the models the team serves. The work
-  now is to
-  make the results better from where they stand; nothing older is compared (ADR 0130).
-- **One coarse switch**: **System One first**, in Settings under Harness, or `harness system-one first off`.
-  Off, no decision is asked of System One, every use takes its slower path, and nothing is lost from the
-  sources or the map.
+**System One first means deterministic first where possible, discriminative first where judgement is needed,
+and generative only where its capability is needed.** A person who asks for creative prose or new analysis can
+need generation. That never justifies a mandatory generative planner, or generated reasoning repeated on routine
+steps. No System One score is proof of causation or of truth.
+
+### The rules the work follows
+
+1. **Invert the paths; do not add beside them.** A call the inversion replaces is removed from the normal path,
+   or bypassed, not wrapped in a classifier before or after it. Old extraction and planning code stays only as a
+   bounded, explicit specialist or a rollback path. There are never two production harnesses to maintain.
+2. **Every generative call that remains has a documented purpose, trigger and reason** why code or System One
+   cannot do the job, in mapping, reading, planning, the loop, verification and the writing. A call that only
+   repeats finished work is a defect; a justified specialist call is not.
+3. **Routine ingestion in a known domain completes with no generative extraction**, and a simple question the
+   graph answers completes with no generative planner or writer where a deterministic answer fits. This is
+   tested with a chat model that refuses every call, not only with a healthy one.
+4. **System One chooses the next admissible action after each observation**, including whether the evidence is
+   enough, before any prose is written. The chat model may propose new candidates, never run them or grant a
+   permission. No draft is generated only to find out what to look into.
+5. **Skimming spares unneeded deep reading.** Everything is indexed; deferred work is kept and reported; what was
+   put off can be found and read when the question or the knowledge changes. Unread text is never evidence of
+   absence.
+6. **An unfamiliar subject is met by skimming samples**, letting the chat model propose missing categories once
+   where justified, checking them, and having System One classify at scale. A genuine unknown may stay unknown.
+   Generative extraction over the whole folder is never a prerequisite for discovery.
+7. **No silent fallback to the chat model, no hidden mandatory planner, and no switch needed** to get the
+   intended design in a normal set-up. Where a decision or Locate capability is missing, the app says which, and
+   uses a recorded, approved fallback, puts the work off, or returns a limited result. Evidence quality,
+   permission boundaries and source coverage are kept.
+8. **Instrument which path ran and why it escalated now; benchmark later.** Functional path tests are required.
+   Timing comparisons, repeated runs, model sweeps and hardware comparisons wait. Adopting System One is settled.
+
+One coarse switch, **System One first**, in Settings under Harness or `harness system-one first off`, stays as a
+rollback, not as a second harness to maintain.
 
 ### The decision interface
 
@@ -39,7 +71,79 @@ One interface serves every use, in `crates/models/src/systemone.rs`.
 - **A decision model that stops answering** is not asked for a short while, so later requests fail at once
   instead of waiting out their time.
 
-## In a map, step by step
+
+## Where the code falls short
+
+Found by the directive's review and confirmed in the code at `ddabc7d0`. Line numbers move; the symbols are the
+entry points.
+
+| Deviation | Today | Correction | Proof |
+|---|---|---|---|
+| **1. Graph extraction is generative first** | A map runs the chat model's close reading (`extract_document_planned` in `crates/app/src/work.rs`) before categories (`categories::grow`) and focus (`focus::focus`). System One works downstream of generative extraction | Build candidates from structural parsing, the graph and Locate first, and classify them directly. Only unresolved cases go to generative discovery, then are classified again | A cold fixture of known relations makes evidence-backed things and links with the chat model off; the trace shows no generative extractor |
+| **2. The skim reduces no work** | The reader's default is `ReaderMode::Order` (`Levers::default` in `crates/app/src/lib.rs`); low-priority parts are still read closely within the usual limits | Bounded `Defer` becomes the standard adaptive policy once coverage is tested. Indexing is kept apart from understanding, and deferred work is kept | A low-ranked passage is not read closely in the first map, stays searchable, and is found by a later targeted question |
+| **3. An ordinary question needs the chat model** | `ask_with` in `crates/app/src/work.rs` needs a planner route before the run starts | No planner needed for questions code and System One can answer; generative capability is bound only at a justified escalation | With the chat model unreachable or refusing, a known graph question returns the fact and its source, not an error or an invented answer |
+| **4. Writing before deciding** | The follow-up (`further_step` in `crates/core/src/run.rs`) takes what is missing, and the look-ups, from the first generated answer | A typed objective, its open requirements and the evidence found are kept; System One judges whether the evidence is enough before a writer is called, and the actions on offer are rebuilt after each observation | A two-hop question finds a new target, fetches it and passes the evidence gate before the first writer call; a normal answer is written once |
+| **5. New categories come after generative reading** | `categories::grow` runs after the chat model's extraction, then focus | An early skim for subject and novelty, bounded category proposals where needed, checked, then classified by System One; later unknowns are queued | A new-domain fixture runs one bounded discovery stage and applies the new category to later examples with no generative extraction for each |
+| **6. Verification still leans on the chat model** | The support check (`crates/app/src/support.rs`) screens with System One but has the chat model split claims and judge every fact System One did not rule out | Typed claims where possible, exact checks, and System One classifying support for routine cases; the chat model only for nuanced or ambiguous claims, or splitting free text | Known supported and contradicted atomic claims are checked with the chat checker off; uncertain claims are never marked verified |
+| **7. Narrow, fixed candidates** | `task_candidates` offers at most three things and three documents (a fallback scan of 200 links, by name and word); focus takes 24 passages a map, 16 things and 10 pairs a passage, within 400 characters | Graph walks, aliases, hybrid search and resumable candidates; the actions allowed are rebuilt from what was observed | A paraphrased multi-hop question finds an action that was not on offer before; unfinished candidates stay visible, never counted as examined |
+
+**The common root is addition, not substitution.** The design is not complete because decision models exist, are
+called or appear in a trace. It is complete when they have taken over the thinking that generative inference did,
+except where an explicit specialist is needed.
+
+Two more findings hold at the tip and are on [The inversion](The-Inversion#before-the-inversion):
+
+- **Whether a task may change a file** rests partly on a file-intent decision at 0.5 (`asked_for_in_the_task`
+  in `crates/app/src/work.rs`). A classifier may suggest intent; it never grants authority.
+- **The skim's relevance cache** is keyed by passage and question only (`relevance_for` in
+  `crates/extract/src/reader.rs`), so a change of model does not invalidate it.
+
+## The target, in five traces
+
+These are required behaviour, not predicted performance.
+
+- **A. Ordinary causal ingestion.** A source says "The exhibition was postponed because the safety inspection
+  failed." Code indexes it and builds candidate spans with evidence through Locate. System One identifies the
+  events, resolves them against known entities and classifies the stated causal link. Code checks the offsets
+  and stores the reported causal assertion with its provenance. No chat extraction, no category call for a known
+  category, no generated summary needed to map. This records a reported explanation, not proven causation.
+- **B. An unfamiliar relationship.** The skim finds material on a new technical process the ontology does not
+  fit. The chat model sees representative evidence and proposes a bounded set of categories, each with a
+  definition and examples. Code checks and versions them; System One applies the accepted ones to later
+  candidate pairs. Ambiguous or one-off relationships stay visible. The chat model never invents the same
+  category again for each passage.
+- **C. A routine question of the graph.** "Why was the exhibition postponed?" Code resolves the known entity and
+  fetches the causal assertion and its source. System One may judge relevance or adequacy where judgement is
+  needed. Code returns a cited, qualified answer. No generative planner or writer. If the evidence is absent,
+  nothing is invented.
+- **D. A multi-step investigation.** "What contributed to the delay?" System One picks a retrieval action; code
+  runs it; the observation names a supplier the investigation did not know. Code offers new admissible actions;
+  System One picks the supplier look-up and judges the new evidence; the loop goes on until the objective is
+  met, or a limit or an uncertainty is reached. Only then is prose written, if needed. With no useful candidate,
+  the chat model is asked, explicitly, for hypotheses or a bounded plan; its proposals are checked and the same
+  loop resumes.
+- **E. Genuine novelty or ambiguity.** Sources disagree on whether an event caused an outcome. System One can
+  find the conflict and the gap; the chat model can propose other explanations or the evidence that is missing.
+  Code keeps the competing assertions with their provenance, and the controller can look for more sources.
+  Neither model's confidence establishes causality. The answer reports the disagreement as unresolved.
+
+## How the work is judged
+
+- **By execution path, not by a share of calls or a benchmark.** For a known, supported fixture, a generative
+  call that should have gone fails the test even when the answer is right. For a genuinely new fixture,
+  justified, bounded generation is expected.
+- **Traces record** the model role chosen, the action, the purpose of each call, the reason for any escalation
+  and the evidence handles, with secrets and source text left out. Calls are counted once, only for functional
+  assertions.
+- **The tests**, F01 to F20, are on [The inversion](The-Inversion#functional-acceptance). Benchmarks and
+  calibration come only after they pass.
+
+## Today, step by step
+
+The code as built: the starting point of the inversion, not the target. Each step's tier is the one it
+uses now.
+
+### A map today
 
 A map reads a folder into the causal graph and the Wiki ([Reading a folder](Reading-a-Folder)). The steps run
 in this order.
@@ -64,7 +168,7 @@ A map the app starts on its own reads what is new or changed and skips categorie
 step across projects. With System One first off, a map reads every part with the chat model and skips
 categories, focus and joining.
 
-## In an ask, step by step
+### An ask today
 
 An ask answers a question from the project's material ([Asking](Asking), [Cited answers](Cited-Answers)).
 
@@ -102,93 +206,3 @@ An ask answers a question from the project's material ([Asking](Asking), [Cited 
 The chat model plans in place of the pick when the kind is unsettled; for research, filling a response and
 work that changes files; when a project offers a choice of perspective; for any follow-up in a chat; and when
 a skill is in use (`planner_must_plan` in `crates/core/src/run.rs`).
-
-## Where the rule holds
-
-- **Every System One use is bounded**, over candidates code offered. No generative work is given to it.
-- **No stand-alone bounded decision goes to the chat model in a default map.** The chat model's judging of
-  same events is parked (`CHAT_JUDGES_EVENTS` in `crates/app/src/work.rs`), and the two-pass links pass is off
-  unless a project is set to two passes.
-- **The chat model's work in a map is generative**: the close reading, summaries, category proposals, digests
-  and overviews. Code checks each where it can: quotes found, handles kept only if shown, categories admitted.
-- **A decision model that does not answer hands nothing to the chat model in a map.** The skim puts off what it
-  did not skim, focus ends its pass, joining is skipped, and the map says so. In an ask, a use takes its
-  slower path, no more than the one call it replaces, and the step says why.
-- **Before the writer, a first question is code and System One.** Reading whole, reranking, the person's
-  pages, the kind, the pick and triage are all decisions. A plain fact the map holds is written with no model
-  writing.
-- **The kind of task goes to the planner when System One is unsure.** That is the slower path ADR 0125
-  allows, not a breach.
-
-## Where it does not hold yet
-
-These are open, and said here so they are not lost. Each is a decision or a story to come, not a hidden fault.
-
-### The fact check of an answer
-
-- **The chat model judges each fact.** After the split, each fact costs one System One request and, unless
-  System One scored it under 0.2, one chat call (`check_fact` in `crates/app/src/support.rs`).
-- **System One only ever rules a fact out**; it never rules one in. Every fact it does not score under 0.2
-  goes to the chat model.
-- **Why it stands.** The 0.2 line rests on hand-labelled facts scored by `pplx-decider-flash`, the smaller
-  fallback: above the line, distortions whose words are in the passage scored as high as stated facts.
-  Decider v1.3 has not been measured on that question. The rule "never the only check on something that
-  matters" is why the chat model judges today.
-- **A claim code wrote from the map is still split by the chat model**, though it is one fact by construction.
-
-### The map's skim
-
-- **By default the skim only orders the reading** (`ReaderMode::Order` in `crates/app/src/reader.rs`). Every
-  part still goes to the chat model, so the skim saves no chat call. It changes which document starts first.
-- **It runs before the reading**, one System One request a passage, so the close reading waits for it.
-- **Putting low parts off exists** (`harness map --reader defer`), with its floors and sample, but is off by
-  default. ADR 0126 holds the skim to ordering until its recall is measured.
-- Most of the skim's questions (one for each link type, importance, subject) feed only the reading's order
-  and the focus step's choice of passages.
-
-### Bounded choices still inside chat calls
-
-- **Link and thing types in the close reading.** Each extraction reply labels its things and links from closed
-  sets. The focus step leaves a reading's links out of what it offers (`crates/extract/src/focus.rs`), so
-  System One never confirms a type a reading wrote. A link another document's reading wrote is put to it
-  only for how this passage puts it, never for its type.
-- **The perspective pick.** Choosing among listed angles is a choice among listed items, yet it hands the
-  whole plan to the chat model. It applies only where a project's modules offer more than the default angle:
-  the module that ships has none; the example modules do. Angles are parked by ADR 0107, but still on in code.
-- **Follow-up turns.** Every question asked in the window is a chat turn, and every turn after a chat's first,
-  like every scheduled task, is planned by the chat model. Whether a follow-up stands on its own is a yes or no.
-- **Unsure identities within a project.** A surname or initials that fit several people are listed for the
-  person by code. Whether two mentions are the same is System One's by the rule, and it is not asked.
-- **Smaller ones**: the improve pass's blind choice between two answers, and the lesson review's "one lesson
-  or none", bundled into chat calls. Both run only on request, and lessons are off by default.
-
-## Improvements proposed
-
-All are Proposed. None is a story yet. The first and third need the product owner's decision. New lines are
-provisional and tagged `assumption`.
-
-1. **Let System One clear a fact as stated** above a high line (`assumption`), once code has checked the
-   fact's figures, dates and names in the passages. The chat model would judge only the band between the two
-   lines. First measure Decider v1.3 on labelled facts; that it separates distortions from stated facts is an
-   `assumption`. A lower-risk step: one checker call per claim for all its facts, or one System One request a
-   claim with a question per fact.
-2. **Do not split a claim code wrote from the map.** Pass it through as its own single fact.
-3. **Make the skim earn its time.** Put low parts off by default (decision), or run the skim beside the
-   reading instead of before it. Either way, ask one question ("does it state a relationship between two
-   things it names?") in place of one per link type.
-4. **System One picks the perspective, and says whether a follow-up stands on its own.** The chat model plans
-   only when it is unsure.
-5. **System One for unsure identities within a project**, as for events, with what stays under the line
-   listed for the person.
-6. **Offer a reading's links to the focus step**, so System One confirms the type a reading wrote.
-7. **Run System One's one-at-a-time loops two at a time**: focus passages, event pairs, pairs across projects,
-   document types, and choosing what to read whole, which also gets a cap. Speed only.
-8. **Accept an empty reading** of a part whose passages the skim all scored low, instead of asking again in
-   halves.
-
-Smaller fixes found on the way:
-
-- Stop does not reach the support check, and its calls sit outside the run's budget.
-- The contradiction answer for a passage tried in the second search is thrown away.
-- The question is embedded several times in one ask.
-- Stop does not reach a Locate request waiting in the host's queue.

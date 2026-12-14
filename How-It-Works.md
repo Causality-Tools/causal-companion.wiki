@@ -2,6 +2,9 @@ What Causal Companion does, as built, end to end: a **map** reads a folder into 
 an **ask** answers a question from them with cited sources. Each step names who does it and links to the page
 with the detail.
 
+> **As built, not the target.** An external review found the main paths still generative-first;
+> [the inversion](The-Inversion) changes the map and the ask described here ([System One first](System-One-First)).
+
 ![A map and an ask, step by step, each step coloured by who does it: code, System One, the chat model or the embedding model](images/harness-flow.png)
 
 The diagram's source is [harness-flow.drawio](images/harness-flow.drawio), for draw.io.

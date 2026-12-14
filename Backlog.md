@@ -5,14 +5,29 @@ The one ordered backlog of Causal Companion: how it works, the arcs still to bui
 - **One backlog, kept in the wiki**, never on a board (ADR 0049). Each epic keeps its number for good; story ids (S001, S002 and on) are global and never reused, and a commit names the story it delivers.
 - **Work runs in one-day sprints of arcs** (ADR 0077, 0128): an arc is an ordered set of stories with one aim, and ends with something a person can do in the window that they could not before. A sprint completes as many arcs as it can, and an agreed arc is built in one go.
 - **Every story** has acceptance criteria anyone can check, a MoSCoW tag, its failure states named with what the person sees (ADR 0042), and `assumption` where it rests on a guess not yet validated.
-- **Build first, then review and measure** (ADR 0088, 0096, 0109): a story runs its own tests as it lands; reviews per epic and owed measurements wait until the office harness works. System One first is measured only in its own last arc (ADR 0130).
+- **Build first, then review and measure** (ADR 0088, 0096, 0109): a story runs its own tests as it lands; reviews per epic and owed measurements wait until the office harness works. The inversion is proven by functional path tests, F01 to F20; benchmarks and calibration come after ([The inversion](The-Inversion#when-the-milestone-is-met)).
 - **States:** Proposed (agreed, not started); Active (being built); Built (committed with its tests, not yet reviewed with its epic, or criteria still open); Verified (reviewed, every criterion passed); Parked (kept behind a switch left off, never deleted); Removed (withdrawn, the id not reused).
 
 How a story is picked up, built and recorded is on [How We Work](How-We-Work).
 
 ## Arcs still to build
 
-System One first (E27, arcs D1 to D8) comes before every other arc, and is built. The office arcs keep their order after it; these still hold open stories:
+### Next: the inversion (proposed)
+
+System One first (E27, arcs D1 to D8) is built, but an external review found the main paths still
+generative-first ([System One first](System-One-First#where-the-code-falls-short)). **The inversion comes before
+every other arc**, in the directive's order ([The inversion](The-Inversion#the-order-of-work)). Proposed as a new
+epic, E28, its stories proposed on screen before they are written:
+
+| Arc | Aim | Done when |
+|---|---|---|
+| I1 Pin, smoke and ledger | The tip pinned; model identity and capabilities checked; effective defaults audited; the call-site ledger; README and `harness` help true; a recording adapter with a chat model that refuses every call | F01; the ledger written |
+| I2 Mapping and reading inverted | Candidates from parsers, the graph and Locate, classified by System One, before any generative extraction; bounded `Defer` as the normal reader; early, bounded category discovery | F02 to F07, F16, F19 |
+| I3 System One owns the loop | No planner needed to start a run; enough evidence judged before writing; actions rebuilt after each observation; wider candidates; file permission apart from inference | F08 to F10, F14, F17, F20 |
+| I4 Checks, caches and the backlog | Routine claims checked by code and System One; cache identity; resumable enrichment; batching | F11 to F13, F15, F18 |
+| I5 Proven | Every F test passing on the normal defaults; the report the directive asks for | F01 to F20 |
+
+The office arcs keep their order after it; these still hold open stories:
 
 | Arc | Aim | Open stories |
 |---|---|---|
@@ -173,7 +188,7 @@ Must · Active: 5 built, 3 proposed. Respond to a tender, Write from a folder an
 Proposed: S221 Respond to a tender: the questions as a checklist with weights, answered into the response; S269 A skill starts in the project its folder already has; S273 A started skill's screen says what it is doing.
 
 ### E27 System One first
-Must · Built: 5 verified, 31 built. A map and an answer quick enough to work with, each step at the lowest tier that can do it: the decision interface, Decider v1.3, the reader, categories that grow, links as proposals, and a last arc that makes the results better.
+Must · Built: 5 verified, 31 built. An external review found its main paths still generative-first: the inversion above corrects them. A map and an answer quick enough to work with, each step at the lowest tier that can do it: the decision interface, Decider v1.3, the reader, categories that grow, links as proposals, and a last arc that makes the results better.
 
 ## What is owed
 

@@ -1,29 +1,12 @@
-This page covers how Causal Companion is built: the backlog and its arcs, how a story is written and when it is done, the gate, commits, decisions, and how this wiki is kept. It opens with the standing instructions an AI coding assistant loads for this project.
+This page covers how Causal Companion is built: the backlog and its arcs, how a story is written and when it is done, the gate, commits, decisions, and how this wiki is kept. The instructions an AI coding assistant loads are on [Standing instructions](Standing-Instructions).
 
 ## Standing instructions
 
-The product owner decides everything. The assistant proposes, builds, tests and commits; the product owner reviews and pushes.
-
-**The product.** A sovereign local harness for office work on documents, spreadsheets, presentations, PDFs, folders and the web, for one person on their own desktop. Not for coding. Source-checked answers are one strength, bound by kind of task (ADR 0101), never the centre. Say Wiki, never Codex. Say System One for the decision tier and the chat model for the generative one.
-
-**Find, then read.** Find the page that owns a subject from [Home](Home), and the decision from [Decisions](Decisions); read long pages in slices. Read [How it works](How-It-Works) when the task touches how a run works. Before designing around a named technique or model, search the web: your training data stops before today's tools.
-
-**System One first** (ADR 0125). A step goes to code if code can do it, else to System One, else to the chat model. Never give the chat model a bounded decision.
-
-1. **Commit locally, one story per commit; never push.** Commit only the story's files, in each repository it touches, with a message of at most three lines naming the story and no trailers. Say which commits are ready for the product owner to push.
-2. **Build first, test at the arc's end** (ADR 0128). As a story lands: compile, and run only the tests it adds or changes. At the arc's end, once: `cargo xtask gate`, then anything long-running (live runs, looks, benchmarks). Plan every job to fit 30 minutes; say how long a long one takes.
-3. **One ordered backlog, in this wiki, worked in arcs** (ADR 0077). An agreed arc is built in one go: story after story, with no pause, report or check-in between them. **Ask inline**: put a question in the running text with a recommendation, and work on from it until the answer comes. Stop only when nothing left can go on without the product owner. **Propose on screen before writing any epic, story, arc or page structure**; tag what rests on an unvalidated guess `assumption`.
-4. **Keep the wiki true, not exhaustive**: current state, not history; lean pages. Diagrams are hand-laid draw.io, kept in `images/` beside their PNG export; never mermaid.
-5. **Build, then review and measure** (ADR 0088, ADR 0096, ADR 0109, ADR 0125). Look at the app as an arc lands. No story review, eval or baseline until the office harness works, and nothing of System One first is measured before its last arc. Then an answer-quality change is judged on three asks, as a spread. What a story owes goes on its State line.
-6. **Private stays private.** Local open-weights models only; no model pulled and no serving setup changed without the product owner's clearance. A project's documents go only to hosts trusted for Private. Never print a key. Real documents, their answer keys and anything naming a client stay out of every repository and page; samples and fixtures are invented.
-7. **One person's desktop** (ADR 0078): never design sign-in, roles or admins; put a choice beside the person's input.
-8. **Never drive Word or PowerPoint**: a Word file is checked in our editor and by the core (ADR 0087).
-9. **Keep the source rules**: only `egress` opens a socket, only `sandbox` starts a process, only `store` names SQLite, `core` does no I/O, the window holds no logic, and domain words live in modules and skills ([Architecture](Architecture#rules-between-crates)).
-10. **Park, don't delete.** A declined feature is switched off behind a feature left off, not removed; removing code needs the product owner's yes.
+The instructions an AI coding assistant loads for this project are on [Standing instructions](Standing-Instructions).
 
 ## Who does what
 
-- **The product owner** chooses the work, agrees each arc, decides what is raised, reviews the commits and pushes them.
+- **The product owner, Jon Anthony,** chooses the work, agrees each arc, decides what is raised, reviews the commits and pushes them.
 - **An AI coding assistant, and the agents it runs,** write the code and the pages, test them and commit them locally.
 - The work moves fast because of that split: an arc of several stories is built in hours, so testing and measuring are placed where they cost least.
 
@@ -86,7 +69,7 @@ As <someone>, I want <something>, so that <why>.
 - **Look at the app as each arc lands** (ADR 0109). A look is not a measurement: nothing is scored.
 - **Review per epic, not per story** (ADR 0096). When the office harness works, one sceptical review covers an epic's stories together. Its findings are fixed or become stories. A story is Verified only then.
 - **Then measure.** The stored measurements run, an answer-quality change is judged on three asks as a spread, and the findings become the next backlog ([Testing and evaluation](Testing-and-Evaluation#three-asks-and-a-spread)).
-- **System One first is built before it is measured** (ADR 0125), and its last arc makes the results better from where they stand, comparing nothing older (ADR 0130).
+- **System One first is built before it is measured** (ADR 0125). The inversion is proven by functional path tests, F01 to F20; benchmarks and calibration come after them ([The inversion](The-Inversion#when-the-milestone-is-met)). Whether the final benchmark compares an earlier build is open ([Decisions](Decisions#open-decisions)).
 
 ## Commits and pushes
 

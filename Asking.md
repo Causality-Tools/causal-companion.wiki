@@ -1,5 +1,9 @@
 How a question or task is worked, from the moment the person asks to the result they see: what is gathered before the run, who decides each step, what the person sees, and what the app learns from them. How claims are checked is on [Cited Answers](Cited-Answers); the kinds of task are on [Task Kinds](Task-Kinds).
 
+> **This is the ask as built, not the target.** Today a run needs the chat model's planner to start, and looks
+> further only after a first answer is written; [the inversion](The-Inversion#system-one-owns-the-agents-loop)
+> has System One choose each next step and judge the evidence before anything is written.
+
 ## In short
 
 - **A run is led by decisions** (ADR 0125, [System One First](System-One-First)). Code decides what it can. System One, the decision model, takes every bounded choice: a yes or no, a label, a pick from a list. The chat model plans open-ended work and writes.

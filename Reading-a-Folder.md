@@ -1,5 +1,9 @@
 How Causal Companion reads a project's folders into a [causal graph](Causal-Graph) and a [Wiki](Project-Wiki): a **map**. This page goes through a map step by step as it is built, and says which tier does each step: code, System One or the chat model ([System One first](System-One-First)).
 
+> **This is the map as built, not the target.** Today the chat model's close reading comes before System One's
+> decisions; [the inversion](The-Inversion#mapping-and-reading) puts candidates and System One first, and makes
+> the skim defer what it scores low.
+
 ## In short
 
 - **A map runs end to end on its own** (ADR 0063): find and parse the files, cut them into passages, embed them, skim them, read them, summarise them, link and join what they say, and write the Wiki. It shows its progress and can be stopped.
