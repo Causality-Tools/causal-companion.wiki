@@ -6,21 +6,6 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ### Arc I1 · Trace, check and ledger
 
-### S401 · The settings a map and a run used, shown
-**MoSCoW-Must** · Needs: none · State: Proposed
-
-As the product owner, I want each map and each ask to say the settings it actually ran with, so that the intended profile is seen to reach the real map and run.
-
-**Acceptance criteria**
-- [ ] A map's report and an ask's report name: System One first on or off; the reader's mode; the pick, the further look, routing and triage; each role's model and its fallback; whether Locate is served.
-- [ ] A setting the person changed is marked as theirs; the rest are the defaults.
-- [ ] A project made by an earlier version reports the same defaults as a new one, unless the person changed a setting.
-- [ ] The window reads the same settings as the `harness` command, from one place.
-- [ ] The reader's default is not changed here: arc I2 changes it, after the coverage tests.
-- [ ] Failure states: a setting that cannot be read is named as unknown, never shown as a default.
-
-**Specified by:** [The inversion](The-Inversion#before-the-inversion) (2).
-
 ### S402 · Permission to change a file, apart from any model's judgement
 **MoSCoW-Must** · `assumption` · Needs: none · State: Proposed
 

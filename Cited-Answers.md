@@ -71,6 +71,11 @@ Claims the verifier dropped are added to the line ("2 more cited nothing the run
 - **Sources**: per claim, each with its document and where in it, named as a person cites it: a workbook's cell, a deck's slide, a PDF's page.
 - **What it read**: each document read in full, read in parts, searched only, or not read. A document that has since left the project is said as such.
 - **Who answered**: the models and hosts by role, and the harness's hash.
+- **Settings it ran with**: System One first, the reader's mode, the pick, the further look, routing and triage,
+  each role's model and its fallback, System One's and whether Locate is served. Each setting says whose it is:
+  the default, yours, an eval's, or unknown when it could not be read, never shown as a default. `harness ask`
+  prints the same lines under the answer, and `harness map` after the map; an answer kept before they were recorded
+  says so.
 - **Steps**: the turn's work graph, folded.
 
 **An unchecked kind's result** has the same panel, with no check of its sources listed. It says once: "Not source-checked: it is delivered as written, with no check against the project's sources." The run's last line is "Done. Not source-checked."; a chat that only talks ends "Done." See [Task Kinds](Task-Kinds#unchecked-kinds).

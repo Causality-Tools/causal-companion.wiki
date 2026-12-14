@@ -128,7 +128,8 @@ Everything a run does is in view, in the chat, as it happens.
 - **A file the run changed** shows as its own row: "Created", "Changed" or "Deleted" with the path, the diff, the
   file's hashes before and after, and Undo ([Office documents](Office-Documents#what-is-kept-and-undone)).
 - **The result.** A source-checked kind gives an answer with its citations, "Source-checked", "What it drew on" and
-  "How this answer was made" (the checks, the sources for each claim, what was read, who answered, the steps). An
+  "How this answer was made" (the checks, the sources for each claim, what was read, who answered, the settings it
+  ran with, the steps). An
   unchecked kind says "Not source-checked", shows what it drew on, and marks each gap where the documents did not
   hold what was needed ([Cited answers](Cited-Answers)).
 - **Under a result**: "Create a Word document" writes it into the project's `outputs` folder; under a cited answer
