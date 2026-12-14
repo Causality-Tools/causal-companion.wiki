@@ -6,19 +6,6 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ### Arc I1 · Trace, check and ledger
 
-### S403 · The call-site ledger
-**MoSCoW-Must** · Needs: S398 · State: Proposed
-
-As the product owner, I want every place the chat model is called listed with why it is called today and what replaces it, so that the inversion's progress is seen call by call.
-
-**Acceptance criteria**
-- [ ] A wiki page lists each chat purpose: its source symbol, today's reason, its replacement (code, System One, or a justified call to the chat model), the intended normal path, and the arc that moves it. Calls made through the planner, the extractor, the writer, the support check and fallbacks are included.
-- [ ] A check anyone can run compares the purposes the code lists with the page's rows: none missing, none extra.
-- [ ] The page holds symbols and reasons only: no timings, counts of recorded runs, or anything from a real folder.
-- [ ] Failure states: a purpose added in code with no row fails the check, naming it.
-
-**Specified by:** [The inversion](The-Inversion#the-order-of-work) (1).
-
 ### S404 · The README, the set-up and the `harness` help made true
 **MoSCoW-Must** · Needs: S400 · State: Proposed
 

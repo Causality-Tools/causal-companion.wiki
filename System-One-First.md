@@ -136,8 +136,9 @@ These are required behaviour, not predicted performance.
   and the evidence handles, with secrets and source text left out. Calls are counted once, only for functional
   assertions. Built so far: `--trace` on a `harness` command lists every model call it made, in order, with its
   tier, role, purpose and model, whether the cache or the host answered, and for a chat call the standing reason
-  it goes to the chat model; a chat request that names no purpose does not compile (S398). Evidence handles are
-  still to come.
+  it goes to the chat model; a chat request that names no purpose does not compile (S398). Each purpose has its row on
+  the [call-site ledger](Call-Site-Ledger), checked by `cargo xtask ledger` (S403). Evidence handles are still to
+  come.
 - **The tests**, F01 to F20, are on [The inversion](The-Inversion#functional-acceptance). Benchmarks and
   calibration come only after they pass.
 

@@ -22,7 +22,7 @@ adopted. Read what follows as requirements, not ideas. The rule and the deviatio
 No polishing the window, tuning scoring weights, benchmarking or adding abstractions while the main path is
 generative-first. After a minimal check that the services and capabilities answer:
 
-1. **A call-site ledger.** Audit every place the chat model is called and every effective default. For each:
+1. **A call-site ledger** ([Call-site ledger](Call-Site-Ledger)). Audit every place the chat model is called and every effective default. For each:
    the source symbol, today's reason, its replacement (code, System One, or a justified System Two call) and the
    intended normal path. Include calls made indirectly through the planner, extractor, writer, support checker
    and fallback routes.

@@ -25,11 +25,12 @@ The gate's steps, in order, from `xtask/src/main.rs`. It stops at the first fail
 4. **Dependency owners and licences** (`cargo xtask deps`): only a crate's owner may depend on it directly (see [Architecture](Architecture#rules-between-crates)); `core` keeps to its allowed list; test-only features stay in dev-dependencies; every licence fits Apache-2.0 or is a named exception; no file under the Word editor vendor's paid licence is in the tree.
 5. **Supply chain** (`cargo xtask supply`): `cargo deny check advisories sources`, then `cargo vet`. A new crate that no audit covers fails here, and the message gives the exact commands. With no network, the cached advisory database is used and the gate says so.
 6. **Domain-blindness and source rules** (`cargo xtask scan`): no domain word in the crates, prompts or window; sockets, processes and SQLite only in their owner crates; no I/O in `core`; no module named outside a composition root.
-7. **Tests**: `cargo test --workspace`.
-8. **The patched Tailscale runtime's tests**, built on their own in `third_party/ts_runtime`.
-9. **A build without the `tailnet` feature**: `egress` linted and its tailnet tests run without it, and `harness` checked to say it cannot join.
-10. **The Word editor built from our fork** (`node scripts/editor-build.mjs --check`), checked against what the window installed.
-11. **The window's typecheck, lint and tests** (`npm run check` in `apps/ui`): TypeScript, the no-logic lint and Vitest.
+7. **The call-site ledger** (`cargo xtask ledger`), where the wiki's clone sits beside the code's: [the ledger's page](Call-Site-Ledger) has one row for each chat purpose the code names, and none other. A purpose with no row fails, named.
+8. **Tests**: `cargo test --workspace`.
+9. **The patched Tailscale runtime's tests**, built on their own in `third_party/ts_runtime`.
+10. **A build without the `tailnet` feature**: `egress` linted and its tailnet tests run without it, and `harness` checked to say it cannot join.
+11. **The Word editor built from our fork** (`node scripts/editor-build.mjs --check`), checked against what the window installed.
+12. **The window's typecheck, lint and tests** (`npm run check` in `apps/ui`): TypeScript, the no-logic lint and Vitest.
 
 The gate needs `cargo-deny` and `cargo-vet` installed, and `npm ci` run in `apps/ui` first; it says so when either is missing.
 
