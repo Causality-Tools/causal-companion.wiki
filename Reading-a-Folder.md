@@ -1,0 +1,182 @@
+How Causal Companion reads a project's folders into a [causal graph](Causal-Graph) and a [Wiki](Project-Wiki): a **map**. This page goes through a map step by step as it is built, and says which tier does each step: code, System One or the chat model ([System One first](System-One-First)).
+
+## In short
+
+- **A map runs end to end on its own** (ADR 0063): find and parse the files, cut them into passages, embed them, skim them, read them, summarise them, link and join what they say, and write the Wiki. It shows its progress and can be stopped.
+- **Each step goes to the lowest tier that can do it** (ADR 0125). Code parses, chunks, plans, checks and writes. System One makes the bounded decisions: the skim, document types, focus, Locate and joining. The chat model does the open-ended work: extraction, summaries, category proposals, chapter digests and Wiki overviews.
+- **Where System One is set up but does not answer, nothing goes to the chat model in its place.**
+- **A map never changes a source file.** What it learns goes into the project's own file and the Wiki's folder.
+- **A later map reads only what changed**, and a call asked before is answered from the response cache (ADR 0131).
+- **Nothing is set aside for good** (ADR 0126). What a cap or Stop leaves is kept and taken up by the next map.
+
+## The steps of a map
+
+Each step waits for the one before. The window's progress line and `harness map` name the step being worked.
+
+| # | Step | Tier | What it does |
+|---|---|---|---|
+| 1 | Find and parse | Code, in the parser worker | Walks the folders, hashes each file and parses the new or changed ones |
+| 2 | Passages | Code | Cuts each document's text into passages and indexes them for search by words |
+| 3 | Embed | The in-app embedding model | One vector per passage, for search by meaning |
+| 4 | Skim | System One | A card for each passage, which orders the reading |
+| 5 | Document types | System One | Suggests a type for each file, where the project holds types |
+| 6 | Estimate | Code | The files and characters to read, the time and the tokens. Shown, never waited on |
+| 7 | Extract | The chat model, then code | Reads each document in parts for its things and links. Code checks what comes back and links the same person or organisation named twice |
+| 8 | Summarise documents | The chat model | A summary of each document, each sentence resting on a quote |
+| 9 | Summarise folders | The chat model | Each folder from its documents' and subfolders' summaries, up to the whole project |
+| 10 | Categories | The chat model proposes, code admits | The folder's own narrower kinds of link ([Causal graph](Causal-Graph#categories-that-grow-with-the-folder)) |
+| 11 | Focus | System One, with code | The closer reading: what each passage states about pairs of things, and where it says it ([Causal graph](Causal-Graph#proposals-and-links)) |
+| 12 | Join events | System One | The same event told in two documents becomes one ([Causal graph](Causal-Graph#joining-the-same-events)) |
+| 13 | Across projects | System One | The same person or organisation in two Shared projects ([Causal graph](Causal-Graph#across-shared-projects)) |
+| 14 | Write the Wiki | Code, with the chat model for digests and overviews | Each document's pages as it is read, then chapters' digests, the Wiki's pages, the front page and the index ([Project Wiki](Project-Wiki#what-a-map-writes)) |
+
+Some maps run fewer steps:
+
+- **No chat model set up**: the map ends after step 3, before the skim.
+- **A map the app starts on its own**, when a mapped project is opened, reads new and changed files (steps 1 to 9) and writes the pages. It skips categories, focus, joining and the step across projects, and its extraction is held to the month's budget ([below](#budgets-and-caps)). With nothing new it asks no model and shows nothing.
+- **System One first switched off**: the chat model reads every part, and categories, focus and joining are skipped.
+
+## Finding and parsing files
+
+- **The walk** goes through each of the project's folders up to 16 levels deep. It skips hidden files, Office lock files (`~$report.docx`), `Thumbs.db` and `desktop.ini`, dependency and build folders (`node_modules`, `target`, `vendor` and the like) and any `Backups` folder. It skips the app's own pages in the project's Wiki, but reads the pages the person wrote there (ADR 0123, [Project Wiki](Project-Wiki#the-persons-own-pages-are-documents)).
+- **Links**: in the Working Folder a link to a file or folder kept elsewhere is followed one level. A link inside a linked folder is never followed, nor one that leads back into the folder.
+- **Each file is hashed** (SHA-256). An unchanged file is skipped unless its format's reader is newer than the one that read it.
+- **The parser worker**: every file is parsed in a worker process, the app's own program started under a sandbox policy that lets it read that one file, write nothing and reach no network. It is ended after 30 seconds or when its answer passes its cap, and the next file is read. Where the worker fails its own check, files are read in the app, and the map says so ([Privacy and security](Privacy-and-Security)).
+- **Caps**: 100 MB a file, 200 pages, 1,000,000 characters and 4,000 passages a document. A file over a cap is read in part or not at all, and the map's report says so. Nothing is cut silently.
+- **The document's own date and status** are read where it gives them: a `Date`, `Last updated` or `Modified` field near its top, an email's date, a `Status:` field in its first lines.
+- **The Working Document**, the Word file the project names as the person's draft, is read as their draft and never mapped as a source.
+
+### Formats
+
+| Format | Read by | What is kept |
+|---|---|---|
+| PDF | `oxidize-pdf`, pinned | Each page's text in its content order, a page a page, so a citation names its page |
+| Word (`.docx`) | The `office` crate | Markdown with headings, numbering, lists and tables. Tracked changes and comments are placed in the text and listed, so a claim can cite one ([Office documents](Office-Documents)) |
+| PowerPoint (`.pptx`) | The `office` crate | Slide by slide, a slide a page |
+| Excel (`.xlsx`, `.xlsm`) | `calamine` | Each sheet a page, as a table with column letters and row numbers, so a span names its cell (`Costs!C14`). Formulas read as their saved values; a hidden sheet is read and says so |
+| Email (`.eml`) | `mail-parser` | From, To, Date and Subject, then the plain-text body |
+| Web page (`.html`, `.htm`) | The `ingest` crate | Text only: scripts, styles and comments dropped. Nothing is run or fetched |
+| Meeting transcript (`.vtt`) | The `ingest` crate | An utterance a line, with its time and speaker, so a citation names its moment (`00:14:32, Sam`) |
+| Text (`.txt`, `.text`, `.md`, `.markdown`, `.log`) | The standard library | As written |
+
+- **Each format's reader has a version**, stored with each document it reads. A newer reader reads its files again at the next map, and the map says so.
+- **Not read**: scans (pages with no text layer), source code, CSV, Outlook `.msg`, legacy Office files (`.doc`, `.ppt`, `.xls`) and picture files. A file not read is listed with why. Reading scans is parked behind the `ocr` feature, which only a macOS build can switch on and no default build does. Coding is parked (ADR 0102).
+
+## Passages
+
+- **A passage (a chunk) is a verbatim slice** of a document's text, with its character offsets and page.
+- **At most 1,600 characters.** A passage ends after a blank line where it can, else after a sentence, else at a space, and is not cut shorter than 400 characters when a better break lies further on. Passages do not overlap.
+- **Every passage is indexed by its words** (SQLite FTS5), so search by words covers the whole folder from the start.
+
+## Embedding
+
+- **Each passage is embedded** in the app's model worker: a sandboxed process with no network. The model is Qwen3-Embedding-0.6B, run on the CPU, downloaded once with the person's yes ([Models and hosts](Models-and-Hosts)).
+- **Vectors are kept by the passage's text and the model**, so a folder mapped twice is not embedded twice.
+- **With no embedding model downloaded** the step is skipped, and search works by words alone.
+
+## The skim
+
+System One reads every passage once and keeps a **skim card** for it (ADR 0126).
+
+- **One request a passage**, holding a bundle of yes-or-no and level questions, each answerable from the passage alone: is it worth the graph; does it state an event or a cause; how important is it (four levels); is it on its document's subject; does it need its neighbours; does it describe a kind of relationship no link type names; does it need a slow, careful reading; and, for each link type, does it record such a relationship. On a later map, where the graph already holds facts the passage names, three more: is it new, might it contradict, does it close a gap.
+- **By default the skim only orders the reading.** Every part is read, the parts the skim scored low last within each document. Putting low parts off is a switch, `harness map --reader defer`, which keeps floors: each document's opening and closing, the start of each top-level section, a fixed 1-in-20 sample of the low parts, and a tenth of each reading for what was put off before. Whether to put low parts off by default waits on measuring the skim. `assumption`: the lines a card is read at.
+- **The cards also choose** which passages the focus step looks at and which go to the categories' request.
+- **A card is kept** under the model, the questions and the form of what it was asked about, never the extraction prompt or the lines. A new line re-reads the kept cards and asks nothing (S396).
+- **No System One set up**: nothing is skimmed and the folder is read in its own order. **System One set up but not answering**: what it has not skimmed is put off, said, and read at a later map. Nothing goes to the chat model in its place.
+
+`harness project reading <project>` says where the reading stands: passages skimmed, parts still owed, what was put off and why.
+
+## Document types
+
+A document type is a kind of document the person defines: a name, how to recognise it, its fields, how it is summarised and the template it is written in (ADR 0012). Types live in the person's library and are copied into each project.
+
+- **System One suggests a type for each file**: one choice among the project's types, or none, from the file's path and its first 600 characters. It runs only where the project holds types.
+- **The person's choice outranks it.** The suggestion is shown and acts on nothing (shadow) until 40 of the person's corrections give it a calibrated line.
+- **As built, a type does not change how a map reads.** A type's own summary instructions are not used by the map yet.
+
+## Extraction
+
+The chat model reads each document for its things and the links between them ([Causal graph](Causal-Graph)).
+
+- **In parts.** A part is a run of whole passages up to 12,000 characters. Each part after the first starts with the last passage of the part before, so a sentence across the seam is read whole.
+- **One combined pass by default**: each part is asked once for its things and links, each link with a reason and a quote. Two passes (things, then the links between them) are a switch kept with the project and off by default (ADR 0030).
+- **Under a schema** (ADR 0054). The reply is structured output whose kinds of thing and link come from the project's ontology. The model never invents a type: anything outside the ontology is dropped and counted.
+- **Side by side.** Documents and their parts are read at once across the model hosts, as many as each host's measured slots allow.
+- **Code checks every reply.** Each drop is counted on the document's extraction page with its reason: refused by the schema, a link without a reason, a dangling end, a link to itself, a duplicate, a quote not found in the text, a link whose ends are kinds its type does not join.
+- **Retries.** A reply that misses its schema is asked again once. A reply cut at its cap is asked again once without thinking. A part over 4,000 characters that answers empty, or whose reply is still cut, is asked again in two halves. A part that still fails leaves the document "mapped in part", and it is read again at the next map.
+- **After each document, code links one person or organisation named two ways** ([Causal graph](Causal-Graph#people-and-organisations)).
+- **A new reading replaces the old** (ADR 0073). Each thing and link records the part that wrote it, so what an older reading alone wrote is taken back.
+
+## Focus: the closer reading
+
+After extraction and the categories' step, System One looks closely at the passages the skim marked as stating a cause or a relationship, the most causal first: up to 24 passages a map (`assumption`).
+
+- **Code offers the candidates**: pairs of things named near each other in the passage.
+- **System One answers bounded questions**: is a relationship stated, absent, not clear or denied; which one link the pair's kinds allow; which way it runs; how the source puts it; who says it.
+- **Locate** (System One) finds the words that state it, and code checks them against the source.
+- **Code's link policy** writes a link or keeps a proposal.
+
+[Proposals and links](Causal-Graph#proposals-and-links) has the detail. A passage not reached waits for the next map, said.
+
+## Summaries
+
+- **Each document is summarised** by the chat model, in parts of up to 40,000 characters: about one sentence for each 1,500 characters, from 3 to 20, spread over every section. Each sentence rests on a quote; code finds each quote in the text and drops a sentence whose quote it cannot find (ADR 0071). The summary shows on the document's source page in the Wiki.
+- **Each folder is summarised bottom up** (ADR 0067), from its documents' and subfolders' summaries, up to the whole project: three to eight sentences, each naming the summary sentences it rests on.
+- **Asked again only when needed**: a document's summary when the document or the prompt changes, a folder's when what it holds changed. A summary that fails is noted and tried at the next map.
+
+## What is kept and what is asked again
+
+A map does no work twice that it can keep.
+
+| What | Done again only when |
+|---|---|
+| Parsing | The file's hash changes, or its format's reader is newer |
+| Embedding | The passage's text or the embedding model changes |
+| A skim card | The passage, the questions, the form of what is asked or the model changes. On a later map the three novelty questions are asked again once the graph has changed |
+| A document's extraction | Its text, the ontology, the extraction prompt or the passes change, or a part of it failed |
+| A summary | The document or the prompt changes; a folder's, when its input changes |
+| A category request | A new passage is waiting for one; a passage is put once |
+| Focus | The passage's text changes, or a new category fits it |
+| A joining judgement | The judge's own part of the rule changes ([Causal graph](Causal-Graph#joining-the-same-events)) |
+| A chapter digest, a Wiki overview | The chapter's text, or the page's facts, change |
+
+**The response cache answers the rest** (ADR 0081, ADR 0131). Every model call's complete reply is kept 60 days by default, found by what the model is sent and which model answers: the request as sent, the model with its digest and quantisation, the kind of call and the cache's version. Nothing else is in the key: not the host's address, the project or the step. So the same input to the same model gets the same answer from the cache.
+
+- A reply cut at its cap, an error and a cancelled call are never kept.
+- A Private project's replies stay in its own file. Every other reply is kept in the shared cache, which every project reads ([Privacy and security](Privacy-and-Security)).
+- Each step remembers the key of its last call about each passage, pair or page, as hashes, so a call that misses the cache says why (S394).
+
+## Stop
+
+- **Stop ends a map at the next safe point.** A chat call checks it while it waits; System One's requests check it too, except a Locate request already waiting on its host.
+- **What was stored is kept.** A document read stays read; a part not reached stays owed and is read at the next map.
+- **The Wiki is still written.** A stopped map writes the pages it can with their facts, each page whose overview waits saying the map was stopped first, and ends saying how many of the planned pages are written.
+
+## Budgets and caps
+
+- **The month's budget** (ADR 0113) holds the extraction a map the app starts on its own may spend: 2,000,000 tokens a month for each project until the person sets another figure in Settings (`assumption`); 0 reads nothing unasked. Parsing, embedding and the skim are outside it, and a map the person starts counts against nothing. Once it is reached, the document being read is finished and the rest wait, listed with "Map them now".
+- **Caps on each step** (`assumption`s): focus looks at 24 passages a map; joining judges 200 pairs a map, and so does the step across projects; the categories' request takes 12 passages, admits 6 new categories a map and 24 in all; the Wiki writes at most 20 pages for things. What a cap leaves waits for the next map, and the map says so.
+- **Call limits**: a chat call is given up after 30 minutes, a System One request after 60 seconds. A call given up is listed, and the map goes on.
+
+## Failures
+
+Each failure is named to the person, never silent (ADR 0042).
+
+| Failure | What the person sees |
+|---|---|
+| A format the app does not read | "Couldn't open", with the format; the file stays on the list |
+| A parser crashes or passes a cap | "Read in part" or "couldn't open", with why; the next file is read |
+| A file locked with a password | "Couldn't open: it is locked with a password" |
+| A PDF page with no text layer | "The app does not read scans yet"; the rest of the file is mapped |
+| A newer reader cannot read a file an older one read | The older reading is kept, and the file is named |
+| A part fails extraction | The document is "mapped in part", with which parts and why |
+| A model host stops answering | The steps on that host stop; what was stored is kept, and the next map goes on |
+| A file vanishes or the folder moves | The document is marked missing and its evidence kept |
+
+## Built, not built and parked
+
+- **Built**: every step above, from the window and from `harness map`.
+- **Not built**: putting low parts off by default; a type's summary instructions used by the map; CSV.
+- **Parked**: scans (the `ocr` feature); source code and repositories as projects (ADR 0102).
+
+Next: [Causal graph](Causal-Graph) for what a map writes, [Project Wiki](Project-Wiki) for the pages it leaves, [Asking](Asking) for how a question reads the result.
