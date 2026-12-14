@@ -191,8 +191,8 @@ change it.
 
 **Path enforcement.** A recording model adapter, or the existing mock and replay, asserts each call's order, role
 and purpose. For known-domain mapping, deterministic graph answers, supported atomic claims and ordinary
-multi-hop retrieval, the generative provider fails on any call it did not expect. Start from a fresh fixture
-folder where a cached reply could hide a dependency. Assert the evidence-linked output and the completion state,
+multi-hop retrieval, the generative provider fails on any call it did not expect. Assert every call a role makes, answered from the cache or not, so a saved reply cannot hide a dependency;
+the cache is never cleared, and a live path run that must reach the model uses a fresh data folder. Assert the evidence-linked output and the completion state,
 not only the absence of forbidden calls. Where escalation is expected, allow only that specialist call, and
 assert the return to the controller and no silent fallback. Run the product's normal defaults, never a fast path
 only tests use. For prose, assert that the evidence gate comes before the first writer call, and that any rewrite

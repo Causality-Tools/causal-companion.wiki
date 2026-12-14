@@ -12,20 +12,13 @@ How a story is picked up, built and recorded is on [How We Work](How-We-Work).
 
 ## Arcs still to build
 
-### Next: the inversion (proposed)
+### Next: the inversion
 
 System One first (E27, arcs D1 to D8) is built, but an external review found the main paths still
 generative-first ([System One first](System-One-First#where-the-code-falls-short)). **The inversion comes before
-every other arc**, in the directive's order ([The inversion](The-Inversion#the-order-of-work)). Proposed as a new
-epic, E28, its stories proposed on screen before they are written:
-
-| Arc | Aim | Done when |
-|---|---|---|
-| I1 Pin, smoke and ledger | The tip pinned; model identity and capabilities checked; effective defaults audited; the call-site ledger; README and `harness` help true; a recording adapter with a chat model that refuses every call | F01; the ledger written |
-| I2 Mapping and reading inverted | Candidates from parsers, the graph and Locate, classified by System One, before any generative extraction; bounded `Defer` as the normal reader; early, bounded category discovery | F02 to F07, F16, F19 |
-| I3 System One owns the loop | No planner needed to start a run; enough evidence judged before writing; actions rebuilt after each observation; wider candidates; file permission apart from inference | F08 to F10, F14, F17, F20 |
-| I4 Checks, caches and the backlog | Routine claims checked by code and System One; cache identity; resumable enrichment; batching | F11 to F13, F15, F18 |
-| I5 Proven | Every F test passing on the normal defaults; the report the directive asks for | F01 to F20 |
+every other arc**, in the directive's order ([The inversion](The-Inversion#the-order-of-work)); its tests F01 to
+F20 say when it is done. Its epic, arcs and stories are proposed to the product owner before they are written
+here.
 
 The office arcs keep their order after it; these still hold open stories:
 

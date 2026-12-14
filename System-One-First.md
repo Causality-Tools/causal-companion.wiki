@@ -95,7 +95,7 @@ Two more findings hold at the tip and are on [The inversion](The-Inversion#befor
 
 - **Whether a task may change a file** rests partly on a file-intent decision at 0.5 (`asked_for_in_the_task`
   in `crates/app/src/work.rs`). A classifier may suggest intent; it never grants authority.
-- **The skim's relevance cache** is keyed by passage and question only (`relevance_for` in
+- **The skim's relevance cache**, where it is used, is keyed by passage and question only (`relevance_for` in
   `crates/extract/src/reader.rs`), so a change of model does not invalidate it.
 
 ## The target, in five traces

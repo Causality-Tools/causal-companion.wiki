@@ -51,7 +51,9 @@ The inversion is proven by functional tests of the execution path, F01 to F20
 - **A chat model that refuses every call** stands in where none should be needed: known-domain mapping, answers
   the graph holds, supported atomic claims, ordinary multi-hop look-ups. A call that should have gone fails the
   test even when the answer is right; an expected escalation allows only that call.
-- **A fresh fixture folder**, never a cleared cache, where a saved reply could hide a dependency.
+- **Every call a role makes is asserted, answered from the cache or not**, so a saved reply cannot hide a
+  dependency; the cache is never cleared. Saved replies live in the data folder (`cache.db`), so a live path run
+  that must reach the model uses a fresh data folder.
 - **The normal defaults**, as the `harness` command and the window run them, never a path only tests use. Each
   scenario runs once; one live smoke test on the approved hosts checks the wiring.
 
