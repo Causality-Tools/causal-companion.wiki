@@ -22,7 +22,7 @@ stories are proposed to the product owner as it comes up.
 
 | Arc | Aim | Done when | Open stories |
 |---|---|---|---|
-| I1 Trace, check and ledger | Every model call traced by role, purpose and reason; a chat model that refuses every call, for tests; each role's model checked on its host; the settings a map and a run used, shown; permission to change a file kept apart from any model's judgement; the call-site ledger; the README and help made true | F01; F14's permission cases; the ledger written | S398 to S404 |
+| I1 Trace, check and ledger | Every model call traced by role, purpose and reason; a chat model that refuses every call, for tests; each role's model checked on its host; the settings a map and a run used, shown; permission to change a file kept apart from any model's judgement; the call-site ledger; the README and help made true | F01; F14's permission cases; the ledger written | S399 to S404 |
 | I2 Mapping and reading inverted | Candidates from parsers, the graph and Locate, classified by System One, before any chat extraction; deferring low-ranked parts made the normal reader; early, bounded category discovery; enrichment that resumes, with its backlog shown | F02 to F07, F16, F19 | To propose |
 | I3 System One owns the loop | No planner needed to start a run; enough evidence judged before writing; the actions on offer rebuilt after each observation; wider candidates | F08 to F10, F17, F20 | To propose |
 | I4 Checks and caches | Routine claims checked by code and System One; cache identity; batching; Stop reaching the support check, a contradiction answer kept, the question embedded once | F11 to F13, F15, F18 | To propose |
@@ -192,9 +192,9 @@ Proposed: S221 Respond to a tender: the questions as a checklist with weights, a
 Must · Built: 5 verified, 31 built. An external review found its main paths still generative-first: the inversion above corrects them. A map and an answer quick enough to work with, each step at the lowest tier that can do it: the decision interface, Decider v1.3, the reader, categories that grow, links as proposals, and a last arc that makes the results better.
 
 ### E28 The inversion
-Must · Proposed: 7 proposed. System One takes over the thinking the chat model does on the main paths, instead of running beside it, in the directive's order: trace and check, mapping and reading, the agent's loop, checks and caches, then proof by tests F01 to F20 ([The inversion](The-Inversion)).
+Must · Active: 1 built, 6 proposed. System One takes over the thinking the chat model does on the main paths, instead of running beside it, in the directive's order: trace and check, mapping and reading, the agent's loop, checks and caches, then proof by tests F01 to F20 ([The inversion](The-Inversion)).
 
-Proposed: S398 Every model call records its role, purpose and reason; S399 A chat model that refuses every call, and checks over the trace; S400 F01: each role's model checked on its host; S401 The settings a map and a run used, shown; S402 Permission to change a file, apart from any model's judgement; S403 The call-site ledger; S404 The README, the set-up and the `harness` help made true.
+Proposed: S399 A chat model that refuses every call, and checks over the trace; S400 F01: each role's model checked on its host; S401 The settings a map and a run used, shown; S402 Permission to change a file, apart from any model's judgement; S403 The call-site ledger; S404 The README, the set-up and the `harness` help made true.
 
 ## What is owed
 

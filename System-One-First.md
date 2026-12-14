@@ -134,7 +134,10 @@ These are required behaviour, not predicted performance.
   justified, bounded generation is expected.
 - **Traces record** the model role chosen, the action, the purpose of each call, the reason for any escalation
   and the evidence handles, with secrets and source text left out. Calls are counted once, only for functional
-  assertions.
+  assertions. Built so far: `--trace` on a `harness` command lists every model call it made, in order, with its
+  tier, role, purpose and model, whether the cache or the host answered, and for a chat call the standing reason
+  it goes to the chat model; a chat request that names no purpose does not compile (S398). Evidence handles are
+  still to come.
 - **The tests**, F01 to F20, are on [The inversion](The-Inversion#functional-acceptance). Benchmarks and
   calibration come only after they pass.
 

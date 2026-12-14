@@ -6,21 +6,6 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ### Arc I1 · Trace, check and ledger
 
-### S398 · Every model call records its role, purpose and reason
-**MoSCoW-Must** · Needs: none · State: Proposed
-
-As the product owner, I want every model call of a map or an ask recorded with its tier, its role, its purpose and, for a chat call, why it went to the chat model, answered from the cache or not, so that I can see which tier did each step and a test can assert the path.
-
-**Acceptance criteria**
-- [ ] Every chat call and every System One call adds one entry to the trace of the command that made it, whether the cache or the host answered: the tier, the role, the purpose, where the answer came from (the cache, the host, or a failure), and for a chat call the standing reason it goes to the chat model.
-- [ ] A chat call's purpose comes from one fixed list, and every place that builds a chat request names one: a request without one does not compile. A System One call's purpose is the step it is asked for, as the cache already keys it.
-- [ ] A call made by a client that does not use the cache is traced too.
-- [ ] `--trace` prints the trace after an ask or a map, and `--json` carries it as lines.
-- [ ] A made-up marker planted in a sample file appears nowhere in the trace: no source text, prompt or key goes in it.
-- [ ] Failure states: a call that fails is traced as failed, with its purpose; the trace never stops a map or an ask.
-
-**Specified by:** [System One first](System-One-First#how-the-work-is-judged), [The inversion](The-Inversion#functional-acceptance).
-
 ### S399 · A chat model that refuses every call, and checks over the trace
 **MoSCoW-Must** · Needs: S398 · State: Proposed
 
