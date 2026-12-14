@@ -153,7 +153,7 @@ Each can be switched for arm B. A lever's default follows its measurement, and e
 
 ## System One first's last arc
 
-The last arc of epic E27 makes System One first's results better from where they stand (ADR 0125, ADR 0130). Nothing of System One first is measured or calibrated before it, and nothing older is compared: no baseline of an earlier harness and no contest between models.
+The last arcs of epic E27, now built, make System One first's results better from where they stand (ADR 0125, ADR 0130). Nothing of System One first was measured or calibrated before them, and nothing older is compared: no baseline of an earlier harness and no contest between models.
 
 - **The models are the ones served**, on their hosts, with the embedding model present, as a person runs them.
 - **The folders are made up**, each with labels written from its documents before it is mapped, never by the decision model.

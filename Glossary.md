@@ -138,7 +138,7 @@ read, which models answered.
 
 ## Models
 
-**Model host**: An Ollama, SGLang or vLLM server the person runs, here or on their network
+**Model host**: An Ollama, SGLang or vLLM server the person runs, here, on their network or over HTTPS
 ([Models and hosts](Models-and-Hosts)).
 
 **Host pool**: Every model host the person added, used as one.
@@ -178,8 +178,8 @@ once; kept 60 days.
 
 **Parser worker**: The sandboxed process, with no network, that reads a file into text.
 
-**Approval**: The person's yes to one call that sends outward or changes something; single use, and it fails
-closed.
+**Approval**: The person's yes to one call that sends outward or changes something; single use (or one
+task's list), and it fails closed.
 
 **Backup**: The copy made beside a file the first time the agent changes it.
 

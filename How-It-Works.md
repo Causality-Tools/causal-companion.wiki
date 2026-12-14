@@ -14,7 +14,7 @@ The diagram's source is [harness-flow.drawio](images/harness-flow.drawio), for d
   one encrypted SQLite file.
 - **Three tiers do the work**: code where it can; System One, a decision model, for every bounded decision;
   the chat model for open-ended work and prose ([System One first](System-One-First)).
-- **Models run on model hosts** (Ollama, SGLang or vLLM) on the person's own machines; the embedding model runs
+- **Models run on model hosts** (Ollama, SGLang or vLLM) that the person adds, on this computer, on the person's own network or tailnet, or over HTTPS; the embedding model runs
   inside the app ([Models and hosts](Models-and-Hosts)).
 - **One way out.** Every call to a model host or the web leaves through the egress gateway and is logged
   ([Privacy and security](Privacy-and-Security)).
@@ -29,7 +29,7 @@ the Wiki ([Reading a folder](Reading-a-Folder)).
 
 1. **Read the files** (code). Each new or changed file is parsed to text in the parser worker, a sandboxed copy
    of the app with no network. It reads text, Markdown, Word, PDF, Excel, PowerPoint, email, web pages and
-   subtitle files. The text is cut into passages of at most 1,600 characters and indexed by its words. An
+   meeting transcripts (`.vtt`). The text is cut into passages of at most 1,600 characters and indexed by its words. An
    unchanged file is skipped.
 2. **Embed by meaning** (the embedding model, in the app). Each new passage becomes a vector. Until the model
    is downloaded, with the person's yes, search is by words alone.

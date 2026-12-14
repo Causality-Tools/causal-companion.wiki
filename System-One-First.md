@@ -11,14 +11,16 @@ says plainly where the rule holds, where it does not yet, and what is proposed.
 | **The chat model** | Open-ended work: reading a document into things and links, summaries, new categories, plans with no fixed set of answers, prose, and the hard cases handed up | Is asked what a lower tier can answer |
 
 - **System One is a decision model**: Decider v1.3, 27B, on a model host
-  ([Models and hosts](Models-and-Hosts#system-one-on-a-model-host)). The chat model is Qwen 4.
+  ([Models and hosts](Models-and-Hosts#system-one-on-a-model-host)). The chat model is the one
+  the person serves; the team serves Qwen 4.
 - **It chooses among what code shows it.** Code finds the candidates (passages, pairs, options), offers the
   legal choices and checks the one chosen before anything acts. System One never writes to the graph or a file.
 - **A decision acts on a provisional line fixed in code**, each tagged `assumption`. Below its line, or
   answered "unknown", a use takes its slower path: a closer read, the chat model, or the person.
 - **Never the only check on something that matters.** A decision's confidence never authorises an action and
   never stands in for a source.
-- **The direction is committed, not on trial.** Decider v1.3 and Qwen 4 are the models. The work now is to
+- **The direction is committed, not on trial.** Decider v1.3 and Qwen 4 are the models the team serves. The work
+  now is to
   make the results better from where they stand; nothing older is compared (ADR 0130).
 - **One coarse switch**: **System One first**, in Settings under Harness, or `harness system-one first off`.
   Off, no decision is asked of System One, every use takes its slower path, and nothing is lost from the

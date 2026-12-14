@@ -4,8 +4,8 @@ is built and what is proposed.
 
 ## In short
 
-- **Every file in a project's folders is read as a source**: Word, PDF, Excel, PowerPoint, email, web pages,
-  transcripts and plain text. How is on [Reading a folder](Reading-a-Folder).
+- **The files of a project's folders are read as sources**: Word, PDF, Excel, PowerPoint, email (`.eml`), web
+  pages, meeting transcripts (`.vtt`) and plain text. How is on [Reading a folder](Reading-a-Folder).
 - **The agent changes files only inside the project's Working Folder.** Reading never asks. A change the person
   asked for needs no further ask; any other change asks first; deleting always asks (ADR 0108, ADR 0124).
 - **Every change is kept, shown and can be undone**, and the person's file is backed up the first time the agent
@@ -213,7 +213,7 @@ A workbook is an Excel file (`.xlsx`, `.xlsm`).
 
 ## PDFs
 
-- **Read as a source, built.** Each page is a passage a claim can cite.
+- **Read as a source, built.** Each page is cut into passages; a citation names its page.
 - **Scans are not read.** A PDF page with no text layer is listed under "Couldn't read" with "Try again"; the rest of
   the file is mapped. Reading scans (OCR) is parked behind a cargo feature left off (ADR 0097, ADR 0098), because the
   recogniser needed a wider sandbox than any other process that reads a person's files.

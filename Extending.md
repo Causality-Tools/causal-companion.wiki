@@ -80,8 +80,7 @@ It is a folder with a `SKILL.md` in the agentskills.io shape, read by one loader
 
 ### The skills in the box
 
-They live in the code repository's `skills/`, ship with the app, need no install and are on in every project
-(`assumption`). They are the Start screen's ways to begin ([Window and screens](Window-and-Screens#the-start-screen)).
+They live in the code repository's `skills/`, ship with the app, need no install and are on in every project. They are the Start screen's ways to begin ([Window and screens](Window-and-Screens#the-start-screen)).
 
 | Skill | Kind of task it starts |
 | --- | --- |

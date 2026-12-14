@@ -20,8 +20,8 @@ measured and routed, the response cache, and the embedding model that runs insid
 
 ## Model hosts
 
-A model host is a server the person runs: **Ollama**, **SGLang** or **vLLM**, on this computer or on a machine on
-their local network. A host is an address, not an add-on: the person installs the server and gives the app its
+A model host is a server the person runs: **Ollama**, **SGLang** or **vLLM**, on this computer, on a machine on
+their own network or tailnet, or on a host reached over HTTPS. A host is an address, not an add-on: the person installs the server and gives the app its
 address, in Settings under Model hosts or with `harness host add`.
 
 When a host is added, the app:
@@ -39,7 +39,8 @@ When a host is added, the app:
 More on hosts:
 
 - **Trust for Private.** A Private project's material goes only to this computer and to hosts the person marks
-  trusted for Private (`harness host trust`). Every host starts untrusted ([Privacy and security](Privacy-and-Security)).
+  trusted for Private (`harness host trust`). A host on this computer is trusted when added; every other host starts
+  untrusted ([Privacy and security](Privacy-and-Security)).
 - **Pulling a model** happens only on an Ollama host, only on the person's yes, with the model's name, size and
   licence shown first. SGLang and vLLM models are set up on the host itself.
 - **The app can join the person's Tailscale network itself** (ADR 0068), so a host there is reached by name

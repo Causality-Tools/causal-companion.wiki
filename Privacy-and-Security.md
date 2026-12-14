@@ -7,7 +7,7 @@ tools are sandboxed, and how dependencies are vetted. Each control says whether 
 - **One person's desktop is the security boundary** (ADR 0078). Whoever is logged in to the computer is the user.
   The app has no sign-in, no roles and no admins, and never will.
 - **Local open-weights models only.** No hosted AI vendor sees the work. Models run on this computer or on model
-  hosts on the person's own network.
+  hosts the person adds: on their own network or tailnet, or reached over HTTPS.
 - **Each project is Shared or Private**, and nothing finer (ADR 0090). Private material is read only by hosts the
   person trusts with it, and nothing of it leaves the computer through a tool.
 - **Everything outbound goes through one egress gateway**, under an egress mode, and is written to an outbound log
@@ -40,8 +40,8 @@ or mistaken agent, a lost or copied disk, and a compromised dependency.
 
 ## Local models
 
-- **Open-weights models only**, run on this computer or on a model host on the local network that the person
-  adds by its address in Settings ([Models and hosts](Models-and-Hosts)).
+- **Open-weights models only**, run on this computer or on a model host the person adds by its address in
+  Settings: on their own network or tailnet, or reached over HTTPS ([Models and hosts](Models-and-Hosts)).
 - **In-app models** (embeddings) run on this computer in a model worker, from files checked by hash.
 - **The decision model (System One) and the chat model** run on the person's model hosts
   ([System One first](System-One-First)).
@@ -182,8 +182,8 @@ allowlist** (ADR 0050).
 ### Untrusted text
 
 - **Tool output is triaged.** Before a model reads what a tool returned, a System One choice judges whether it
-  addresses an AI with instructions. Today the triage is in shadow: its choice is recorded on the step and nothing
-  is marked, until its line is calibrated.
+  addresses an AI with instructions. At 0.5 or more, a provisional line (`assumption`), the text is marked: it is
+  kept whole, and the answer says so.
 - **Lessons learned** while a document, a web page or a tool's output was in view wait for the person's Keep or
   Discard before they steer anything.
 
@@ -275,7 +275,7 @@ Seatbelt profiles applied before the child's first instruction, never the deprec
 | --- | --- | --- |
 | Levels and hosts | Shared or Private on each project; trusted-for-Private hosts; the level checked for every model call | |
 | Egress | The gateway, three modes, the address guard, the outbound log | Setting the mode in the window; web search consent; "What left this computer"; trusted sites; the log encrypted |
-| Approvals | Fixed classes; signed single-use approvals; cards and takeovers; signed allowlists | "Always allow" for class (b); triage marking text, once calibrated |
+| Approvals | Fixed classes; signed single-use approvals; cards and takeovers; signed allowlists | "Always allow" for class (b); triage's line calibrated |
 | Sandbox | macOS Seatbelt; the parser worker under its policy; the model worker self-confined | The model worker under the launcher's policy; the add-on proxy; Linux and Windows |
 | Data at rest | SQLCipher, a key per file, the keychain, the recovery code, export and erasure | A hardware key on each platform; printing the code; a new code on request |
 | Supply chain | `cargo vet`, `cargo deny`, licence checks, locked npm, the editor's build, signed macOS build, SBOM, update check | Installing a checked update |

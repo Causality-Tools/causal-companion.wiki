@@ -6,7 +6,7 @@ This page covers how Causal Companion is built: one desktop app with all its log
 - **The agent core does no I/O.** It returns the effects it needs next, and a host performs them. The same input always asks the same effects, so a run's log can be replayed as a test.
 - **Each boundary has one owner crate.** Only `egress` opens a network connection, only `sandbox` starts a process, only `store` names SQLite. The gate checks this; review alone does not.
 - **Child processes only for work the app does not trust**: a parser worker for each file, and the model worker for embeddings. Each runs in the operating system's sandbox. There is no browser process and no script interpreter.
-- **Models run outside the app.** The chat model and System One answer from model hosts (Ollama, SGLang or vLLM) on this computer or on the person's local network. Only the embedding model runs inside, in the model worker. See [Models and hosts](Models-and-Hosts).
+- **Models run outside the app.** The chat model and System One answer from model hosts (Ollama, SGLang or vLLM) on this computer, on the person's own network or tailnet, or over HTTPS. Only the embedding model runs inside, in the model worker. See [Models and hosts](Models-and-Hosts).
 - **Encrypted SQLite files**: one per project, one for the person, and a shared cache. Every outbound call is written to a hash-chained log.
 
 ![The app process and its crates, its sandboxed child processes, the data folder, model hosts and the internet, each reached through the egress gateway](images/architecture.png)
@@ -111,11 +111,11 @@ Every outbound call goes through `egress`, under the egress mode the person sets
 
 ## The IPC surface
 
-- **Commands** carry intents ("start this task", "open this file", "approve this card") and queries ("this graph slice", "this Wiki page"). Each takes typed input and is granted to the app's own windows only, the main window and Settings (`apps/desktop/capabilities/main.json`). No plugin gives the webview the file system, the shell, HTTP or dialogs.
+- **Commands** carry intents ("start this task", "open this file", "approve this card") and queries ("this graph slice", "this Wiki page"). Each takes typed input and is granted to the app's own windows only, the app's window (`apps/desktop/capabilities/main.json`). No plugin gives the webview the file system, the shell, HTTP or dialogs.
 - **Channels** carry streams: a turn's steps, tool calls, approval requests and verifier results, and a long job's progress. Cancelling stops the job, and the window says so.
 - **Approvals belong to the core, never the window.** A card sends the approval's id; the core checks and signs it (ADR 0011, ADR 0033).
 - **Types are generated from Rust** by `specta` and `tauri-specta`. A change on one side that the other does not follow fails the window's typecheck.
-- **The webview is guarded in proportion** (ADR 0117): no text from content ever runs as script. Its content security policy lets scripts come only from the app, requires Trusted Types for script, and refuses objects, frames and form posts. Inline styles are allowed.
+- **The webview is guarded in proportion** (ADR 0117): no text from content ever runs as script. Its content security policy lets scripts come only from the app, requires Trusted Types for script, and refuses objects, form posts, frames from anywhere but the app, and being framed. Inline styles are allowed.
 
 ## Data
 
@@ -157,7 +157,7 @@ The data folder's layout is set in `crates/store/src/lib.rs`:
 | Response cache | Every model call's whole reply, found by the request and the model, never the host (ADR 0131). Kept 60 days unless the person sets 1 to 365; `harness cache clear` empties it (ADR 0081) | The shared cache; a Private project's in its own file |
 | Embeddings | Found by the passage's text and the embedding model | As the response cache |
 | Content hashes | An unchanged file is skipped on a later map | The project's file |
-| Model measurements | Per host, model and digest | The person's file |
+| Model measurements | Per host, its server's version, model and digest | The person's file |
 
 ## Packaging and updates
 

@@ -93,7 +93,7 @@ As a person, I want to switch web search on beside my question, and to be asked 
 **Acceptance criteria**
 - [ ] A switch in the composer sets the egress mode "Web search on", for this chat or as the project's default. On, a run in the window is offered `web_search` and `read_page`, each call in the outbound log as built; off, neither. The narrower mode wins (window and app tests).
 - [ ] The first time, one screen says what leaves (the queries, and the addresses of pages read) and what does not (the project's files). Declining leaves the switch off.
-- [ ] How a search asks in a Shared and in a Private project is decided first, written on [Privacy and Security](Privacy-and-Security) and held by a test. Until then the built rule stands: a Shared project's every call asks in the native dialog, and a Private project has no web.
+- [ ] How a search asks in a Shared and in a Private project is decided first, written on [Privacy and Security](Privacy-and-Security) and held by a test. Until then the built rule stands: a Shared project's every call asks in the takeover, and a Private project has no web.
 - [ ] Failures: with no engine configured, "Add a search engine to research the web", with the choices; a call the mode blocks says so on its step; where a project has no web, the switch is off and says why (`assumption`).
 
 Open decision: [O7](Decisions#open-decisions), how a web search asks in a Shared and in a Private project, and whether an unattended run may search.
@@ -240,7 +240,7 @@ As a person, I want a tidy-up of many files put to me once, as a list, so that I
 - [ ] Work on many files, such as forty scans renamed by date and sorted into folders by month, is put as one card listing every file with what happens to it: its old name and its new one, or the folder it moves to (window test).
 - [ ] One yes runs the batch as listed and nothing off the list; a change outside it asks again; "Don't allow" changes nothing (test).
 - [ ] Each file's change is still kept and undone on its own (test: one rename of the batch undone, the rest left).
-- [ ] A listed change that replaces a file of the person's runs on the card's yes, kept and undone like the rest. Anything in the batch that would delete a file still asks in the native dialog, naming the file.
+- [ ] A listed change that replaces a file of the person's runs on the card's yes, kept and undone like the rest. Anything in the batch that would delete a file still asks in the takeover, naming the file.
 - [ ] Failures: a file of the batch that has gone or changed since the list was shown is left as it is and named in the result with why, and the rest runs (`assumption`); a batch stopped part way says which files were changed and which were not.
 
 ### S213 · The coding tools moved behind the `coding` feature
