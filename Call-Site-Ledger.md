@@ -11,7 +11,7 @@ Every place the chat model is called, by its purpose: the source symbol that mak
 
 | Purpose | Symbol | Today's reason | Replacement | Normal path | Arc |
 |---|---|---|---|---|---|
-| `extract-part` | `cc_extract::extract_document_planned`, from `App::extract_reading_now` | A map has no extractive path yet: the chat model reads each part, and writes its link types and kinds of thing with the facts | System One classifies candidates from the parsers, the graph and Locate first; the chat model extracts only what no candidate holds | Candidates, classified; a chat reading only for the parts left over, the low-ranked put off | I2 |
+| `extract-part` | `cc_extract::extract_document_planned`, from `App::extract_reading_now`; its retry in halves, and the links pass of a two-pass reading | A map has no extractive path yet: the chat model reads each part, and writes its link types and kinds of thing with the facts | System One classifies candidates from the parsers, the graph and Locate first; the chat model extracts only what no candidate holds | Candidates, classified; a chat reading only for the parts left over, the low-ranked put off | I2 |
 | `summarise-document` | `cc_extract::summarise_document` | A document's summary is prose | System Two, justified: a summary is written | Written once per document and reused; a map that changed nothing writes none | I2 |
 | `summarise-folders` | `cc_extract::summarise_folders` | A folder's summary is prose | System Two, justified | Written from its documents' summaries once they stand, and reused | I2 |
 | `propose-categories` | `cc_extract::categories::grow` | A relationship no category names needs one proposed | System Two, justified: a new name is invented; System One judges what fits the categories there are | Early and bounded, in the map's first pass | I2 |
@@ -23,7 +23,7 @@ Every place the chat model is called, by its purpose: the source symbol that mak
 
 | Purpose | Symbol | Today's reason | Replacement | Normal path | Arc |
 |---|---|---|---|---|---|
-| `plan` | `Run::plan_step` | System One's pick could not act on the task, so the chat model plans | System One picks from the actions code offers, rebuilt after each observation | No planner to start a run; a plan only where the pick cannot act | I3 |
+| `plan` | `Run::plan_step` | System One's pick could not act on the task, so the chat model plans; the plan also carries two bounded choices: which angle the task takes, and whether a chat's follow-up stands on its own | System One picks from the actions code offers, rebuilt after each observation, and makes both choices | No planner to start a run; a plan only where the pick cannot act | I3 |
 | `investigate` | `Run::model_step`, before the delivery | The writer may look further with tools | System One judges whether the evidence is enough, and picks the next look-up from code's offer | Looks chosen by System One; the writer writes once | I3 |
 | `read-part` | `Run::read_parts` | The reading is longer than the writer reads at once | Code and System One rank and fit what is read | The evidence fits the writing call; parts read apart only where a long document must be read whole | I3 |
 | `brief` | `Run::brief_step`, only with the writer's material set to a brief | The writer's brief is written from what was found | Code: the evidence packet, the default | No brief call | Done |
