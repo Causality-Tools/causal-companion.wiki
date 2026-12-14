@@ -71,6 +71,10 @@ generative-first. After a minimal check that the services and capabilities answe
    protocols, the reader modes and what happens when something is missing. Remove claims that Flash is the only
    model used, or that decisions are optional or in shadow. Check the command syntax in the code, never guess it.
 
+All four are built, in arc I1: `harness host check` (S400); the settings and models each map and answer ran with
+(S401); a change to a file granted only by the person's own words, bound by code (S402, ADR 0132); the README and
+help (S404). The reader's default stays `Order` until arc I2 changes it.
+
 ## Mapping and reading
 
 ### A. Extractive and discriminative first
