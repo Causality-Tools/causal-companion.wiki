@@ -74,9 +74,11 @@ The tools live in `crates/tools/src/files.rs`.
   ask, and arrives in Word as a tracked change.
 - **The person's own words are the yes, for a file they tie a change to** (ADR 0132). "Add a row to
   `notes/plan.md`" changes that file with no ask. Code binds it, never a model: a clause of the task names that one
-  file and no other, a change word governs it, directly or through a place in it ("at the end of", "in"), and no
-  clause naming it says not to. "Read A and edit B" asks about A; "don't change B" asks; a name two files share
-  asks unless the task gives the path; a file named only inside a source asks. System One may withhold the yes when
+  file and no other, a change word governs it, directly or through a place in it ("at the end of", "in"), and
+  every sentence naming it is plain: no question, no negation, no condition or ask for leave ("if", "before",
+  "ask", "should"). "Read A and edit B" asks about A; "don't change B", "ask me before you edit B" and "who
+  edited B?" ask; a name two files share asks unless the task gives the path; a file named only inside a source
+  asks. System One may withhold the yes when
   it doubts the task asks for a change, never give it. Whatever code cannot bind asks.
 - **A task that changes other files asks once.** It states its list first; the takeover lists each file and whether
   it is created or changed, and its yes covers exactly that list for that run.

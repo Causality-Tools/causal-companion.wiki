@@ -79,7 +79,7 @@ The window offers the file tools to a run of every kind: `read_file`, `write_fil
 
 How a change is asked (ADR 0124, ADR 0132):
 
-- **A file the person's own words tie a change to is made or changed with no ask.** Code binds it: a clause of the task names exactly that file, a change word governs it, and no clause naming it says not to ([Office documents](Office-Documents#what-a-change-asks)). Their request is the yes, for exactly that file.
+- **A file the person's own words tie a change to is made or changed with no ask.** Code binds it: a clause of the task names exactly that file, a change word governs it, and no sentence naming it is a question or carries a negation, a condition or an ask for leave ([Office documents](Office-Documents#what-a-change-asks)). Their request is the yes, for exactly that file.
 - **System One may withhold that yes, never give it**: below 0.5 (`assumption`) it doubts the task asks for a change, and the person is asked. The way that granted on its reading at 0.5 is parked, switched off.
 - **System One's reading below 0.2** (`assumption`) means the task asked for no file: the run is told to deliver the text and make none.
 - **For any other file**, the task states its list and the person is asked once, for all of them, in a takeover over the whole window. For one file it shows the lines taken out and put in.
