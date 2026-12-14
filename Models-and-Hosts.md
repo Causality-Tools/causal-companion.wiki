@@ -109,6 +109,15 @@ Which a host speaks is found by a probe when the host is added or measured, and 
 with the model's digest, runtime, quantisation, whether it serves Locate and the limits tested. No ordinary
 start probes a host.
 
+**`harness host check`** checks each role's model on its host, never from the cache and with no timing (S400,
+the inversion's test F01). Roles are routed as a new project's are. The decision model and its fallback are
+asked a choice, a yes or no and a score on made-up text; Locate is asked over text with accents, an emoji and
+Han characters, and passes only when its span lands on the right characters; each chat model is asked for one
+short generation, once however many roles share it. Each line names the model's identity, the interface asked
+and whether its key was accepted. A host not answering, a key refused, a model not served, an ability not
+served, a reply that fails the decision interface's checks and an empty generation are each a named failure,
+never a turn to the chat model, and the command exits 1.
+
 - **Three decision roles**: the decision model, its fallback, and Locate. A pin wins, then the list's order.
   No chat role falls to a decision model, and no decision role to a chat model.
 - **Locate** is served only where the host serves it; Ollama's endpoint does not. Elsewhere a reading's own span

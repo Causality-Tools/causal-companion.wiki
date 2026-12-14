@@ -22,7 +22,7 @@ stories are proposed to the product owner as it comes up.
 
 | Arc | Aim | Done when | Open stories |
 |---|---|---|---|
-| I1 Trace, check and ledger | Every model call traced by role, purpose and reason; a chat model that refuses every call, for tests; each role's model checked on its host; the settings a map and a run used, shown; permission to change a file kept apart from any model's judgement; the call-site ledger; the README and help made true | F01; F14's permission cases; the ledger written | S400 to S404 |
+| I1 Trace, check and ledger | Every model call traced by role, purpose and reason; a chat model that refuses every call, for tests; each role's model checked on its host; the settings a map and a run used, shown; permission to change a file kept apart from any model's judgement; the call-site ledger; the README and help made true | F01; F14's permission cases; the ledger written | S401 to S404 |
 | I2 Mapping and reading inverted | Candidates from parsers, the graph and Locate, classified by System One, before any chat extraction; deferring low-ranked parts made the normal reader; early, bounded category discovery; enrichment that resumes, with its backlog shown | F02 to F07, F16, F19 | To propose |
 | I3 System One owns the loop | No planner needed to start a run; enough evidence judged before writing; the actions on offer rebuilt after each observation; wider candidates | F08 to F10, F17, F20 | To propose |
 | I4 Checks and caches | Routine claims checked by code and System One; cache identity; batching; Stop reaching the support check, a contradiction answer kept, the question embedded once | F11 to F13, F15, F18 | To propose |
@@ -192,9 +192,9 @@ Proposed: S221 Respond to a tender: the questions as a checklist with weights, a
 Must · Built: 5 verified, 31 built. An external review found its main paths still generative-first: the inversion above corrects them. A map and an answer quick enough to work with, each step at the lowest tier that can do it: the decision interface, Decider v1.3, the reader, categories that grow, links as proposals, and a last arc that makes the results better.
 
 ### E28 The inversion
-Must · Active: 2 built, 5 proposed. System One takes over the thinking the chat model does on the main paths, instead of running beside it, in the directive's order: trace and check, mapping and reading, the agent's loop, checks and caches, then proof by tests F01 to F20 ([The inversion](The-Inversion)).
+Must · Active: 3 built, 4 proposed. System One takes over the thinking the chat model does on the main paths, instead of running beside it, in the directive's order: trace and check, mapping and reading, the agent's loop, checks and caches, then proof by tests F01 to F20 ([The inversion](The-Inversion)).
 
-Proposed: S400 F01: each role's model checked on its host; S401 The settings a map and a run used, shown; S402 Permission to change a file, apart from any model's judgement; S403 The call-site ledger; S404 The README, the set-up and the `harness` help made true.
+Proposed: S401 The settings a map and a run used, shown; S402 Permission to change a file, apart from any model's judgement; S403 The call-site ledger; S404 The README, the set-up and the `harness` help made true.
 
 ## What is owed
 
@@ -223,4 +223,5 @@ Every Built story owes its review with its epic (ADR 0096), held until the offic
 - **E23 Task kinds:** a turn of each kind seen in the app (S181 to S186, S245, S248, S250).
 - **E24 The open document:** edits and drafts into the open document seen in the app (S194 to S196, S264, S274, S350); whether an edit's line of three times and 400 characters is right (S265).
 - **E26 Skills in the box:** each skill in the box started in the app, the tender checklist on the public sample bid folder (S220, S222 to S224, S253).
+- **E28 The inversion:** `harness host check` run once on the approved hosts, the live half of F01 (S400).
 - **E27 System One first:** looks at the window (S361 to S363, S367); a run with the decision model away, end to end (S372); S373's line calibrated; a made-up folder mapped twice (S374); a map with no request timed out (S375); the map's links against labels (S376); an ask that cites a passage it was never shown (S377); the arc's first measure (S384).

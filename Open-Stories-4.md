@@ -6,20 +6,6 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ### Arc I1 · Trace, check and ledger
 
-### S400 · F01: each role's model checked on its host
-**MoSCoW-Must** · Needs: none · State: Proposed
-
-As the product owner, I want one command that checks each pinned model's identity and abilities on the hosts, so that a missing ability is seen before a map or an ask relies on it.
-
-**Acceptance criteria**
-- [ ] One command asks each decision role's model, never from the cache, for one choice, one yes or no, one score and one Locate over text with accented and non-Latin characters, whose span must come back at the right character offsets; and asks the chat model for one short generation.
-- [ ] For each role it reports the host, the model, its identity (the digest or revision its host serves), the protocol, whether the key was accepted, and each ability passed or failed. No timing.
-- [ ] It extends the decision probe S359 built; it does not replace it.
-- [ ] Failure states, each a named line, never a silent turn to the chat model: the host cannot be reached; the key is refused; the model is not served; an ability is not served; a reply fails the decision interface's checks (an error, never a "no"); the generation comes back empty.
-- [ ] Run once on the approved hosts at the arc's end. The hosts' addresses and identities stay off this wiki.
-
-**Specified by:** [The inversion](The-Inversion#before-the-inversion) (1).
-
 ### S401 · The settings a map and a run used, shown
 **MoSCoW-Must** · Needs: none · State: Proposed
 
