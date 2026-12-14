@@ -6,22 +6,6 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ### Arc I1 · Trace, check and ledger
 
-### S399 · A chat model that refuses every call, and checks over the trace
-**MoSCoW-Must** · Needs: S398 · State: Proposed
-
-As the builder, I want a chat model that refuses every call and checks over the trace, so that tests F02 to F20 fail a path that calls the chat model where none should be needed.
-
-**Acceptance criteria**
-- [ ] A test can make every chat call fail as refused, and every refused call is traced with its purpose.
-- [ ] Checks over the trace: no chat call at all; only the purposes allowed; one purpose before another (the evidence check before the first writer call); and more than one writer call only with a recorded reason.
-- [ ] A chat call answered from the cache fails the checks as a live one does: a saved reply cannot hide a dependency, and the cache is never cleared.
-- [ ] Tests run the product's normal defaults: no fast path that only tests take.
-- [ ] Self-tests: a path that calls the chat model from the cache, and one that calls it live, both fail the no-chat check; a path that asks only System One passes.
-- [ ] A test pins today's map of the sample folder: it calls the chat model to extract. Arc I2 turns it around.
-- [ ] Failure states: a check that fails names each call it did not allow, by tier, role and purpose.
-
-**Specified by:** [The inversion](The-Inversion#functional-acceptance).
-
 ### S400 · F01: each role's model checked on its host
 **MoSCoW-Must** · Needs: none · State: Proposed
 

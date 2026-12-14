@@ -47,10 +47,15 @@ The gate needs `cargo-deny` and `cargo-vet` installed, and `npm ci` run in `apps
 The inversion is proven by functional tests of the execution path, F01 to F20
 ([The inversion](The-Inversion#functional-acceptance)), not by benchmarks.
 
-- **A recording model adapter**, or the existing mock and replay, asserts each call's order, role and purpose.
-- **A chat model that refuses every call** stands in where none should be needed: known-domain mapping, answers
-  the graph holds, supported atomic claims, ordinary multi-hop look-ups. A call that should have gone fails the
-  test even when the answer is right; an expected escalation allows only that call.
+- **The trace records each call's order, tier, role and purpose**, whether the cache or the host answered
+  (`--trace`, S398). Checks over it (`cc_models::paths`) assert no call to the chat model, chat calls only for the
+  purposes allowed, one call before another (the evidence check before the first writer call), and the answer
+  written once; a check that fails names each call it did not allow.
+- **A chat model that refuses every call** (the stub host's `refuse_chat`) stands in where none should be needed:
+  known-domain mapping, answers the graph holds, supported atomic claims, ordinary multi-hop look-ups. A call that
+  should have gone fails the test even when the answer is right; an expected escalation allows only that call.
+  The app's path tests live together (`crates/app/src/tests/paths.rs`); the first pins today's map, which still
+  asks the chat model to extract, until arc I2 turns it around.
 - **Every call a role makes is asserted, answered from the cache or not**, so a saved reply cannot hide a
   dependency; the cache is never cleared. Saved replies live in the data folder (`cache.db`), so a live path run
   that must reach the model uses a fresh data folder.
