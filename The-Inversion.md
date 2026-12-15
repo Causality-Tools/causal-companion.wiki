@@ -73,16 +73,18 @@ generative-first. After a minimal check that the services and capabilities answe
 
 All four are built, in arc I1: `harness host check` (S400); the settings and models each map and answer ran with
 (S401); a change to a file granted only by the person's own words, bound by code (S402, ADR 0132); the README and
-help (S404). The reader's default stays `Order` until arc I2 changes it.
+help (S404). Arc I2 makes `Defer` the reader's default.
 
 ## Mapping and reading
 
 ### A. Extractive and discriminative first
 
-Today a map calls the chat model's extraction before categories and focus. Focus (`cc-extract/src/focus.rs`)
-pairs things from parsed and known things and from what the generative reading found, after that reading, with
-caps of 24 passages a map, 16 things and 10 first pairs a passage, and 400 characters' proximity. It is good
-scaffolding, but it risks paying for two pipelines and missing candidates no reading produced.
+As built in arc I2, a map finds candidate things by rule (`cc-extract/src/found.rs`: names, dates, amounts and
+the clauses either side of a word of cause or time), System One types them, and focus classifies their links
+before any chat reading; the chat model reads only the passages left over ([Reading a folder](Reading-a-Folder)).
+Focus keeps its caps of 24 passages a map, 16 things and 10 first pairs a passage, and 400 characters'
+proximity. Locate answers a specific description but not a list, so it is used for a link's words, not to find
+candidates. Not yet built: candidates from the graph's aliases, relations across passages and through pronouns.
 
 **Target**: index → structural preview → bundled skim → candidate entities and events from parsers, the graph
 and Locate → early novelty and category proposals → typed classification with evidence → deterministic write to
@@ -101,8 +103,9 @@ visible and can be retried. Test corrections and a source's deletion.
 ### B. A real reading funnel
 
 The reader supports `Order` and `Defer`; its queue (`cc-extract/src/reader/queue.rs`) has coverage floors, a
-stable low-priority sample, a deferred share and a weighted curiosity heuristic. `Order`, the default, still
-sends low parts to close reading within the usual caps: a safe transition, not the goal.
+stable low-priority sample, a deferred share and a weighted curiosity heuristic. `Defer` is the default since
+arc I2: a part the skim scores low throughout gets no things, focus or reading in that map, stays indexed and is
+kept, and the map's report counts the passages indexed, skimmed, looked at, put off, waiting and failed.
 
 - **Bounded deferred reading becomes the normal profile** once these tests pass. Indexing, an explicit report of
   incomplete coverage, and a manual full read all stay. Unread text is never absence of evidence.
@@ -117,8 +120,8 @@ sends low parts to close reading within the usual caps: a safe transition, not t
 ### C. The living ontology
 
 Categories (`cc-extract/src/categories.rs`) are proposed in batches of 12 passages of up to 1,500 characters,
-with verbatim examples checked, and admitted as provisional; focus freezes them before it classifies. Discovery
-moves earlier, with a queue for unknowns found later. A new, high-impact one-off stays visible even when it does
+with verbatim examples checked, and admitted as provisional; focus freezes them before it classifies. Since arc I2
+discovery comes before focus in the same map, and once a category stands only focus queues unknowns. A new, high-impact one-off stays visible even when it does
 not earn a permanent type. Each category carries a definition, a parent, domain and range, a direction, positive
 and negative examples, provenance, status and version. Subsumption is checked by meaning, not only by verbatim
 evidence; a specialised relation is not causal by default, and no transitivity is inferred from a name. A new

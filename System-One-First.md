@@ -6,13 +6,14 @@ where the code falls short of it today, and says how the work will be judged. Th
 
 ## Where things stand
 
-- **The code does not yet meet the rule.** An external review of the code (directive v2.3, 14 December 2026)
-  found that System One was added beside the chat model's work instead of taking it over. The main paths of a
-  map and an ask are still generative-first.
-- **Every deviation it names holds at the code's tip** (`ddabc7d0`, checked 14 December 2026); see
-  [below](#where-the-code-falls-short).
-- **The next milestone corrects the default paths.** It does not add more System One features beside the old
-  ones ([The inversion](The-Inversion)).
+- **The code does not yet meet the rule everywhere.** An external review of the code (directive v2.3, 14
+  December 2026, at `ddabc7d0`) found that System One was added beside the chat model's work instead of taking
+  it over; see [below](#where-the-code-falls-short).
+- **A map now meets it** (arc I2): code and System One find things and classify their links before any chat
+  reading, the reader defers by default, and categories are found before focus. Deviations 1, 2 and 5 are
+  corrected.
+- **An ask, the checks and the caches do not yet** (deviations 3, 4, 6 and 7). The milestone corrects the
+  default paths; it does not add System One features beside the old ones ([The inversion](The-Inversion)).
 
 ## The rule
 
@@ -79,11 +80,11 @@ entry points.
 
 | Deviation | Today | Correction | Proof |
 |---|---|---|---|
-| **1. Graph extraction is generative first** | A map runs the chat model's close reading (`extract_document_planned` in `crates/app/src/work.rs`) before categories (`categories::grow`) and focus (`focus::focus`). System One works downstream of generative extraction | Build candidates from structural parsing, the graph and Locate first, and classify them directly. Only unresolved cases go to generative discovery, then are classified again | A cold fixture of known relations makes evidence-backed things and links with the chat model off; the trace shows no generative extractor |
-| **2. The skim reduces no work** | The reader's default is `ReaderMode::Order` (`Levers::default` in `crates/app/src/lib.rs`); low-priority parts are still read closely within the usual limits | Bounded `Defer` becomes the standard adaptive policy once coverage is tested. Indexing is kept apart from understanding, and deferred work is kept | A low-ranked passage is not read closely in the first map, stays searchable, and is found by a later targeted question |
+| **1. Graph extraction is generative first** | Corrected (arc I2): code finds candidates (`found::find`), System One types them and focus classifies their links before the chat model's reading (`extract_document_planned`), which reads only the parts left over | Build candidates from structural parsing, the graph and Locate first, and classify them directly. Only unresolved cases go to generative discovery, then are classified again | A cold fixture of known relations makes evidence-backed things and links with the chat model off; the trace shows no generative extractor |
+| **2. The skim reduces no work** | Corrected (arc I2): the reader's default is `ReaderMode::Defer` (`Levers::default` in `crates/app/src/lib.rs`); a low part gets no things, focus or reading in that map, and stays indexed | Bounded `Defer` becomes the standard adaptive policy once coverage is tested. Indexing is kept apart from understanding, and deferred work is kept | A low-ranked passage is not read closely in the first map, stays searchable, and is found by a later targeted question |
 | **3. An ordinary question needs the chat model** | `ask_with` in `crates/app/src/work.rs` needs a planner route before the run starts | No planner needed for questions code and System One can answer; generative capability is bound only at a justified escalation | With the chat model unreachable or refusing, a known graph question returns the fact and its source, not an error or an invented answer |
 | **4. Writing before deciding** | The follow-up (`further_step` in `crates/core/src/run.rs`) takes what is missing, and the look-ups, from the first generated answer | A typed objective, its open requirements and the evidence found are kept; System One judges whether the evidence is enough before a writer is called, and the actions on offer are rebuilt after each observation | A two-hop question finds a new target, fetches it and passes the evidence gate before the first writer call; a normal answer is written once |
-| **5. New categories come after generative reading** | `categories::grow` runs after the chat model's extraction, then focus | An early skim for subject and novelty, bounded category proposals where needed, checked, then classified by System One; later unknowns are queued | A new-domain fixture runs one bounded discovery stage and applies the new category to later examples with no generative extraction for each |
+| **5. New categories come after generative reading** | Corrected (arc I2): `categories::grow` runs before focus, which is offered a category in the map that admits it; once one stands, only focus queues unknowns | An early skim for subject and novelty, bounded category proposals where needed, checked, then classified by System One; later unknowns are queued | A new-domain fixture runs one bounded discovery stage and applies the new category to later examples with no generative extraction for each |
 | **6. Verification still leans on the chat model** | The support check (`crates/app/src/support.rs`) screens with System One but has the chat model split claims and judge every fact System One did not rule out | Typed claims where possible, exact checks, and System One classifying support for routine cases; the chat model only for nuanced or ambiguous claims, or splitting free text | Known supported and contradicted atomic claims are checked with the chat checker off; uncertain claims are never marked verified |
 | **7. Narrow, fixed candidates** | `task_candidates` offers at most three things and three documents (a fallback scan of 200 links, by name and word); focus takes 24 passages a map, 16 things and 10 pairs a passage, within 400 characters | Graph walks, aliases, hybrid search and resumable candidates; the actions allowed are rebuilt from what was observed | A paraphrased multi-hop question finds an action that was not on offer before; unfinished candidates stay visible, never counted as examined |
 
@@ -158,19 +159,21 @@ in this order.
 | Embed | In-app embedding model | Each new passage becomes a vector, for search by meaning |
 | Skim | System One | One request a passage, a bundle of yes-or-no and level questions: how causal, how important, what it is about, whether it states a relationship no link type names, one question for each link type. The passage's skim card is kept |
 | Document type | System One | Which of the project's document types a file is, only when the project holds types. A suggestion only |
-| Close reading | The chat model | Each part (up to 12,000 characters) is read into things and links, each with a quote, in the skim's order, side by side across hosts. A part that answers empty, or runs past its reply cap, is asked again in halves |
+| Things | Code, then System One | Code finds candidates in each passage: names, dates, amounts, and the clauses either side of a word of cause or time. System One says what each is, in one request a passage. Each is kept with its exact words. A passage the reader puts off is not looked at |
+| Close reading of what is left over | The chat model | Only the parts (up to 12,000 characters) holding a passage the skim found likely to state a relationship, in which code and System One found fewer than two things. A part not yet looked at waits; nothing is read in System One's place |
 | Same person or organisation, within a project | Code | Joined by safe rules on names; a name that fits several people is listed for the person |
 | Summaries | The chat model | Each changed document, each sentence resting on a quoted passage; then each folder, bottom up |
-| The folder's own categories | The chat model, then code | One request a map with passages that state a relationship no type names; code admits or refuses each category proposed |
-| Focus: links by decision | System One, then code | For each pair of things near each other in a passage: is a relationship stated, and which link the pair's kinds allow. Code's link policy writes a link or keeps a proposal with its reason |
+| The folder's own categories | The chat model, then code | One request a map with passages that state a relationship no type names; code admits or refuses each category proposed. Offered to focus in the same map; once one stands, only focus queues a passage |
+| Focus: links by decision | System One, then code | For each pair of things near each other in a passage: is a relationship stated, and which link the pair's kinds allow. Code's link policy writes a link or keeps a proposal with its reason. With no Locate, a link stands on a reading's span or the passage's one sentence naming both ends |
 | Locate | System One | The exact words that state a link, where a host serves Locate; code checks the span against the source |
 | Same events | Code, then System One | Code finds candidate pairs from an index of names and linked things; System One judges each. At 0.8 or more they are joined; an unsure pair stays two and is listed |
 | Same person or organisation, across Shared projects | System One | 0.9 or more joined, 0.4 or less different, between listed for the person |
 | The Wiki | Code, then the chat model | Code writes the pages, places links and events in chapters and builds the index; the chat model writes each changed chapter's digest and page overviews |
 
-A map the app starts on its own reads what is new or changed and skips categories, focus, joining and the
-step across projects. With System One first off, a map reads every part with the chat model and skips
-categories, focus and joining.
+A map the app starts on its own reads what is new or changed, finds things and classifies links, and skips
+categories, joining and the step across projects. With System One first off, or no decision model set up, a map
+reads every part with the chat model and skips things, categories, focus and joining. The map's report counts
+the passages indexed, skimmed, looked at, put off, waiting and failed.
 
 ### An ask today
 
