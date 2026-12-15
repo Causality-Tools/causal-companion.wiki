@@ -224,4 +224,3 @@ Every Built story owes its review with its epic (ADR 0096), held until the offic
 - **E24 The open document:** edits and drafts into the open document seen in the app (S194 to S196, S264, S274, S350); whether an edit's line of three times and 400 characters is right (S265).
 - **E26 Skills in the box:** each skill in the box started in the app, the tender checklist on the public sample bid folder (S220, S222 to S224, S253).
 - **E27 System One first:** looks at the window (S361 to S363, S367); a run with the decision model away, end to end (S372); S373's line calibrated; a made-up folder mapped twice (S374); a map with no request timed out (S375); the map's links against labels (S376); an ask that cites a passage it was never shown (S377); the arc's first measure (S384).
-- **E28 The inversion:** the settings an answer ran with seen in the app (S401); a named file changed unasked, and one only read asked about, seen in the app (S402).

@@ -78,8 +78,9 @@ The tools live in `crates/tools/src/files.rs`.
   every sentence naming it is plain: no question, no negation, no condition or ask for leave ("if", "before",
   "ask", "should"). "Read A and edit B" asks about A; "don't change B", "ask me before you edit B" and "who
   edited B?" ask; a name two files share asks unless the task gives the path; a file named only inside a source
-  asks. System One may withhold the yes when
-  it doubts the task asks for a change, never give it. Whatever code cannot bind asks.
+  asks. Words in double quotes are what is to be written, not the request: `add "do not park by the gate" at the
+  end of B` changes B with no ask. System One may withhold the yes when it doubts the task asks for a change,
+  never give it. Whatever code cannot bind asks.
 - **A task that changes other files asks once.** It states its list first; the takeover lists each file and whether
   it is created or changed, and its yes covers exactly that list for that run.
 - **One file off any list is asked on its own**, in a takeover titled "Create" or "Change" with the file's path and
