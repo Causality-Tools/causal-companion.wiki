@@ -135,7 +135,7 @@ the backlog is worked fairly under the caps.
 Today the core (`offer.rs`, `run.rs`) has bounded first picks, a plain-fact path from the graph and look-up
 selection. Since arc I3, System One judges what was found before any writing; short, code rebuilds the offer
 from what the look-ups found, for at most three rounds, and a plan the chat model wrote returns to the same
-judgement. The further look after writing stays only where that judgement is not asked. Since arc I3 a run starts with no chat model where System One is on, and a question naming no thing
+judgement. The further look after writing stays only where that judgement is not asked or fails. Since arc I3 a run starts with no chat model where System One is on, and a question naming no thing
 the map resolves is offered the things in the passages search found; `task_candidates` still offers at most
 three things and three documents.
 
