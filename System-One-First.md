@@ -218,5 +218,5 @@ The chat model plans in place of the pick when the kind is unsettled; for resear
 work that changes files; when a project offers a choice of perspective; for any follow-up in a chat; and when
 a skill is in use (`planner_must_plan` in `crates/core/src/run.rs`). With no chat model set up, only research,
 filling a response and changing files end the run there, saying they need one; the rest go on from the task's own
-words ([Asking](Asking#the-planner)). Each decision a run asks is traced and kept under its step: the route, the pick,
-a take, a rank (`decision_purpose`).
+words ([Asking](Asking#the-planner)). Each decision a run asks is traced and kept under its step: the route, the route asked again,
+the pick, a take, a rank (`decision_purpose`).

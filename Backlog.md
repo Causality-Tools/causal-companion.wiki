@@ -24,7 +24,7 @@ stories are proposed to the product owner as it comes up.
 |---|---|---|---|
 | I1 Trace, check and ledger | Every model call traced by role, purpose and reason; a chat model that refuses every call, for tests; each role's model checked on its host; the settings a map and a run used, shown; permission to change a file kept apart from any model's judgement; the call-site ledger; the README and help made true | F01; F14's permission cases; the ledger written | None: built |
 | I2 Mapping and reading inverted | Candidates from parsers, the graph and Locate, classified by System One, before any chat extraction; deferring low-ranked parts made the normal reader; early, bounded category discovery; enrichment that resumes, with its backlog shown | F02 to F07, F16, F19 | None: built (S405 to S410), each F a path test |
-| I3 System One owns the loop | No planner needed to start a run; enough evidence judged before writing; the actions on offer rebuilt after each observation; wider candidates | F08 to F10, F17, F20 | S420; the loop's stories to propose. Built: S411, S412, S414, S418, S419 |
+| I3 System One owns the loop | No planner needed to start a run; enough evidence judged before writing; the actions on offer rebuilt after each observation; wider candidates | F08 to F10, F17, F20 | S420; the loop's stories to propose. Built: S411, S412, S414, S418, S419, S421 |
 | I4 Checks and caches | Routine claims checked by code and System One; cache identity; batching; Stop reaching the support check, a contradiction answer kept, the question embedded once | F11 to F13, F15, F18 | To propose |
 | I5 Proven | Every F test passing on the normal defaults; the report the directive asks for | F01 to F20 | To propose |
 
@@ -192,9 +192,9 @@ Proposed: S221 Respond to a tender: the questions as a checklist with weights, a
 Must · Built: 5 verified, 31 built. An external review found its main paths still generative-first: the inversion above corrects them. A map and an answer quick enough to work with, each step at the lowest tier that can do it: the decision interface, Decider v1.3, the reader, categories that grow, links as proposals, and a last arc that makes the results better.
 
 ### E28 The inversion
-Must · Active: 18 built, 1 active. System One takes over the thinking the chat model does on the main paths, instead of running beside it, in the directive's order: trace and check, mapping and reading, the agent's loop, checks and caches, then proof by tests F01 to F20 ([The inversion](The-Inversion)).
+Must · Active: 19 built, 1 active. System One takes over the thinking the chat model does on the main paths, instead of running beside it, in the directive's order: trace and check, mapping and reading, the agent's loop, checks and caches, then proof by tests F01 to F20 ([The inversion](The-Inversion)).
 
-Arcs I1 and I2 are built (S398 to S410); arc I3 is built in part (S411, S412, S414, S418, S419), S420 is active, and the loop's stories are to propose.
+Arcs I1 and I2 are built (S398 to S410); arc I3 is built in part (S411, S412, S414, S418, S419, S421), S420 is active, and the loop's stories are to propose.
 
 ## What is owed
 
@@ -223,5 +223,5 @@ Every Built story owes its review with its epic (ADR 0096), held until the offic
 - **E23 Task kinds:** a turn of each kind seen in the app (S181 to S186, S245, S248, S250).
 - **E24 The open document:** edits and drafts into the open document seen in the app (S194 to S196, S264, S274, S350); whether an edit's line of three times and 400 characters is right (S265).
 - **E26 Skills in the box:** each skill in the box started in the app, the tender checklist on the public sample bid folder (S220, S222 to S224, S253).
-- **E28 The inversion:** pictures of a run with no chat model in the window (S411, S414); a "why" from the map run live with a chat model present, and F08 and trace C proven at the default routing, not only with routing off (S411, S412).
+- **E28 The inversion:** pictures of a run with no chat model in the window (S411, S414); an unsure route asked again, seen live (S421).
 - **E27 System One first:** looks at the window (S361 to S363, S367); a run with the decision model away, end to end (S372); S373's line calibrated; a made-up folder mapped twice (S374); a map with no request timed out (S375); the map's links against labels (S376); an ask that cites a passage it was never shown (S377); the arc's first measure (S384).

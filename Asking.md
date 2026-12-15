@@ -71,8 +71,9 @@ Files the task names that are not mapped yet are read directly for an unchecked 
 
 1. **A kind the person chose stands**, from the composer's picker or a skill. It is not routed.
 2. **A kind still open is routed by System One**: one choice over the kinds, with "unknown" offered. Sure at 0.7 or more (`assumption`), it acts. Fill a response is never chosen this way.
-3. **Unsure, "unknown", no answer, or in the 1 in 20 sample** kept to learn from: the chat model's planner chooses the kind as part of its plan.
-4. **A kind given by the code that asks**, as a filled slot gives an answer, stands. System One's reading of it is recorded only.
+3. **Unsure or "unknown"**, where the planner would choose: System One is asked once more, a narrower choice between the kind given and its own leading other kind, sure at the same 0.7 (S421, ADR 0135).
+4. **Still unsure, no answer, or in the 1 in 20 sample** kept to learn from (drawn by the task's words, so a task is always in it or never): the chat model's planner chooses the kind as part of its plan.
+5. **A kind given by the code that asks**, as a filled slot gives an answer, stands. System One's reading of it is recorded only.
 
 The turn shows the kind chosen. The person can ask again as another kind ([Task Kinds](Task-Kinds#how-a-kind-is-chosen)).
 

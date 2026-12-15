@@ -32,7 +32,7 @@ Every task has a kind, and the kind sets the rules that bind it (ADR 0101): whet
 
 1. **The person or a skill.** The composer's kind picker reads "Let the Companion decide" by default and lists the eight kinds, each unchecked one marked "(not source-checked)". A skill the person starts carries its kind. **Fill a response is only ever started this way.**
 2. **System One's route**, for a kind left open: one choice over the kinds, with "unknown" offered, acting at 0.7 (`assumption`).
-3. **The chat model's planner**, where System One is unsure, says "unknown", does not answer, or the task falls in the 1 in 20 kept to learn from. The plan then names the kind.
+3. **The chat model's planner**, where System One is still unsure when asked again between two kinds (S421), does not answer, or the task falls in the 1 in 20 kept to learn from. The plan then names the kind.
 
 The planner is told:
 
