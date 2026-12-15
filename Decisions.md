@@ -70,7 +70,8 @@ The architecture decisions in force, by area and by number, each in a sentence o
 - **ADR 0106 · Browser work is research for now**, switched on in the window; operating a browser waits for a spike (S230). Amends 0005 and 0018.
 - **ADR 0133 · With no chat model, a run quotes its sources** (S411, 15 December 2026): with System One on, a run starts with no chat model; what code and System One can answer is answered, and prose nobody can write is the passages found, in their sources' own words, with a caveat that no model wrote or chose them. A plan nobody can write ends the run saying why.
 - **ADR 0134 · A "why" the map states a cause for is answered from the map** (S412, 15 December 2026): only from its stated causal links, each given as its source states it, never as a cause the app established. Reverses the quick answer's rule that a "why" never takes the map's path (S378).
-- **ADR 0110 · A run analyses the task once, looks everything up at once in code, and writes once**; one more pass only for a named gap, and a task that needs no lookup makes none. Amends 0089.
+- **ADR 0110 · A run analyses the task once, looks everything up at once in code, and writes once**; one more pass only for a named gap, and a task that needs no lookup makes none. Amends 0089; amended by 0136.
+- **ADR 0136 · System One judges what was found before any writing** (S415, S416, 15 December 2026): short, code offers what the findings name, System One takes, and it judges again, for at most three rounds; a plan the chat model wrote returns to the same judgement. Where it judged, the writer writes once and the further look after writing is parked behind its lever. Amends 0110.
 
 ## The product, the app and documents
 
