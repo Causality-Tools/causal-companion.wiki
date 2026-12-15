@@ -109,7 +109,7 @@ The chat model writes a structured plan where code cannot list the arguments, an
 - a perspective to pick, where a project still holds more than its default one (perspectives are parked by ADR 0107, but one a project holds still frames its answers);
 - System One picked the hand-up, was unsure, took nothing, named something not offered, or did not answer.
 
-**With no chat model set up** (and System One on), nothing is handed up that need not be: the kind given stands; a follow-up, a skill or a perspective goes on from the task's own words, and its step says what was not read; the pick offers neither writing nor the hand-up; and where System One is unsure, the run looks up what was offered. Research, a response to fill and work that changes files end the run, saying a chat model is needed (`core/no-chat-model`).
+**With no chat model set up** (and System One on), nothing is handed up that need not be: the kind given stands; a follow-up, a skill or a perspective goes on from the task's own words, and its step says what was not read; the pick offers neither writing nor the hand-up; and where System One is unsure, leaves every look-up or does not answer, the run looks up what was offered. Nothing is read in parts, no chat is summarised, and no writer's room is fitted. Research, a response to fill and work that changes files end the run, saying a chat model is needed (`core/no-chat-model`).
 
 The plan names the approach, what to look for, every look-up with its arguments, and up to four parts of the question. Where the kind is open it also names the kind. A run looks everything up at once and writes once (ADR 0110). With no decision model set up at all, the chat model plans every run.
 
@@ -136,7 +136,7 @@ The window offers the file tools to every kind. A Private project is never offer
 - **What the writer is shown** is an evidence packet: each statement once, with the handles of the quotes that say it. Exact repeats in one document are folded; the same words in another document stay, as a source that agrees on its own; words that differ by a figure, a date or a "not" stay apart. Past the writing call's room, System One ranks the lines first.
 - **Material too long for one reading** is read in parts by part readers side by side across hosts, each a sub-run with its own share of the budget, then written from their notes.
 - **The writer writes once.** A first writing that names what it lacks gets one further look, run the same way ("Looking once more for N things"). Where code's rules leave a choice, System One may stop it, when sure at 0.7 (`assumption`); a checked kind that names gaps always looks. There is no second.
-- **With no chat model to write**, code quotes instead: the passages given with the question and those the look-ups found, as they stand, those sharing most words with the question first and none that shares no word, at most eight, each citing its source. The answer says no model wrote or chose its words.
+- **With no chat model to write**, code quotes instead: the passages given with the question and those the look-ups found, in their sources' own words (never a summary a model wrote), those sharing most words with the question first and none that shares no word, at most eight, each citing its source. The answer says no model wrote or chose its words.
 - **The verifier**, in code, checks each claim of a checked kind; one repair round follows if it drops a claim ([Cited Answers](Cited-Answers#the-verifier)).
 
 ## The turn plan and the plan card
