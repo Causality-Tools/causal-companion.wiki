@@ -43,7 +43,7 @@ Some maps run fewer steps:
 - **Neither a chat model nor System One set up**: the map ends after step 3, before the skim.
 - **System One with no chat model**: the map runs; what is left over for reading, the summaries, the categories and the Wiki's prose wait for a chat model, said.
 - **A chat model with no System One**: nothing is skimmed and the chat model reads every part, as step 8 describes.
-- **A map the app starts on its own**, when a mapped project is opened, reads new and changed files (steps 1 to 9, things among them), classifies their links (step 12) and writes the pages. It summarises no folder and skips categories, joining and the step across projects, and its chat reading is held to the month's budget ([below](#budgets-and-caps)). With nothing new it asks no model and shows nothing.
+- **A map the app starts on its own**, when a mapped project is opened, reads new and changed files (steps 1 to 9, things among them), classifies their links (step 12) and writes the pages. It summarises no folder and skips categories, joining and the step across projects, and its chat reading is held to the month's budget ([below](#budgets-and-caps)). Where parts are put off or wait, it takes up a share of them, so they move on with each opening until none is left; with nothing new and nothing put off or waiting, it asks no model and shows nothing.
 - **System One first switched off**: the chat model reads every part, and things, categories, focus and joining are skipped.
 
 ## Finding and parsing files
@@ -111,12 +111,12 @@ Before any chat reading, code finds the candidate things of each passage and Sys
 - **Code finds candidates by rule**: dates and amounts by their patterns; names as runs of capitalised words; and the clauses either side of a word of cause or time ("because", "led to", "after"), each a candidate event. At most 24 a passage (`assumption`).
 - **System One says what each is**, in one request a passage: an event, a person, an organisation, a place, a claim, an issue, a task, or no thing of its own. Kept at 0.6 (`assumption`). Dates and amounts are typed by rule.
 - **Each thing is kept with its exact words** as evidence, under the passage and the version it was found under, so a changed or deleted source takes it back. An event takes its document's date.
-- **Each passage once**: one looked at is not asked again; a failed request is tried again at the next map, three times at most; a Stop is no try. Up to 400 passages a map (`assumption`).
+- **Each passage once** under a version (the rules, the questions, the ontology and the model): one looked at is not asked again; a failed request is tried again at the next map, three times at most; a Stop, or a request that failed as the decision model went away, is no try. Up to 400 passages a map (`assumption`). A new version looks again, and its finding replaces the old one's; a passage that leaves the folders and comes back is looked at again.
 - **Never a link.** A word of time or cause makes candidates, never a link: links are focus's ([below](#focus-the-closer-reading)), and coming first in time is never a cause.
 
 ## Extraction
 
-The chat model reads only what code and System One leave over: the parts holding a passage the skim found likely to state a relationship, in which they found fewer than two things. A part they mapped is recorded as done, asked of no model; a part holding a passage they have not yet looked at waits, never read in System One's place. With System One first off, or none set up, every part is read ([Causal graph](Causal-Graph)).
+The chat model reads only what code and System One leave over: the parts holding a passage the skim found likely to state a relationship, in which they found fewer than two things. A part they mapped is recorded as done, asked of no model; a part holding a passage they have not yet looked at waits, never read in System One's place, and so does what is left over where no chat model is set up. With System One first off, or none set up, every part is read, those code mapped before among them ([Causal graph](Causal-Graph)).
 
 - **In parts.** A part is a run of whole passages up to 12,000 characters. Each part after the first starts with the last passage of the part before, so a sentence across the seam is read whole.
 - **One combined pass by default**: each part is asked once for its things and links, each link with a reason and a quote. Two passes (things, then the links between them) are a switch kept with the project and off by default (ADR 0030).
