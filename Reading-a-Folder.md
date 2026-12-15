@@ -108,7 +108,7 @@ A document type is a kind of document the person defines: a name, how to recogni
 
 Before any chat reading, code finds the candidate things of each passage and System One says what each one is.
 
-- **Code finds candidates by rule**: dates and amounts by their patterns; names as runs of capitalised words; and the clauses either side of a word of cause or time ("because", "led to", "after"), each a candidate event. At most 24 a passage (`assumption`).
+- **Code finds candidates by rule**: dates and amounts by their patterns; names as runs of capitalised words; and the clauses either side of a word of cause or time ("because", "led to", "after"), or of one of consequence straight after a comma or a semicolon ("so", "therefore"), each a candidate event. At most 24 a passage (`assumption`).
 - **System One says what each is**, in one request a passage: an event, a person, an organisation, a place, a claim, an issue, a task, or no thing of its own. Kept at 0.6 (`assumption`). Dates and amounts are typed by rule.
 - **Each thing is kept with its exact words** as evidence, under the passage and the version it was found under, so a changed or deleted source takes it back. An event takes its document's date.
 - **Each passage once** under a version (the rules, the questions, the ontology and the model): one looked at is not asked again; a failed request is tried again at the next map, three times at most; a Stop, or a request that failed as the decision model went away, is no try. Up to 400 passages a map (`assumption`). A new version looks again, and its finding replaces the old one's; a passage that leaves the folders and comes back is looked at again.

@@ -134,7 +134,9 @@ the backlog is worked fairly under the caps.
 
 Today the core (`offer.rs`, `run.rs`) has bounded first picks, a plain-fact path from the graph, look-up
 selection and a decision to look further, but the further look comes after the first writing and takes its gaps
-from it. `ask_with` needs a planner route first, and `task_candidates` offers three things and three documents.
+from it. Since arc I3 a run starts with no chat model where System One is on, and a question naming no thing
+the map resolves is offered the things in the passages search found; `task_candidates` still offers at most
+three things and three documents.
 
 - **Extend the state machine; add no second agent.** Its state holds a typed objective, the requirements, the
   evidence handles, the actions already run, open slots, the graph's current frontier, contradictions and the

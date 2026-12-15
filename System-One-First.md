@@ -12,8 +12,11 @@ where the code falls short of it today, and says how the work will be judged. Th
 - **A map now meets it** (arc I2): code and System One find things and classify their links before any chat
   reading, the reader defers by default, and categories are found before focus. Deviations 1, 2 and 5 are
   corrected.
-- **An ask, the checks and the caches do not yet** (deviations 3, 4, 6 and 7). The milestone corrects the
-  default paths; it does not add System One features beside the old ones ([The inversion](The-Inversion)).
+- **An ask partly does** (arc I3, its first stories): it starts with no chat model where System One is on, a
+  "why" the map states a cause for is answered from the map, and each decision is traced under its step.
+- **The agent's loop, the checks and the caches do not yet** (deviations 3 in part, 4, 6 and 7). The milestone
+  corrects the default paths; it does not add System One features beside the old ones
+  ([The inversion](The-Inversion)).
 
 ## The rule
 
@@ -82,11 +85,11 @@ entry points.
 |---|---|---|---|
 | **1. Graph extraction is generative first** | Corrected (arc I2): code finds candidates (`found::find`), System One types them and focus classifies their links before the chat model's reading (`extract_document_planned`), which reads only the parts left over | Build candidates from structural parsing, the graph and Locate first, and classify them directly. Only unresolved cases go to generative discovery, then are classified again | A cold fixture of known relations makes evidence-backed things and links with the chat model off; the trace shows no generative extractor |
 | **2. The skim reduces no work** | Corrected (arc I2): the reader's default is `ReaderMode::Defer` (`Levers::default` in `crates/app/src/lib.rs`); a low part gets no things, focus or reading in that map, and stays indexed | Bounded `Defer` becomes the standard adaptive policy once coverage is tested. Indexing is kept apart from understanding, and deferred work is kept | A low-ranked passage is not read closely in the first map, stays searchable, and is found by a later targeted question |
-| **3. An ordinary question needs the chat model** | `ask_with` in `crates/app/src/work.rs` needs a planner route before the run starts | No planner needed for questions code and System One can answer; generative capability is bound only at a justified escalation | With the chat model unreachable or refusing, a known graph question returns the fact and its source, not an error or an invented answer |
+| **3. An ordinary question needs the chat model** | Partly corrected (arc I3): with System One on, a run starts with no chat model; a plain fact or a "why" the map states is answered from it, and prose it cannot write is the passages found, quoted (`unwritten` in `crates/core/src/run.rs`). The planner still plans where the pick cannot act (`planner_must_plan`) | No planner needed for questions code and System One can answer; generative capability is bound only at a justified escalation | With the chat model unreachable or refusing, a known graph question returns the fact and its source, not an error or an invented answer |
 | **4. Writing before deciding** | The follow-up (`further_step` in `crates/core/src/run.rs`) takes what is missing, and the look-ups, from the first generated answer | A typed objective, its open requirements and the evidence found are kept; System One judges whether the evidence is enough before a writer is called, and the actions on offer are rebuilt after each observation | A two-hop question finds a new target, fetches it and passes the evidence gate before the first writer call; a normal answer is written once |
 | **5. New categories come after generative reading** | Corrected (arc I2): `categories::grow` runs before focus, which is offered a category in the map that admits it; once one stands, only focus queues unknowns | An early skim for subject and novelty, bounded category proposals where needed, checked, then classified by System One; later unknowns are queued | A new-domain fixture runs one bounded discovery stage and applies the new category to later examples with no generative extraction for each |
 | **6. Verification still leans on the chat model** | The support check (`crates/app/src/support.rs`) screens with System One but has the chat model split claims and judge every fact System One did not rule out | Typed claims where possible, exact checks, and System One classifying support for routine cases; the chat model only for nuanced or ambiguous claims, or splitting free text | Known supported and contradicted atomic claims are checked with the chat checker off; uncertain claims are never marked verified |
-| **7. Narrow, fixed candidates** | `task_candidates` offers at most three things and three documents (a fallback scan of 200 links, by name and word); focus takes 24 passages a map, 16 things and 10 pairs a passage, within 400 characters | Graph walks, aliases, hybrid search and resumable candidates; the actions allowed are rebuilt from what was observed | A paraphrased multi-hop question finds an action that was not on offer before; unfinished candidates stay visible, never counted as examined |
+| **7. Narrow, fixed candidates** | `task_candidates` offers at most three things and three documents (a fallback scan of 200 links, by name and word; for a question naming no thing the map resolves, those in the first five passages search found, since arc I3); focus takes 24 passages a map, 16 things and 10 pairs a passage, within 400 characters | Graph walks, aliases, hybrid search and resumable candidates; the actions allowed are rebuilt from what was observed | A paraphrased multi-hop question finds an action that was not on offer before; unfinished candidates stay visible, never counted as examined |
 
 **The common root is addition, not substitution.** The design is not complete because decision models exist, are
 called or appear in a trace. It is complete when they have taken over the thinking that generative inference did,
@@ -196,7 +199,8 @@ An ask answers a question from the project's material ([Asking](Asking), [Cited 
 | Triage | System One | Marks fetched text that addresses an AI, at 0.5; the text is kept whole and the answer says so |
 | Web results, and the writer's lines | System One | Web results put in order; the writer's lines ranked only when they overflow its room |
 | The quick answer | Code and System One | For a plain fact the map holds: System One says whether each quoted link answers and whether they can all be true; code writes the answer, with no model writing |
-| The writer | The chat model | Writes the answer from a packet of the evidence found |
+| A "why" from the map | Code and System One | A question that asks only why, of a thing the map holds a stated cause for (CAUSED, CONTRIBUTED_TO): answered as the quick answer is, from those links alone, as reported causes |
+| The writer | The chat model | Writes the answer from a packet of the evidence found. With no chat model set up (and System One on), the passages found are quoted with their sources instead, saying no model wrote them |
 | The verifier | Code | Every claim must cite a passage the run was shown |
 | Look further, or stop? | System One | Stops at 0.7; code's rules overrule it |
 | The repair round | The chat model | Only when the verifier drops a claim |
@@ -212,4 +216,7 @@ An ask answers a question from the project's material ([Asking](Asking), [Cited 
 
 The chat model plans in place of the pick when the kind is unsettled; for research, filling a response and
 work that changes files; when a project offers a choice of perspective; for any follow-up in a chat; and when
-a skill is in use (`planner_must_plan` in `crates/core/src/run.rs`).
+a skill is in use (`planner_must_plan` in `crates/core/src/run.rs`). With no chat model set up, only research,
+filling a response and changing files end the run there, saying they need one; the rest go on from the task's own
+words ([Asking](Asking#the-planner)). Each decision a run asks is traced and kept under its step: the route, the pick,
+a take, a rank (`decision_purpose`).

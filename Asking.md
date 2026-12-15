@@ -9,6 +9,7 @@ How a question or task is worked, from the moment the person asks to the result 
 - **A run is led by decisions** (ADR 0125, [System One First](System-One-First)). Code decides what it can. System One, the decision model, takes every bounded choice: a yes or no, a label, a pick from a list. The chat model plans open-ended work and writes.
 - **For a plain first question on a mapped folder, the chat model does not plan.** Everything before the writing is code or System One, and the chat model writes once. A plain fact the map already holds is answered with no model writing at all. The fact check after the writing is on [Cited Answers](Cited-Answers#the-support-check).
 - **The chat model plans only where code cannot list what to do**: research, a response to fill, work that changes files, a follow-up in a chat, a skill in use, or where System One is unsure.
+- **With System One on, an ask starts with no chat model set up** (arc I3). What code and System One can answer is answered; prose nobody can write is the passages found, quoted; a plan nobody can write ends the run, saying so. Nothing is invented.
 - **The core does no I/O.** It returns effects (call a model, ask System One, run a tool, ask the person, record a step), and a host performs them and feeds back the results. So every run can be replayed as a test.
 - **Every step is kept in the project's work graph with its reason**, and shown on the turn's step list.
 - **Each ask is one task of one kind**, under one budget. In the window every ask is a turn of the project's chat.
@@ -91,7 +92,9 @@ Only a look-up tool that changes nothing and was offered to the run is bound. Wr
 
 **System One picks in one round**: which way to work, and of each look-up whether to take it. Sure of the way at 0.6 (`assumption`), it acts. A look-up is left out only when System One is sure to leave it: doubt takes it. Code checks every pick against the offer; anything not offered is refused and nothing runs on it.
 
-**The quick answer.** For a question about a thing the map names, and never one that asks why, how, what led to it, or to explain, compare or sum up, code may offer a plain fact. System One is shown up to eight of the map's links for each thing named, with their first quotes. If it picks the plain fact, code walks the map and fetches each link's quotes. System One says of each link whether it answers what was asked, and of two or more whether they can all be true. Code then writes each answering link as one plain sentence, citing the link and its quotes, and the answer says no model wrote it for the question. Where no link answers, they may not all be true, or the check fails, the writer writes once instead.
+**The quick answer.** For a question about a thing the map names, and never one that asks how, or to explain, compare or sum up, code may offer a plain fact. System One is shown up to eight of the map's links for each thing named, with their first quotes. If it picks the plain fact, code walks the map and fetches each link's quotes. System One says of each link whether it answers what was asked, and of two or more whether they can all be true. Code then writes each answering link as one plain sentence, citing the link and its quotes, and the answer says no model wrote it for the question. Where no link answers, they may not all be true, or the check fails, the writer writes once instead.
+
+**A "why" from the map.** A question that asks only why (why, the cause, the reason, what led to it) is offered the quick answer where the map states a cause of a thing it names: a CAUSED or CONTRIBUTED_TO link. Only those links answer it: they are fetched first, System One is asked of each whether it gives the reason for what was asked, and the answer says each cause is as its source states it, a reported explanation, never one the app established (S412).
 
 ## The planner
 
@@ -105,6 +108,8 @@ The chat model writes a structured plan where code cannot list the arguments, an
 - a skill in use, whose steps only the planner and the writer read;
 - a perspective to pick, where a project still holds more than its default one (perspectives are parked by ADR 0107, but one a project holds still frames its answers);
 - System One picked the hand-up, was unsure, took nothing, named something not offered, or did not answer.
+
+**With no chat model set up** (and System One on), nothing is handed up that need not be: the kind given stands; a follow-up, a skill or a perspective goes on from the task's own words, and its step says what was not read; the pick offers neither writing nor the hand-up; and where System One is unsure, the run looks up what was offered. Research, a response to fill and work that changes files end the run, saying a chat model is needed (`core/no-chat-model`).
 
 The plan names the approach, what to look for, every look-up with its arguments, and up to four parts of the question. Where the kind is open it also names the kind. A run looks everything up at once and writes once (ADR 0110). With no decision model set up at all, the chat model plans every run.
 
@@ -131,6 +136,7 @@ The window offers the file tools to every kind. A Private project is never offer
 - **What the writer is shown** is an evidence packet: each statement once, with the handles of the quotes that say it. Exact repeats in one document are folded; the same words in another document stay, as a source that agrees on its own; words that differ by a figure, a date or a "not" stay apart. Past the writing call's room, System One ranks the lines first.
 - **Material too long for one reading** is read in parts by part readers side by side across hosts, each a sub-run with its own share of the budget, then written from their notes.
 - **The writer writes once.** A first writing that names what it lacks gets one further look, run the same way ("Looking once more for N things"). Where code's rules leave a choice, System One may stop it, when sure at 0.7 (`assumption`); a checked kind that names gaps always looks. There is no second.
+- **With no chat model to write**, code quotes instead: the passages given with the question and those the look-ups found, as they stand, those sharing most words with the question first and none that shares no word, at most eight, each citing its source. The answer says no model wrote or chose its words.
 - **The verifier**, in code, checks each claim of a checked kind; one repair round follows if it drops a claim ([Cited Answers](Cited-Answers#the-verifier)).
 
 ## The turn plan and the plan card
@@ -144,7 +150,7 @@ The window offers the file tools to every kind. A Private project is never offer
 - **A chat is turns with parents** (ADR 0038), kept in the project's own file. Editing an earlier turn sends it again as a branch, and both lines stay.
 - **A chat's turns can be of different kinds**: a question, then an edit, then a question about the result.
 - **A follow-up reuses** the notes and the ledger already in the chat, so every handle shown earlier still verifies.
-- **A follow-up is planned by the chat model**, which is shown the turns before it. Since every window question is a chat turn, every turn after a line's first is planned this way.
+- **A follow-up is planned by the chat model**, which is shown the turns before it. Since every window question is a chat turn, every turn after a line's first is planned this way. With no chat model set up it is taken in its own words, and its step says so.
 - **A long chat is summarised**: once earlier turns pass 60 % of the planner's measured context (`assumption`), the summariser writes the goals, decisions, open items and cited handles. The step list shows that as a divider.
 - **A scheduled task** asks in its chat after the latest turn, so it is a follow-up too, run under its signed allowlist.
 

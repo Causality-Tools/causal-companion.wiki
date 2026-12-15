@@ -119,8 +119,8 @@ served, a reply that fails the decision interface's checks and an empty generati
 never a turn to the chat model, and the command exits 1.
 
 - **Three decision roles**: the decision model, its fallback, and Locate. A pin wins, then the list's order. The
-  pin is kept by the hosts' code (`Hosts::pin_decision`), but no command or screen sets one yet; a chat role is
-  pinned with `harness host pin`.
+  pin is set with `harness host pin decision|decision-fallback|locate <host> <model>`, only to a decision model
+  the app lists; the Hosts screen does not set one yet. A chat role is pinned the same way.
   No chat role falls to a decision model, and no decision role to a chat model.
 - **Locate** is served only where the host serves it; Ollama's endpoint does not. Elsewhere a reading's own span
   stands in, checked against the source.
