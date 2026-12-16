@@ -29,7 +29,9 @@ The architecture decisions in force, by area and by number, each in a sentence o
 - **The System One first directive, v2.3 (14 December 2026) · An inversion, not an addition.** System Zero (code) executes, System One directs, the causal graph remembers, System Two (the chat model) invents only where its capability is needed. Its eight rules are on [System One first](System-One-First#the-rules-the-work-follows). Judged by functional path tests (F01 to F20), with benchmarks after. Amends 0125 and 0126; where an earlier wording disagrees, the directive wins ([The inversion](The-Inversion)).
 - **ADR 0135 · An unsure route asks System One again before the planner** (the product owner, 15 December 2026): where System One is not sure enough of a task's kind, it is asked once more, a narrower choice between the kind given and its own leading kind; only if it is still unsure does the planner choose, with that reason. Preferred to the kind given standing, and to the planner choosing at once.
 
-- **ADR 0138 · Built, for now, for two model hosts of 128 GB each** (the product owner, 16 December 2026): one serves Decider v1.3, in 8-bit, and the other the chat model ([What to run it on](Models-and-Hosts#what-to-run-it-on)). Only two DGX Sparks have been tested. Amends 0129, where both shared a host.
+- **ADR 0138 · Built, for now, for two model hosts of 128 GB each** (the product owner, 16 December 2026): one serves Decider v1.3, in 8-bit, and the other the chat model ([What to run it on](Models-and-Hosts#what-to-run-it-on)). Only two DGX Sparks have been tested. Amends 0129, where both shared a host; amended by 0139.
+- **ADR 0139 · The app is for Mac and Windows desktops; the models run on DGX Sparks** (the product owner, 16 December 2026). The two hosts of 0138 are two NVIDIA DGX Sparks: a Mac or a Windows computer runs the app, never the pair of models. The Mac app runs today; the Windows app is not built and comes next, with Linux after it (`assumption`). Amends 0138 and 0047.
+- **ADR 0140 · Our decision service is published in the code repository**, as `services/decider` (the product owner, 16 December 2026): it and the app share one request format and change together. It can move to a repository of its own if others come to use it alone.
 
 ## Knowledge and the map
 
@@ -90,7 +92,7 @@ The architecture decisions in force, by area and by number, each in a sentence o
 - **ADR 0042 · Nothing fails silently, and passes show too.** Every failure is said in plain words, with what it means and what to do, from the one error catalogue.
 - **ADR 0044 · All logic in Rust, in one Tauri app**; the window is logic-free React. Supersedes 0015, 0017, 0022, 0026 and 0032; amended by 0080 and 0117.
 - **ADR 0046 · A general agent, proven first on research and office documents.** Amends 0006; amended by 0100, 0101 and 0102.
-- **ADR 0047 · macOS first, then Linux, then Windows.** Supersedes 0008.
+- **ADR 0047 · macOS first, then Linux, then Windows.** Supersedes 0008; its order amended by 0139.
 - **ADR 0050 · A headless `harness` command** built on the same crates as the app, on the same computer only. Amends 0044; amended by 0078.
 - **ADR 0051 · The graph has a 2D and a 3D view, and the Wiki a page view.** Amends 0019; amended by 0105 and 0115.
 - **ADR 0079 · Office files in Rust, with citation anchors.** Word and PowerPoint are written in Rust; Word is edited in the app on eigenpal's open core; decks are previewed; PDF goes through Typst, which is not yet in the app (S091). Supersedes 0058; amended by 0085, 0087, 0094 and 0104.

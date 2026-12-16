@@ -65,7 +65,16 @@ As a person, I want my data key held by my machine's secure hardware, so that a 
 - [x] Only `apps/desktop` touches the keychain or a hardware key (the gate's rule); the key reaches the core in memory only. The `harness` command (`apps/cli`), the other composition root, is named beside it in the rule.
 - [x] Where the hardware is missing, Settings and Security say what protects the key instead.
 
-## E18 Linux, then Windows
+## E18 Windows, then Linux
+
+### S113 · Windows
+**MoSCoW-Should** (`assumption`: raised by ADR 0139) · Needs: S063 · Proposed
+
+As a person on Windows, I want the harness on my machine, once it can be fenced as well as elsewhere.
+
+**Acceptance criteria**
+- [ ] A Windows sandbox spike (restricted tokens and job objects) passes the S5 suite.
+- [ ] A signed MSI ships; until the spike passes, the tools that need the sandbox stay off and say why.
 
 ### S110 · The Linux sandbox
 **MoSCoW-Should** · Needs: S063 · Proposed
@@ -94,15 +103,6 @@ As a person, I want updates only when I allow them, and only genuine ones, so th
 - [ ] The updater reads `latest.json` on GitHub Releases only when the person allows or asks, through the gateway's proxy, logged.
 - [x] An artifact with a bad signature, or an older version, is refused and the person told.
 - [x] The webview holds no updater permission.
-
-### S113 · Windows
-**MoSCoW-Could** · Needs: S110 · Proposed
-
-As a person on Windows, I want the harness on my machine, once it can be fenced as well as elsewhere.
-
-**Acceptance criteria**
-- [ ] A Windows sandbox spike (restricted tokens and job objects) passes the S5 suite.
-- [ ] A signed MSI ships; until the spike passes, the tools that need the sandbox stay off and say why.
 
 ## E21 The document-first window
 

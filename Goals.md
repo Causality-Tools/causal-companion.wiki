@@ -84,13 +84,13 @@ Every task has a kind, and the kind sets the rules that bind it (ADR 0101, [Task
 | Constraint | Decision | ADR |
 |---|---|---|
 | Purpose | A sovereign local office harness; not for coding; tenders the first example, never the product's shape | 0100, 0102 |
-| Models | Local open weights only. The chat model on Ollama, SGLang or vLLM, here, across the person's network or over HTTPS; System One, a decision model on a model host, first for every bounded decision; embeddings inside the app. Built, for now, for two hosts of 128 GB each ([What to run it on](Models-and-Hosts#what-to-run-it-on)) | 0043, 0045, 0064, 0125, 0138 |
+| Models | Local open weights only. The chat model on Ollama, SGLang or vLLM, here, across the person's network or over HTTPS; System One, a decision model on a model host, first for every bounded decision; embeddings inside the app. Built, for now, for two NVIDIA DGX Sparks ([What to run it on](Models-and-Hosts#what-to-run-it-on)) | 0043, 0045, 0064, 0125, 0138, 0139 |
 | Language and shell | Rust for all logic, in a Tauri 2 app; React and TypeScript for the window, with no logic | 0044 |
 | The window | Document-first: a file of the Working Folder at the centre, Word in the app's own editor; the app never drives Word or PowerPoint | 0084, 0103, 0087 |
 | Office files | Made and changed by the app's own typed tools; skills are written know-how | 0104 |
 | Store and sharing | SQLite, one encrypted file per project and one for the person; every project Shared unless marked Private; a project draws on the person's other projects | 0052, 0083 |
 | Security boundary | One person's desktop: no sign-in, roles or admins | 0078 |
-| Platforms | macOS, then Linux, then Windows | 0047 |
+| Platforms | The app on Mac and Windows desktops: macOS today, Windows next and not built yet, Linux after | 0047, 0139 |
 | Licence | Apache-2.0 for code and docs; each model's own licence read before it is suggested or shipped | 0048 |
 | Carried rules | Entirely local with no server of its own, a core that names no domain, a reason on every link, nothing fails silently, signed approvals that fail closed | [Decisions](Decisions) |
 

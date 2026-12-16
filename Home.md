@@ -25,7 +25,7 @@ A System One-first causal harness, supported by a generative model ([System One 
 Causal Companion is in development: the code is public and built from source, on macOS first, and there is no installer yet.
 
 - **What works now**: a folder is mapped with System One finding the causes by itself, and who, when and where. A cause it is unsure of waits in the window for your yes or no. Questions are answered with cited sources, and Word files edited as tracked changes.
-- **What you need**: it is built, for now, for two model hosts with 128 GB of memory each, one for each model ([What to run it on](Models-and-Hosts#what-to-run-it-on)).
+- **What you need**: a Mac or Windows desktop for the app, and two NVIDIA DGX Sparks for the models, one each ([What to run it on](Models-and-Hosts#what-to-run-it-on)). The Mac app runs today; the Windows app is not built yet.
 - **What comes next**: the rest of [the inversion](The-Inversion), which puts System One in charge of answering and checking as it now is of mapping.
 - **What it has not been tested on**: real folders, long documents, and causes joined across many documents.
 

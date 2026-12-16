@@ -161,9 +161,9 @@ The data folder's layout is set in `crates/store/src/lib.rs`:
 
 ## Packaging and updates
 
-- **macOS first, then Linux, then Windows** (ADR 0047). One Tauri bundle per platform, with no Node inside and no model bundled. `harness` is to ship inside the bundle (ADR 0050); the macOS build does not hold it yet.
+- **macOS today, Windows next, then Linux** (ADR 0047, ADR 0139). One Tauri bundle per platform, with no Node inside and no model bundled. `harness` is to ship inside the bundle (ADR 0050); the macOS build does not hold it yet.
 - **macOS (Apple silicon)**: a DMG, signed with a Developer ID, notarised and stapled by `scripts/release-macos.sh` (`npm run release:mac`), which then checks every signature. `--check` checks the certificate and credentials without building. No secret is kept in the repository (ADR 0040).
-- **Linux and Windows are not built.** Their packages wait for their sandboxes.
+- **Windows and Linux are not built.** Their packages wait for their sandboxes.
 - **Builds are locked**: cargo with `--locked`, the window from its lockfile (`npm ci`), and the toolchain pinned in `rust-toolchain.toml`. `cargo xtask sbom` writes a CycloneDX bill of materials beside the DMG.
 - **Native pieces are named**, each with its licence: ONNX Runtime for embeddings and SQLCipher for the store. PDFs are read by `oxidize-pdf`, a Rust crate.
 
