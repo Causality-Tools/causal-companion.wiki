@@ -32,9 +32,8 @@ person's own computer and holds neither.
 - **Tested on two DGX Sparks, and on nothing else.** No Mac has run this pair.
 - **Both models on one 128 GB machine is untried.**
 - **How long work takes there**, one run on 16 December 2026 with no embedding model loaded: a first map of the public
-  sample, 13 short invented documents, took 4 minutes 49 seconds, and one question about it 4 minutes 32 seconds:
-  about 15 seconds choosing what to read, a little over two minutes writing, just under two checking its 13 claims. A
-  later map reads only what changed.
+  sample, 13 short invented documents, took 4 minutes 49 seconds, and one question about it 4 minutes 32 seconds,
+  the checking of its 13 claims included. A later map reads only what changed.
 - **Those times need the team's own decision service**, which answers eight requests at once and is not published yet. A
   Decider served through Ollama has no Locate, and nobody has timed a map with one.
 - **8-bit costs little**: on sixteen invented test documents System One finds 148 of 194 causes in 8-bit and 150 in
