@@ -202,6 +202,8 @@ components. The tokens are CSS variables in `apps/ui/src/tokens.css`, every name
 - **Light is the base, with a dark toggle** (ADR 0020). Dark is its own palette, never light inverted.
 - **Text meets a 4.5:1 contrast against its ground** in both themes. A status colour always comes with a word.
 - **One teal accent carries meaning**: the primary button, selection, the graph's lit links.
+- **A cause stands out from the graph's other links** (S428): drawn stronger than a link that only says who, when or
+  where, with its own line in the key.
 - **Three fonts, bundled and never fetched**: Space Grotesk for headings, Inter for everything read or operated,
   IBM Plex Mono for what a machine would print. All are under the SIL Open Font License 1.1, in `apps/ui/src/fonts`.
 - **Words**: plain UK English, sentence case, no emoji. A control says what happens ("Draft section", "Undo"); a
