@@ -26,8 +26,10 @@ The architecture decisions in force, by area and by number, each in a sentence o
 - **ADR 0129 · Decider v1.3 is served on the chat model's hosts**, with first claim on them. The app runs on the person's computer, sets decision and chat roles independently, and never starts, stops or changes what a host serves. A decision service that stops answering pauses the step; it is never replaced unseen by the chat model. Amends 0125.
 - **ADR 0130 · System One first's last arc makes the results better from where they stand.** It measures on made-up folders with the models served (Decider v1.3 and Qwen 4), keeps a change when the same folders read better, and compares nothing older. Amends 0125.
 - **ADR 0131 · A saved reply is found by the request and the model alone**: the request as sent, the model with its digest and quantisation, the kind of call and the cache's version. Amends 0081.
-- **The System One first directive, v2.3 (14 December 2026) · An inversion, not an addition.** System Zero (code) executes, System One directs, the causal graph remembers, System Two (the chat model) invents only where its capability is needed. Replaced generative calls leave the normal path; routine ingestion, simple graph answers and routine claim checks need no chat model; System One judges whether evidence is enough before any writing; bounded `Defer` becomes the reader's normal profile once coverage is tested; no silent chat fallback and no hidden planner. Judged by functional path tests (F01 to F20), with benchmarks after. Amends 0125 and 0126; where an earlier wording disagrees, the directive wins ([System One first](System-One-First), [The inversion](The-Inversion)).
+- **The System One first directive, v2.3 (14 December 2026) · An inversion, not an addition.** System Zero (code) executes, System One directs, the causal graph remembers, System Two (the chat model) invents only where its capability is needed. Its eight rules are on [System One first](System-One-First#the-rules-the-work-follows). Judged by functional path tests (F01 to F20), with benchmarks after. Amends 0125 and 0126; where an earlier wording disagrees, the directive wins ([The inversion](The-Inversion)).
 - **ADR 0135 · An unsure route asks System One again before the planner** (the product owner, 15 December 2026): where System One is not sure enough of a task's kind, it is asked once more, a narrower choice between the kind given and its own leading kind; only if it is still unsure does the planner choose, with that reason. Preferred to the kind given standing, and to the planner choosing at once.
+
+- **ADR 0138 · Built, for now, for two model hosts of 128 GB each** (the product owner, 16 December 2026): one serves Decider v1.3, in 8-bit, and the other the chat model ([What to run it on](Models-and-Hosts#what-to-run-it-on)). Only two DGX Sparks have been tested. Amends 0129, where both shared a host.
 
 ## Knowledge and the map
 
@@ -154,7 +156,7 @@ Each closes as an ADR or a story.
 - **O3 · Each open spike's choice**: the macOS sandbox (S063), Tailscale inside the app (S129), the workbook writer (S205), operating a browser (S230).
 - **O4 · The thresholds tagged `assumption`** (promotion, compaction at 60%, chapter size, curator days, caps), each measured before it is relied on.
 - **O5 · Thumbnails of slides in the preview**: later; the preview shows each slide's text, pictures and notes.
-- **O6 · When the code is published, and whether issues open to outside contributors.** ADR 0119 (proposed, not yet agreed) would rewrite the code's history before it is published, never cut it to one commit, with nothing private going in.
+- **O6 · Whether the code's history is rewritten**, now that the repository is public. ADR 0119 (proposed, not yet agreed) would rewrite it, never cut it to one commit, with nothing private in it.
 - **O7 · How a web search asks** in a Shared and in a Private project, and whether an unattended run may search: decided when search is switched on in the window (S228).
 - **O8 · Whether a deletion moves the file to the system's Trash, and which conversions the agent makes** (S211).
 - **O9 · How a lesson relates to a Wiki know-how page**: whether what the harness learns of how the person works is written into the Wiki. Decided before learning's texts first reach a prompt (S188).
@@ -162,11 +164,12 @@ Each closes as an ADR or a story.
 - **O11 · A skill's short description is capped at 60 characters**, far under what the skills format allows: decided with the skills in the box.
 - **O12 · Whether to keep or fix the design system's three light-theme contrast misses**: decided with S225.
 - **O13 · Whether the person's own edits are tracked** while the agent's changes are pending: decided with S197.
-- **O15 · Whether the decision model's hosts keep room to spare** beside the chat model under a map's load (`assumption` until seen).
+- **O15 · Whether the decision model's host keeps room to spare** where it also serves the chat model (`assumption`: ADR 0138 gives each its own).
 - **O16 · Which category additions may stand as provisional without the person, and the growth budget**, before a real project is classified with a grown ontology (S365).
 - **O18 · Whether the decision interface and the reader become services of their own**: when a second product needs them; Rust interfaces in this workspace until then.
 - **Whether the final benchmark compares a pinned earlier build.** The directive's last step compares "the pinned old baseline and the new build" once the inversion is complete; ADR 0130 compares nothing older. The directive is the later word: decided before the final benchmark.
 - **Whether functional path tests count as the three asks an answer-quality change gets** (ADR 0130's rule): the directive runs each scenario once, as a test of the path, and leaves quality to the final benchmark.
+
 Open questions from the epics:
 
 - Whether a hidden window may pause its page (S004).

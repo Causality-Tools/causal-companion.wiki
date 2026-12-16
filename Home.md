@@ -1,4 +1,4 @@
-Causal Companion is a private assistant for office work that runs on your own computer. It reads a folder of documents, spreadsheets, presentations, PDFs and email, maps what they say into a causal graph and a Wiki, and answers, drafts and edits with the sources cited. Its models are open-weights ones, on this computer or on model hosts you add, and a project's documents go only to hosts you trust with them.
+Causal Companion is a private assistant for office work that runs on your own computer. It reads a folder of documents, spreadsheets, presentations, PDFs and email, maps what they say into a causal graph and a Wiki, and answers, drafts and edits with the sources cited. Its models are open-weights ones on model hosts you add, and a Private project's documents go only to those you mark as trusted.
 
 This wiki describes the product as it stands, says what is built and what is proposed, and holds the backlog and the decisions the work follows.
 
@@ -22,7 +22,14 @@ A System One-first causal harness, supported by a generative model ([System One 
 
 ## Status
 
-Causal Companion is in development and not yet released. An external review (14 December 2026) found its main paths still generative-first; the work now is [the inversion](The-Inversion) that puts System One in charge of them. It is built for one person's desktop: there are no accounts, roles or servers to run ([Privacy and security](Privacy-and-Security)).
+Causal Companion is in development: the code is public and built from source, on macOS first, and there is no installer yet.
+
+- **What works now**: a folder is mapped with System One finding the causes by itself, and who, when and where. A cause it is unsure of waits in the window for your yes or no. Questions are answered with cited sources, and Word files edited as tracked changes.
+- **What you need**: it is built, for now, for two model hosts with 128 GB of memory each, one for each model ([What to run it on](Models-and-Hosts#what-to-run-it-on)).
+- **What comes next**: the rest of [the inversion](The-Inversion), which puts System One in charge of answering and checking as it now is of mapping.
+- **What it has not been tested on**: real folders, long documents, and causes joined across many documents.
+
+It is built for one person's desktop: there are no accounts, roles or servers of its own to run ([Privacy and security](Privacy-and-Security)).
 
 ## Start here
 

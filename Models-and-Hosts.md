@@ -1,5 +1,5 @@
 Causal Companion runs local open-weights models only, on hardware the person controls. This page covers the
-two models on model hosts (the decision model and the chat model), how hosts join one pool, how models are
+two models on model hosts (the decision model and the chat model), what to run them on, how hosts join one pool, how models are
 measured and routed, the response cache, and the embedding model that runs inside the app.
 
 ## Two models, two jobs
@@ -17,6 +17,29 @@ measured and routed, the response cache, and the embedding model that runs insid
   Decider v1.3; a step it answered says so.
 - **No hosted model API, in any build** (ADR 0043). No model is pulled or served without a clear licence, read
   first, and the person's yes.
+
+## What to run it on
+
+**Causal Companion is built, for now, for two model hosts with 128 GB of memory each** (ADR 0138): two NVIDIA DGX Sparks,
+two Macs, or two others. One serves the decision model, the other the chat model. The app itself runs on the
+person's own computer and holds neither.
+
+| Host | Serves | With | GPU memory in use, one reading |
+|---|---|---|---|
+| First | Decider v1.3, in 8-bit | A decision service of its own | About 34 GiB |
+| Second | Qwen 4 (`Qwen/Qwen4-35B-A3B-FP8`) | SGLang | About 55 GiB |
+
+- **Tested on two DGX Sparks, and on nothing else.** No Mac has run this pair.
+- **Both models on one 128 GB machine is untried.**
+- **How long work takes there**, one run on 16 December 2026 with no embedding model loaded: a first map of the public
+  sample, 13 short invented documents, took 4 minutes 49 seconds, and one question about it 4 minutes 32 seconds:
+  about 15 seconds choosing what to read, a little over two minutes writing, just under two checking its 13 claims. A
+  later map reads only what changed.
+- **Those times need the team's own decision service**, which answers eight requests at once and is not published yet. A
+  Decider served through Ollama has no Locate, and nobody has timed a map with one.
+- **8-bit costs little**: on sixteen invented test documents System One finds 148 of 194 causes in 8-bit and 150 in
+  16-bit, and none that the documents deny. The method was tuned on those documents, so this is not a measure of unseen ones.
+- **Not tested**: real folders, long documents, and causes joined across many documents.
 
 ## Model hosts
 
