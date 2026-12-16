@@ -2,8 +2,8 @@ What Causal Companion does, as built, end to end: a **map** reads a folder into 
 an **ask** answers a question from them with cited sources. Each step names who does it and links to the page
 with the detail.
 
-> **As built, not the target.** An external review found the main paths still generative-first;
-> [the inversion](The-Inversion) changes the map and the ask described here ([System One first](System-One-First)).
+> **As built.** A map is led by code and System One. An ask is in part: the chat model still writes most answers
+> and judges most facts ([the inversion](The-Inversion)).
 
 ![A map and an ask, step by step, each step coloured by who does it: code, System One, the chat model or the embedding model](images/harness-flow.png)
 
@@ -17,8 +17,8 @@ The diagram's source is [harness-flow.drawio](images/harness-flow.drawio), for d
   one encrypted SQLite file.
 - **Three tiers do the work**: code where it can; System One, a decision model, for every bounded decision;
   the chat model for open-ended work and prose ([System One first](System-One-First)).
-- **Models run on model hosts** (Ollama, SGLang or vLLM) that the person adds, on this computer, on the person's own network or tailnet, or over HTTPS; the embedding model runs
-  inside the app ([Models and hosts](Models-and-Hosts)).
+- **Models run on model hosts** (Ollama, SGLang or vLLM) that the person adds: the app is built for two, one a
+  model ([What to run it on](Models-and-Hosts#what-to-run-it-on)). The embedding model runs inside the app.
 - **One way out.** Every call to a model host or the web leaves through the egress gateway and is logged
   ([Privacy and security](Privacy-and-Security)).
 
@@ -28,76 +28,73 @@ documents about a small maritime museum that postpones an exhibition.
 ## Mapping a folder
 
 A map turns the files into material a question can use: passages, a graph of things and links, summaries and
-the Wiki ([Reading a folder](Reading-a-Folder)).
+the Wiki. The numbers are the picture's; every step in full is on [Reading a folder](Reading-a-Folder).
 
 1. **Read the files** (code). Each new or changed file is parsed to text in the parser worker, a sandboxed copy
-   of the app with no network. It reads text, Markdown, Word, PDF, Excel, PowerPoint, email, web pages and
-   meeting transcripts (`.vtt`). The text is cut into passages of at most 1,600 characters and indexed by its words. An
+   of the app with no network, cut into passages of at most 1,600 characters and indexed by its words. An
    unchanged file is skipped.
 2. **Embed by meaning** (the embedding model, in the app). Each new passage becomes a vector. Until the model
    is downloaded, with the person's yes, search is by words alone.
-3. **Skim** (System One). One request a passage asks a bundle of questions: what it is about, how causal and
-   how important it looks, whether it states a relationship no link type names. Its answers are kept as the
-   passage's skim card. By default the cards only order the reading that follows; nothing is set aside.
-4. **Read closely** (the chat model). Each document is read in parts of up to 12,000 characters, in the
-   skim's order, side by side across the hosts. The reply lists things (people, organisations, events and
-   other kinds) and the links between them, each with a quote and a reason. Code keeps only what holds: a quote
-   that is not in the source, or a link whose ends do not hold, is left out and counted. What an older reading
-   of a changed document wrote is taken back. One person named two ways is joined by safe rules.
-5. **Summarise** (the chat model). Each changed document, each sentence resting on a quoted passage; then each
-   folder, bottom up.
-6. **The folder's own kinds of link** (the chat model, then code). Passages that state a relationship no link
-   type names go to the chat model in one request; code admits or refuses each category it proposes
-   ([Causal graph](Causal-Graph)).
-7. **Links by decision** (System One, then code). First the causes: code cuts each document into statements, and
-   System One is asked of each what came of it. Then who, when and where: for pairs of things near each other in a passage, System One
-   says whether a relationship is stated and which link the pair's kinds allow, and Locate finds the exact
-   words where a host serves it. Code's link policy writes a link or keeps a proposal with its reason.
-8. **Join the same events** (code, then System One). Code finds likely pairs from an index of names; System One
-   judges each. A pair it is unsure of stays two and is listed for the person.
-9. **Across projects** (System One). The same person or organisation in the person's other Shared projects.
-10. **Write the Wiki** (code, then the chat model). A page for each source, pages for things and themes, every
-    link and event placed in its chapter, and the index. The chat model writes a digest of each chapter whose
-    text changed, and page overviews ([Project Wiki](Project-Wiki)).
+3. **Skim** (System One). One request a passage: what it is about, how causal and how important it looks. Parts
+   that score low throughout are put off: still searchable, and kept for a later map.
+4. **Find the things** (code, then System One). Code finds names, dates, amounts and likely events by rule;
+   System One says what each one is.
+5. **Find the causes, then who, when and where** (System One, with code). Code cuts each document into
+   statements. System One is asked of each what came of it, then checks each candidate. Then it says what each
+   person, organisation, place and date is to a statement. Code's link policy writes a link, each with its quote,
+   or keeps a proposal for the person to check.
+6. **Read what is left over** (the chat model, then code). Only the parts in which steps 4 and 5 found too little.
+   Code keeps only what holds: a quote that is not in the source is left out and counted.
+7. **The folder's own kinds of link** (the chat model, then code). Passages that state a relationship no link
+   type names go to the chat model in one request; code admits or refuses each category it proposes.
+8. **Links by decision** (System One, then code). For pairs of things near each other in a passage: is a
+   relationship stated, and which. Never a cause, which step 5 finds.
+9. **Summarise** (the chat model), beside step 8. Each changed document, each sentence resting on a quoted
+   passage; then each folder, bottom up.
+10. **Join the same events** (code, then System One). Code finds likely pairs; System One judges each. A pair it is
+    unsure of stays two and is listed for the person. People and organisations are matched across the person's
+    other Shared projects too.
+11. **Write the Wiki** (code, then the chat model). A page for each source, pages for things and themes, and the
+    index; the chat model writes the digests and overviews ([Project Wiki](Project-Wiki)).
 
-The map then says what it did, how long it took and where the reading stands, in counts and never in a
-document's words. `harness project reading` says the same at any time. A map the app starts on its own reads
-only what is new or changed and skips steps 6 to 9. Stop ends a map; what it did not read waits for the next.
+The map then says what it did, how long it took and where the reading stands. Stop ends a map, and what it did
+not read waits for the next. How long one takes is on
+[Models and hosts](Models-and-Hosts#what-to-run-it-on).
 
 ## Asking a question
 
-An ask works from what the map built. The example: "What led to the delay, and who decided it?"
+An ask works from what the map built. The example: "What led to the delay, and who decided it?" Every step in
+full is on [Asking](Asking).
 
 1. **Choose what to read whole** (System One). Each document's summary is scored for the question; the best
    three that score high enough are read whole.
 2. **Search, then rerank** (code, then System One). Search by words and by meaning, fused by rank; System One
-   reorders the first 30 and the best are kept.
-3. **Gather the material** (code). The project's and folders' summaries, each document's summary with the
-   passage behind each sentence, the documents read whole, the passages found, and the person's own Wiki pages
-   that System One finds bear on the task ([Cited answers](Cited-Answers)).
-4. **The run begins.** The run is the agent core, which does no I/O: it asks for each model call or look-up as
-   an effect, and the host performs it. So every run can be replayed as a test ([Architecture](Architecture)).
-5. **The kind of task** (code, then System One). A kind given by a skill or the person stands; otherwise System
-   One routes it, and when unsure the planner picks. The kind sets the rules: an answer is source-checked
-   ([Task kinds](Task-Kinds)).
-6. **Pick, or plan.** Where System One is sure of the way, it picks the look-ups from those code offers and no
+   reorders the first 30.
+3. **Gather the material** (code). Summaries with the passage behind each sentence, the documents read whole, the
+   passages found, and the person's own Wiki pages that bear on the task.
+4. **The kind of task** (code, then System One). The run begins here. A kind given by a skill or the person
+   stands; otherwise System One routes it, and when still unsure the planner picks. The kind sets the rules: an
+   answer is source-checked ([Task kinds](Task-Kinds)).
+5. **Pick, or plan.** Where System One is sure of the way, it picks the look-ups from those code offers and no
    plan is written. Otherwise the chat model writes a plan, and the step says why.
-7. **Look everything up at once** (code). The look-ups run together over the project's passages, documents,
-   map and Wiki. System One marks any fetched text that addresses an AI; the text is kept whole and the answer
-   says so.
-8. **Write, and verify.** A plain fact the map holds is written by code from its quoted links, with no model
-   writing. Otherwise the chat model writes from a packet of the evidence found. Code then checks that every
-   claim cites a passage the run was shown; a claim that does not is repaired once or dropped. System One says
-   whether a first writing that names a gap should look once more.
-9. **Check each fact** (the support check). Each claim is split into its facts. Each fact's figures are checked
-   by code, then System One and the chat model judge whether its passages state it.
+6. **Look everything up at once** (code). The look-ups run together over the project's passages, documents,
+   map and Wiki.
+7. **Enough found?** (System One, then code). Judged before anything is written. Where it is short, code offers what the
+   findings name and was not looked up, System One chooses, and step 6 runs again, three more times at most.
+8. **Write, and verify.** A plain fact, or a "why" the map states a cause for, is written by code from its quoted
+   links. Otherwise the chat model writes, once, from a packet of the evidence found. Code then checks that every
+   claim cites a passage the run was shown; a claim that does not is repaired once or dropped.
+9. **Check each fact** (code, System One and the chat model). Each claim is split into its facts, and each fact
+   is judged against the passages it cites.
 10. **Re-cite, then correct.** A fact not stated is looked for in other passages of the documents its claim
-    cites, and the passage that states it is cited. Otherwise the claim is corrected once by the chat model,
-    checked again, and marked if it still fails.
+    cites. Otherwise the claim is corrected once, checked again, and marked if it still fails
+    ([Cited answers](Cited-Answers)).
+11. **The answer** shows its claims with numbered sources, any caveats, and "How this answer was made". It says
+    Done only once its claims are checked.
 
-The answer shows its claims with numbered sources, any caveats, and "How this answer was made": the checks,
-the sources of each claim, what was read and which models answered. It says Done only once its claims are
-checked, and is saved as the project's last answer ([Asking](Asking)).
+The run is the agent core, which does no I/O: it asks for each model call or look-up as an effect, and the host
+performs it. So every run can be replayed as a test ([Architecture](Architecture)). With no chat model set up, an
+ask still starts: where prose is needed it quotes the passages found, and says so.
 
 ## Other kinds of work
 
@@ -110,8 +107,7 @@ Each page says what of it is built.
 ## When System One is not there
 
 - **One setting turns it off** for every project: **System One first**, in Settings under Harness, or
-  `harness system-one first off`. A map then reads every part with the chat model and skips the folder's own
-  categories, links by decision and joining; a question takes its slower paths. Nothing is lost from the
-  sources or the map.
+  `harness system-one first off`. A map then reads every part with the chat model and skips steps 3 to 5, 7, 8
+  and 10; a question takes its slower paths. Nothing is lost from the sources or the map.
 - **A decision service that stops answering** pauses a map's step: nothing goes to the chat model in its place,
   and what is unread waits. In an ask, each use takes its slower path, and the step says so.
