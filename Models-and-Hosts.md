@@ -133,8 +133,10 @@ never a turn to the chat model, and the command exits 1.
   that wait do so in two lanes. A person's question goes first; one of a map's requests goes after every four
   of a person's, so mapping is never starved (both `assumption`). A request given up by Stop or a deadline
   leaves the queue and is never sent.
-- **A decision service of its own takes two requests at once** (`assumption`). One refused as busy is sent
-  again after a short wait, four times at most.
+- **A decision service of its own is sent as many requests at once as it says it takes** (`at_once` at its
+  health address, asked once, eight at most), and two where it does not say (`assumption`). One that reads the
+  requests waiting together in one pass over its model gains by it. One refused as busy is sent again after a
+  short wait, four times at most.
 - **After three requests in a row with no answer**, a model is not asked for 30 seconds, so requests fail at
   once; then one is let through, and an answer clears the record (both `assumption`).
 - **A decision model must be on a host trusted with the project's level.** Otherwise each use takes its slower

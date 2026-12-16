@@ -15,7 +15,7 @@ How Causal Companion reads a project's folders into a [causal graph](Causal-Grap
 
 ## The steps of a map
 
-Each step waits for the one before. The window's progress line and `harness map` name the step being worked.
+Each step waits for the one before, but two (S426): in a map the person starts, steps 10 and 11, which are the chat model's, run beside step 13, which is System One's. Steps 4, 6, 7 and 13 ask System One about up to eight passages side by side (`assumption`), and what they find is written in the passages' order. A Stop gives up the requests still out; none that was answered is asked again. The window's progress line and `harness map` name the step being worked.
 
 | # | Step | Tier | What it does |
 |---|---|---|---|
