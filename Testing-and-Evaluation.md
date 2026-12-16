@@ -83,8 +83,8 @@ The inversion is proven by functional tests of the execution path, F01 to F20
 
 A build is looked at in the real window as each arc lands, before anything is reviewed or measured (ADR 0109). A look scores nothing. The look line lets an AI assistant do it without a person at the screen:
 
-- `npm run dev:scratch` starts the window on a scratch data folder with the look line on. `node scripts/look.mjs run '<js>'` runs a step in the window and prints what it gives; `shot <file>` captures the window, even while it is covered; `answer '<json>'` queues answers for the system's dialogs. A dialog with no answer waiting is cancelled, and the step fails. The confirmation of a call that cannot be taken back is never scripted.
-- `npm run dev:built` starts the same window on the bundle a person's app is built from, under the app's content security policy, and reports each refusal by the policy. The development server's pages run under no policy, so only this look proves anything about one.
+- `npm run dev:look` starts the window on a scratch data folder with the look line on; `npm run dev:scratch` starts the same window for a person, with the line off and the system's own dialogs. `node scripts/look.mjs run '<js>'` runs a step in the window and prints what it gives; `shot <file>` captures the window, even while it is covered; `answer '<json>'` queues answers for the system's dialogs. A dialog with no answer waiting is cancelled, and the step fails. The confirmation of a call that cannot be taken back is never scripted.
+- `npm run dev:look -- --built` starts the same window on the bundle a person's app is built from, under the app's content security policy, and reports each refusal by the policy. The development server's pages run under no policy, so only this look proves anything about one.
 - The look line belongs to the development server, on this machine only, with a token in the scratch folder. A release build holds none of it.
 - What a look cannot do is what only a real pointer or keyboard does: a drag from the Finder, a hover, a system shortcut. Those stay with a person's own look.
 
