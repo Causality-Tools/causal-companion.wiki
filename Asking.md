@@ -8,7 +8,8 @@ How a question or task is worked, from the moment the person asks to the result 
 
 - **A run is led by decisions** (ADR 0125, [System One First](System-One-First)). Code decides what it can. System One, the decision model, takes every bounded choice: a yes or no, a label, a pick from a list. The chat model plans open-ended work and writes.
 - **For a plain first question on a mapped folder, the chat model does not plan.** Everything before the writing is code or System One, and the chat model writes once. A plain fact the map already holds is answered with no model writing at all. The fact check after the writing is on [Cited Answers](Cited-Answers#the-support-check).
-- **The chat model plans only where code cannot list what to do**: research, a response to fill, work that changes files, a follow-up in a chat, a skill in use, or where System One is unsure.
+- **A question is answered from the Wiki and the map first** (ADR 0141). System One judges whether what the run starts from answers it. Sure, the chat model writes a short answer once, without thinking, with nothing planned or looked up. Not sure, search's passages are read too and it judges again; only then does the run look further.
+- **The chat model plans only where code cannot list what to do** and the Wiki did not answer: research, a response to fill, work that changes files, a follow-up in a chat, a skill in use, or where System One is unsure.
 - **With System One on, an ask starts with no chat model set up** (arc I3). What code and System One can answer is answered; prose nobody can write is the passages found, quoted; a plan nobody can write ends the run, saying so. Nothing is invented.
 - **The core does no I/O.** It returns effects (call a model, ask System One, run a tool, ask the person, record a step), and a host performs them and feeds back the results. So every run can be replayed as a test.
 - **Every step is kept in the project's work graph with its reason**, and shown on the turn's step list.
@@ -21,14 +22,15 @@ Each step of an ask, in order, with the tier that does it. "System One" is the d
 
 | When | Step | Tier |
 |---|---|---|
-| Before the run | Choose the documents to read whole | System One, one yes or no per summarised document; code keeps the best |
-| | Find passages by words and meaning | Code and the embedding model |
+| Before the run | Find passages by words and meaning | Code and the embedding model |
 | | Put search's first passages in order | System One |
+| | Choose the one or two pages to open whole | System One, one yes or no per page search found |
 | | Choose which of the person's own Wiki pages bear on the task | System One |
 | | Ask whether the task asks for a file to be made or changed | System One, when a file is open or about to be changed |
 | | Read a skill's checklist at its first use | Chat model |
 | The run | Summarise a long chat's earlier turns | Chat model (summariser) |
 | | Choose the task's kind | System One; the chat model's planner when unsure |
+| | Judge whether the Wiki and the map answer it, then search's passages | System One |
 | | Choose what to look up | System One |
 | | Plan, when the run is handed up | Chat model (planner) |
 | | Read material too long for one reading, in parts | Chat model (part readers, side by side) |
@@ -47,17 +49,23 @@ Each step of an ask, in order, with the tier that does it. "System One" is the d
 | | Review the run for a lesson | Chat model; off by default |
 | | Improve the harness | Chat model; only when asked |
 
-Where System One has no answer, is unsure, or is switched off, each use takes its slower path and the step says so: search's own order, no document read whole, the chat model's plan, and so on ([System One First](System-One-First)).
+Where System One has no answer, is unsure, or is switched off, each use takes its slower path and the step says so: search's own order, no page opened whole, the chat model's plan, and so on ([System One First](System-One-First)).
 
 ## Before the run: the material
 
-An ask never starts from nothing (ADR 0061). Before the run starts, code gathers:
+An ask never starts from nothing (ADR 0061), and what it starts from fits one reading, however large the folder (S431). The map's summaries, links and Wiki pages are the folder already read once: a question reuses them, and reads a document again only where they fall short. Code gathers, in this order:
 
-- **Summaries**: the whole project's, then each folder's, then each document's. Each summary sentence is shown with the passage it was written from, so a claim cites the passage, never the summary (ADR 0067, ADR 0071).
-- **Documents read whole**: System One is asked of each summarised document, "Does this document hold what the question asks for?". Code reads whole the best three that score 0.2 or more, while they fit within two readings (ADR 0070, ADR 0075; the line is an `assumption`).
-- **Passages search picks**: full-text and meaning hits fused by rank. System One reorders the first 30. Each passage is shown with its document and the headings it sits under.
-- **The map around the things the task names**: each link with the quote it was written from ([Causal Graph](Causal-Graph)).
-- **What projects drawn on know about the question**, within a share of the material.
+1. **The pages that answer, opened whole** (S434): System One is asked of up to 12 documents search found, the person's own Wiki pages first, "Does this document hold what the question asks for?". The best two at 0.5 or more are opened, if each is no longer than about 14,000 characters.
+2. **The person's own Wiki pages** that search finds, as passages.
+3. **What the Wiki says**: the project's summary, its front page, the summaries of the folders that fit, and up to three more of the app's pages that fit. Each sentence is shown with the passage it was written from, so a claim cites the passage, never the page (ADR 0067, ADR 0071).
+4. **The map around the things the task names**: each link with the quote it was written from ([Causal Graph](Causal-Graph)).
+5. **The summaries of up to eight documents that fit**, and what projects drawn on know, within a share of the material.
+
+These take up to 20,000 characters. **Search's passages** fill the rest of the reading: full-text and meaning hits fused by rank, the first 30 put in order by System One, each with its document and its headings. They are held back until System One has judged the rest. Every number here is an `assumption`.
+
+**Is it enough?** (S432, S433) Before anything is planned or looked up, System One is shown the question and the Wiki's lines, up to 12,000 characters, and says whether they answer it. Sure at 0.6, the chat model writes once, in at most six claims unless a full list or detail was asked for. Otherwise the held passages are read beside them and it judges once more. Still not sure, the run goes on as below. A question whose kind is unsettled is judged too, where it reads most like a question (S436). Research is not: it always plans its inquiry.
+
+The earlier start, every summary and up to three documents read whole (ADR 0070, ADR 0075), is kept behind a lever left off.
 
 Beside the material, every step is given:
 

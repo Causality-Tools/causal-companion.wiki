@@ -168,7 +168,7 @@ Each can be switched for arm B. A lever's default follows its measurement, and e
 | `at-once` | The plan names every lookup and code runs them at once (ADR 0110); off, the model chooses them round by round |
 | `material` | What the writer is shown of what the lookups found: `packet`, `fit`, `all`, `rank` or `brief` |
 | `route` | System One asked the task's kind: `act`, `shadow` (its choice only recorded) or `off` |
-| `rerank`, `read-whole`, `pre-check` | System One reorders search's first passages; chooses documents to read whole; checks each fact before the checker |
+| `rerank`, `read-whole`, `pre-check` | System One reorders search's first passages; chooses documents to read whole, only with the earlier start on; settles each fact it is sure of before the checker |
 | `correction-thinking` | The support check's one correction thinks before it writes |
 | `passes` | The project's documents read into the graph in one pass or two. They are read the other way once, for all of arm B's runs, then read as set again; after an eval stopped part way, `harness map` puts them back before the next |
 | `lessons` | A review after each delivered run may write one lesson; off by default. A lesson with no step of the run behind it is refused, and one learned beside a document waits for the person ([Asking](Asking#learning)) |

@@ -66,12 +66,13 @@ not read waits for the next. How long one takes is on
 An ask works from what the map built. The example: "What led to the delay, and who decided it?" Every step in
 full is on [Asking](Asking).
 
-1. **Choose what to read whole** (System One). Each document's summary is scored for the question; the best
-   three that score high enough are read whole.
-2. **Search, then rerank** (code, then System One). Search by words and by meaning, fused by rank; System One
+1. **Search, then rerank** (code, then System One). Search by words and by meaning, fused by rank; System One
    reorders the first 30.
-3. **Gather the material** (code). Summaries with the passage behind each sentence, the documents read whole, the
-   passages found, and the person's own Wiki pages that bear on the task.
+2. **Open the page that answers** (System One). Of the pages search found, it picks the one or two that hold what
+   is asked, and they are read whole.
+3. **Gather the material** (code). Those pages, then what the Wiki and the map say that fits, each with the
+   passage behind it. If System One is sure that answers the question, the chat model writes a short answer at
+   once; if not, search's passages are added and it judges again before anything is looked up.
 4. **The kind of task** (code, then System One). The run begins here. A kind given by a skill or the person
    stands; otherwise System One routes it, and when still unsure the planner picks. The kind sets the rules: an
    answer is source-checked ([Task kinds](Task-Kinds)).

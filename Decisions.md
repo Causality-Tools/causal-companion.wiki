@@ -1,11 +1,11 @@
-The architecture decisions in force, by area and by number, each in a sentence or two, then the decisions still open. An ADR records one decision that is hard to reverse or not obvious; code and commits cite them by number.
+The architecture decisions in force, by area and number, then those still open. An ADR records one decision that is hard to reverse or not obvious; code and commits cite its number.
 
 ## How to read this
 
 - **ADR 0043 onward set the current direction.** ADR 0100 to 0109 set what the product is; ADR 0125 sets how it works: code first, then System One, then the chat model, made binding as an inversion by the directive of 14 December 2026.
 - **ADR 0001 to 0042 come from the earlier design this product grew out of.** Those still true are listed here; where one names a detail of that design (Node, a hosted provider), the later ADR wins.
-- **Superseded ADRs are left out.** Where an ADR in force supersedes or amends another, its line says so. Where two disagree, the later wins.
-- **Every ADR is open to review** when circumstances change. A change lands as a new ADR that supersedes or amends the old one, which is never edited to say something new.
+- **Superseded ADRs are left out.** An ADR's line says what it supersedes or amends; where two disagree, the later wins.
+- **Every ADR is open to review.** A change lands as a new ADR; the old one is never edited to say something new.
 - A line that says the code does not yet match the decision names the story that will close the gap (see [Backlog](Backlog)).
 
 ## Models and System One
@@ -65,7 +65,7 @@ The architecture decisions in force, by area and by number, each in a sentence o
 - **ADR 0059 · Learning is measured and promoted in closed form.** Two measured loops; promotion only from projects not marked Private; lessons quarantined beside untrusted text; every gate in the person's settings. Supersedes 0007; amends 0052; amended by 0101.
 - **ADR 0061 · A question reads the documents' summaries, then what retrieval picks.** Amended by 0067, 0070 to 0072, 0075, 0091 and 0141; its escalation to the whole material is superseded by 0089.
 - **ADR 0070 · A question reads whole the documents System One chooses for it**, before the passages search finds. Amends 0067; parked by 0141.
-- **ADR 0072 · A claim its sources do not state is corrected once, then marked.** Amends 0061.
+- **ADR 0072 · A claim its sources do not state is corrected once, then marked.** Amends 0061; amended by 0142.
 - **ADR 0075 · A question reads whole up to three documents, within two readings.** Amends 0070; parked by 0141.
 - **ADR 0076 · A fact not stated is looked for in its claim's documents first**, before it is corrected. Amends 0072.
 - **ADR 0089 · An answer's gaps are followed up with the read tools**, not by reading the whole material; an absence is stated only after it has looked. Supersedes 0061's escalation; amended by 0110.
@@ -77,7 +77,8 @@ The architecture decisions in force, by area and by number, each in a sentence o
 - **ADR 0134 · A "why" the map states a cause for is answered from the map** (S412, 15 December 2026): only from its stated causal links, each given as its source states it, never as a cause the app established. Reverses the quick answer's rule that a "why" never takes the map's path (S378).
 - **ADR 0110 · A run analyses the task once, looks everything up at once in code, and writes once**; one more pass only for a named gap, and a task that needs no lookup makes none. Amends 0089; amended by 0136.
 - **ADR 0136 · System One judges what was found before any writing** (S415, S416, 15 December 2026): short, code offers what the findings name, System One takes, and it judges again, for at most three rounds; a plan the chat model wrote returns to the same judgement. Where System One answered it, the writer writes once and the further look after writing is parked behind its lever; where it failed, the further look stays. Amends 0110; amended by 0141.
-- **ADR 0141 · A question is answered from the Wiki and the map first, then from search's passages, and only then by looking further** (S431 to S433, the product owner, 16 December 2026). System One judges at each step whether what is there is enough; only a sure yes stops. Claims cite the passages behind the Wiki's words: a page the app wrote is still never evidence. What a run starts from fits one reading, never every summary. Amends 0061, 0067 and 0136; parks 0070 and 0075.
+- **ADR 0141 · A question is answered from the Wiki and the map first, then from search's passages, and only then by looking further** (S431 to S434, S436, the product owner, 16 December 2026). System One judges at each step whether it is enough; only a sure yes stops. Claims cite the passages behind the Wiki's words. Amends 0061, 0067 and 0136; parks 0070 and 0075.
+- **ADR 0142 · System One also clears a fact it is sure is stated** (S435, 16 December 2026, for the product owner's review). The fact is judged with its claim; the chat model judges what is left. Amends 0072.
 
 ## The product, the app and documents
 
