@@ -65,9 +65,9 @@ The five families are causal, temporal, evidential, structural and semantic. The
 
 ## Proposals and links
 
-Extraction writes links as the chat model reads them, checked by code. The **focus** step then reads passages more closely with System One, and a relationship it finds is first a **proposal**. It becomes a link only when code's policy passes it.
+Two steps find links by decision: **causes** come from a document's statements, each asked what came of it ([Reading a folder](Reading-a-Folder#causes)); **focus** then links who, when and where from pairs of things. What either finds is first a **proposal**, and becomes a link only when code's policy passes it. Where the chat model reads a part left over, code checks the links it writes.
 
-**Candidates first.** System One only chooses among what it is shown. Code pairs the things a passage names within 400 characters of each other, with a signal word between them first: at most 16 things and 10 pairs a passage (`assumption`s).
+**Candidates first.** System One only chooses among what it is shown. For focus, code pairs the things a passage names within 400 characters of each other, with a signal word between them first: at most 10 pairs a passage (`assumption`), among 16 happenings and 16 other things. Two happenings are a pair only where a word of time stands between them, and no pair is offered a cause.
 
 **Bounded questions, the passage's own text as the state:**
 
@@ -83,7 +83,7 @@ Extraction writes links as the chat model reads them, checked by code. The **foc
 - the source asserts it (only following in time is enough for a link of time, never for a cause);
 - System One is sure at 0.7, or at 0.85 for a cause (`assumption`s, to be calibrated);
 - the source itself says it, not someone it reports; for a cause, clearly so;
-- a checked span states it;
+- a checked span states it; a cause and its effect told far apart are quoted as two;
 - the kinds at both ends allow it the way it runs;
 - no other passage denies or disputes it.
 

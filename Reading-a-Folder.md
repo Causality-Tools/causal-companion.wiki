@@ -25,15 +25,16 @@ Each step waits for the one before. The window's progress line and `harness map`
 | 4 | Skim | System One | A card for each passage, which orders the reading and puts off what it scores low |
 | 5 | Document types | System One | Suggests a type for each file, where the project holds types |
 | 6 | Things | Code, then System One | Code finds candidate things in each passage; System One says what each is ([below](#things)) |
-| 7 | Estimate | Code | The files and characters left for the chat model to read, the time and the tokens. Shown, never waited on |
-| 8 | Extract what is left over | The chat model, then code | Reads only the parts holding a passage step 6 found too little in. Code checks what comes back and links the same person or organisation named twice |
-| 9 | Summarise documents | The chat model | A summary of each document, each sentence resting on a quote |
-| 10 | Summarise folders | The chat model | Each folder from its documents' and subfolders' summaries, up to the whole project |
-| 11 | Categories | The chat model proposes, code admits | The folder's own narrower kinds of link, offered to focus in the same map ([Causal graph](Causal-Graph#categories-that-grow-with-the-folder)) |
-| 12 | Focus | System One, with code | The closer reading: what each passage states about pairs of things, and where it says it ([Causal graph](Causal-Graph#proposals-and-links)) |
-| 13 | Join events | System One | The same event told in two documents becomes one ([Causal graph](Causal-Graph#joining-the-same-events)) |
-| 14 | Across projects | System One | The same person or organisation in two Shared projects ([Causal graph](Causal-Graph#across-shared-projects)) |
-| 15 | Write the Wiki | Code, with the chat model for digests and overviews | Each document's pages as it is read, then chapters' digests, the Wiki's pages, the front page and the index ([Project Wiki](Project-Wiki#what-a-map-writes)) |
+| 7 | Causes | System One, with code | What led to what, as each document states it, asked of its statements ([below](#causes)) |
+| 8 | Estimate | Code | The files and characters left for the chat model to read, the time and the tokens. Shown, never waited on |
+| 9 | Extract what is left over | The chat model, then code | Reads only the parts holding a passage steps 6 and 7 found too little in. Code checks what comes back and links the same person or organisation named twice |
+| 10 | Summarise documents | The chat model | A summary of each document, each sentence resting on a quote |
+| 11 | Summarise folders | The chat model | Each folder from its documents' and subfolders' summaries, up to the whole project |
+| 12 | Categories | The chat model proposes, code admits | The folder's own narrower kinds of link, offered to focus in the same map ([Causal graph](Causal-Graph#categories-that-grow-with-the-folder)) |
+| 13 | Focus | System One, with code | Who, when and where: what each passage states about pairs of things, and where it says it ([Causal graph](Causal-Graph#proposals-and-links)) |
+| 14 | Join events | System One | The same event told in two documents becomes one ([Causal graph](Causal-Graph#joining-the-same-events)) |
+| 15 | Across projects | System One | The same person or organisation in two Shared projects ([Causal graph](Causal-Graph#across-shared-projects)) |
+| 16 | Write the Wiki | Code, with the chat model for digests and overviews | Each document's pages as it is read, then chapters' digests, the Wiki's pages, the front page and the index ([Project Wiki](Project-Wiki#what-a-map-writes)) |
 
 The map's report ends with how far the passages have come: how many are indexed, skimmed, looked at for things
 and links, put off, waiting and failed.
@@ -42,9 +43,9 @@ Some maps run fewer steps:
 
 - **Neither a chat model nor System One set up**: the map ends after step 3, before the skim.
 - **System One with no chat model**: the map runs; what is left over for reading, the summaries, the categories and the Wiki's prose wait for a chat model, said.
-- **A chat model with no System One**: nothing is skimmed and the chat model reads every part, as step 8 describes.
-- **A map the app starts on its own**, when a mapped project is opened, reads new and changed files (steps 1 to 9, things among them), classifies their links (step 12) and writes the pages. It summarises no folder and skips categories, joining and the step across projects, and its chat reading is held to the month's budget ([below](#budgets-and-caps)). Where parts are put off or wait, it takes up a share of them, so they move on with each opening until none is left; with nothing new and nothing put off or waiting, it asks no model and shows nothing.
-- **System One first switched off**: the chat model reads every part, and things, categories, focus and joining are skipped.
+- **A chat model with no System One**: nothing is skimmed and the chat model reads every part, as step 9 describes.
+- **A map the app starts on its own**, when a mapped project is opened, reads new and changed files (steps 1 to 10, things and causes among them), classifies their links (step 13) and writes the pages. It summarises no folder and skips categories, joining and the step across projects, and its chat reading is held to the month's budget ([below](#budgets-and-caps)). Where parts are put off or wait, it takes up a share of them, so they move on with each opening until none is left; with nothing new and nothing put off or waiting, it asks no model and shows nothing.
+- **System One first switched off**: the chat model reads every part, and things, causes, categories, focus and joining are skipped.
 
 ## Finding and parsing files
 
@@ -108,15 +109,31 @@ A document type is a kind of document the person defines: a name, how to recogni
 
 Before any chat reading, code finds the candidate things of each passage and System One says what each one is.
 
-- **Code finds candidates by rule**: dates and amounts by their patterns; names as runs of capitalised words; and the clauses either side of a word of cause or time ("because", "led to", "after"), or of one of consequence straight after a comma or a semicolon ("so", "therefore"), each a candidate event. At most 24 a passage (`assumption`).
+- **Code finds candidates by rule**: dates and amounts by their patterns; names as runs of capitalised words; and the clauses either side of a word of time ("after", "before", "following"), each a candidate event. At most 24 a passage (`assumption`).
 - **System One says what each is**, in one request a passage: an event, a person, an organisation, a place, a claim, an issue, a task, or no thing of its own. Kept at 0.6 (`assumption`). Dates and amounts are typed by rule.
 - **Each thing is kept with its exact words** as evidence, under the passage and the version it was found under, so a changed or deleted source takes it back. An event takes its document's date.
 - **Each passage once** under a version (the rules, the questions, the ontology and the model): one looked at is not asked again; a failed request is tried again at the next map, three times at most; a Stop, or a request that failed as the decision model went away, is no try. Up to 400 passages a map (`assumption`). A new version looks again, and its finding replaces the old one's; a passage that leaves the folders and comes back is looked at again.
-- **Never a link.** A word of time or cause makes candidates, never a link: links are focus's ([below](#focus-the-closer-reading)), and coming first in time is never a cause.
+- **Never a link.** A word of time makes candidates, never a link: coming first in time is never a cause.
+
+## Causes
+
+System One finds what led to what by itself; the chat model plays no part (ADR 0137). It cannot list a page's causes, so the question is turned round (`crates/extract/src/causes.rs`):
+
+1. **Code cuts the text into statements** (`statements.rs`): a sentence, or a clause of one where "because", "so", "which led to", a semicolon or "and" before a clause of its own parts two. A table's row is one statement, read with its columns' names. The statements go to System One **as one numbered page**, so many short questions share one reading of it.
+2. **System One says what each statement is**, and whether it holds a cause of its own. A label, a greeting, a line that only points to others ("there were two reasons") and a rule are left out.
+3. **Of each statement: did anything here happen because of it, and if so, which numbers?** Each event, state or decision that nothing led to is then asked the other way, for its reason.
+4. **A cause and its result inside one statement** ("the strike delayed the deliveries") are chosen from its phrases, cut by code. What came of that statement then hangs from its result, so a chain of causes is one chain.
+5. **Each candidate is checked**, its two statements quoted, by one choice that also says how the text puts it: a cause, one reason of several, the other way round, only a sign, only before or after, someone's claim, a risk, or wrong. Where System One is unsure it is asked a second time with each answer explained, and the mean of the two stands.
+
+- **A document is read in stretches** of 4,000 characters, each reading 800 of the last again, not by passage: minutes give a decision in one paragraph and its reasons in the next.
+- **Code's link policy** writes a link or keeps a proposal ([Causal graph](Causal-Graph#proposals-and-links)). A claim, a risk and a cause said to be wrong are proposals for the person to check, never links.
+- **Only what a written cause joins becomes a thing of the map**, written with its link or not at all. A statement no cause was found for is not written, and a proposal keeps its two ends' names itself, so nothing this step finds stands in the map alone. Proposals are listed by `harness project proposals`; the window does not show them yet.
+- **Each stretch once** under its text and a version, as for things; a failed one is tried three times at most. The likeliest first by the skim, up to 200,000 characters a map (`assumption`: about half an hour on a host that reads a shared page once); the rest wait for the next map, and the map says so.
+- **The method was proven** on invented documents whose answers were written by readers told nothing of it; sixteen of them are the step's permanent test, replayed with System One's own recorded answers: 147 of their 194 causes are found and none a document denies is written, and it fails if that gets worse (`crates/extract/tests/causes.rs`).
 
 ## Extraction
 
-The chat model reads only what code and System One leave over: the parts holding a passage the skim found likely to state a relationship, in which they found fewer than two things. A part they mapped is recorded as done, asked of no model; a part holding a passage they have not yet looked at waits, never read in System One's place, and so does what is left over where no chat model is set up. With System One first off, or none set up, every part is read, those code mapped before among them ([Causal graph](Causal-Graph)).
+The chat model reads only what code and System One leave over: the parts holding a passage the skim found likely to state a relationship, in which they found fewer than two things and System One no statement that reports anything. A part they mapped is recorded as done, asked of no model; a part holding a passage they have not yet looked at waits, never read in System One's place, and so does what is left over where no chat model is set up. With System One first off, or none set up, every part is read, those code mapped before among them ([Causal graph](Causal-Graph)).
 
 - **In parts.** A part is a run of whole passages up to 12,000 characters. Each part after the first starts with the last passage of the part before, so a sentence across the seam is read whole.
 - **One combined pass by default**: each part is asked once for its things and links, each link with a reason and a quote. Two passes (things, then the links between them) are a switch kept with the project and off by default (ADR 0030).
@@ -129,9 +146,9 @@ The chat model reads only what code and System One leave over: the parts holding
 
 ## Focus: the closer reading
 
-After the things, what is left over and the categories' step, System One looks closely at the passages the skim marked as stating a cause or a relationship, the most causal first: up to 24 passages a map (`assumption`).
+After the things, the causes, what is left over and the categories' step, System One looks closely at the passages the skim marked as stating a relationship: up to 24 passages a map (`assumption`). It links who, when, where and the project's own categories, never a cause: those are [found first](#causes).
 
-- **Code offers the candidates**: pairs of things named near each other in the passage.
+- **Code offers the candidates**: pairs of things named near each other in the passage; two happenings only where a word of time stands between them.
 - **System One answers bounded questions**: is a relationship stated, absent, not clear or denied; which one link the pair's kinds allow; which way it runs; how the source puts it; who says it.
 - **Locate** (System One) finds the words that state it, and code checks them against the source. Where no host serves Locate, a reading's span naming both ends stands in, or else the one sentence of the passage that names both, found by code.
 - **Code's link policy** writes a link or keeps a proposal.
@@ -155,6 +172,7 @@ A map does no work twice that it can keep.
 | A skim card | The passage, the questions, the form of what is asked or the model changes. On a later map the three novelty questions are asked again once the graph has changed |
 | A document's extraction | Its text, the ontology, the extraction prompt or the passes change, or a part of it failed |
 | A summary | The document or the prompt changes; a folder's, when its input changes |
+| Causes | The text of the stretch, the rules or the questions, the ontology or the model changes |
 | A category request | A new passage is waiting for one; a passage is put once |
 | Focus | The passage's text changes, or a new category fits it |
 | A joining judgement | The judge's own part of the rule changes ([Causal graph](Causal-Graph#joining-the-same-events)) |
@@ -175,7 +193,7 @@ A map does no work twice that it can keep.
 ## Budgets and caps
 
 - **The month's budget** (ADR 0113) holds the extraction a map the app starts on its own may spend: 2,000,000 tokens a month for each project until the person sets another figure in Settings (`assumption`); 0 reads nothing unasked. Parsing, embedding and the skim are outside it, and a map the person starts counts against nothing. Once it is reached, the document being read is finished and the rest wait, listed with "Map them now".
-- **Caps on each step** (`assumption`s): focus looks at 24 passages a map; joining judges 200 pairs a map, and so does the step across projects; the categories' request takes 12 passages, admits 6 new categories a map and 24 in all; the Wiki writes at most 20 pages for things. What a cap leaves waits for the next map, and the map says so.
+- **Caps on each step** (`assumption`s): causes are read from 200,000 characters a map; focus looks at 24 passages a map; joining judges 200 pairs a map, and so does the step across projects; the categories' request takes 12 passages, admits 6 new categories a map and 24 in all; the Wiki writes at most 20 pages for things. What a cap leaves waits for the next map, and the map says so.
 - **Call limits**: a chat call is given up after 30 minutes, a System One request after 60 seconds. A call given up is listed, and the map goes on.
 
 ## Failures

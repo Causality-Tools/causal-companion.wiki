@@ -49,6 +49,7 @@ The architecture decisions in force, by area and by number, each in a sentence o
 - **ADR 0123 · A page the person wrote in the Wiki's folder is evidence**: mapped and cited like any document. A page the app writes never is, and `Backups` folders are never mapped. Amends 0105.
 - **ADR 0126 · A folder is read in levels, by priority**: structure (code indexes everything), skim (System One), focus (System One with code) and deep (the chat model). The skim orders and defers and sets nothing aside for good; coverage has floors; a span comes only from the source's own text. Amends 0063 and 0065; amended by the directive v2.3.
 - **ADR 0127 · Relation categories grow with the folder**: proposed by the chat model, checked in code, versioned per project. A link is a proposal before it is committed, and cause is never inferred along a path. Amends 0003.
+- **ADR 0137 · System One finds the causes by itself** (the product owner, 15 December 2026): code cuts a document into statements, and System One is asked of each what came of it, then how the text puts it. The chat model plays no part in finding a cause. A claimed, possible or denied cause is a proposal for the person. Amends 0126.
 
 ## Answers and runs
 

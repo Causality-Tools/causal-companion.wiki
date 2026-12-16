@@ -80,11 +80,11 @@ help (S404). Arc I2 makes `Defer` the reader's default.
 ### A. Extractive and discriminative first
 
 As built in arc I2, a map finds candidate things by rule (`cc-extract/src/found.rs`: names, dates, amounts and
-the clauses either side of a word of cause or time), System One types them, and focus classifies their links
-before any chat reading; the chat model reads only the passages left over ([Reading a folder](Reading-a-Folder)).
-Focus keeps its caps of 24 passages a map, 16 things and 10 first pairs a passage, and 400 characters'
-proximity. Locate answers a specific description but not a list, so it is used for a link's words, not to find
-candidates. Not yet built: candidates from the graph's aliases, relations across passages and through pronouns.
+the clauses either side of a word of time) and System One types them. **Causes are System One's alone** (S426): it is
+asked of each statement of a document what came of it, with no word of cause needed and across paragraphs
+([how](Reading-a-Folder#causes)). Focus then classifies who, when and where. The chat model reads only the passages
+left over. Focus keeps its caps of 24 passages a map and 10 first pairs a passage, and 400 characters' proximity. Locate answers a specific description but not a list, so it is used for a link's words, not to find
+candidates. Not yet built: candidates from the graph's aliases.
 
 **Target**: index → structural preview → bundled skim → candidate entities and events from parsers, the graph
 and Locate → early novelty and category proposals → typed classification with evidence → deterministic write to

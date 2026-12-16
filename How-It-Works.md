@@ -49,7 +49,8 @@ the Wiki ([Reading a folder](Reading-a-Folder)).
 6. **The folder's own kinds of link** (the chat model, then code). Passages that state a relationship no link
    type names go to the chat model in one request; code admits or refuses each category it proposes
    ([Causal graph](Causal-Graph)).
-7. **Links by decision** (System One, then code). For pairs of things near each other in a passage, System One
+7. **Links by decision** (System One, then code). First the causes: code cuts each document into statements, and
+   System One is asked of each what came of it. Then who, when and where: for pairs of things near each other in a passage, System One
    says whether a relationship is stated and which link the pair's kinds allow, and Locate finds the exact
    words where a host serves it. Code's link policy writes a link or keeps a proposal with its reason.
 8. **Join the same events** (code, then System One). Code finds likely pairs from an index of names; System One
