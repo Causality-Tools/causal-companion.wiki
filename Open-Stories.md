@@ -13,14 +13,14 @@ As Claude looking at the window, I want to set its size from the look line, so t
 - [ ] `look.mjs size <width> <height>` resizes the development window and prints the size it came to; only the scratch window's look line can.
 - [ ] Failure states: a size under the window's least is refused in words, and the window keeps its size.
 
-### S289 · `chrono`, flagged unmaintained, is replaced or its exception confirmed by 17 December 2026
-**MoSCoW-Must** · Needs: S001 · Proposed
+### S289 · `chrono`, flagged unmaintained, is replaced or its exception confirmed by 17 March 2027
+**MoSCoW-Must** · Needs: S001 · Active: the product owner confirmed the exception on 16 December 2026, with a new date of 17 March 2027. Left: what replacing each crate would cost, and the look at that date.
 
 As the product owner, I want an alternative to `chrono` or a fix found within 30 days, so that an unmaintained crate is not left in the build behind an exception nobody looks at again.
 
 **Acceptance criteria**
-- [ ] By 17 December 2026 one of these is true, and the supply-chain notes say which: `chrono` is out of `Cargo.lock`; it is maintained again and the advisory withdrawn; or the product owner has confirmed the exception with a new date.
-- [ ] For each of the two crates that bring it in: whether a newer version drops `chrono`, whether a feature of ours turns it off, and what replacing the crate would cost, written down for the product owner.
+- [ ] By 17 March 2027 one of these is true, and the supply-chain notes say which: `chrono` is out of `Cargo.lock`; it is maintained again and the advisory withdrawn; or the product owner has confirmed the exception with a new date.
+- [ ] For each of the two crates that bring it in: whether a newer version drops `chrono` (neither does: `oxidize-pdf` 5.7.0 and `ts_control` 0.7.1 both need it), whether a feature of ours turns it off, and what replacing the crate would cost, written down for the product owner.
 - [ ] `deny.toml` ignores RUSTSEC-2026-0543 only while this story is open: closing it removes the line or restates its reason.
 - [ ] Failure state: if no alternative is found, the story says so and the decision goes to the product owner; the line is never left as it is past the date.
 

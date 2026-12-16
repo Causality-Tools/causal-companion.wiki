@@ -52,7 +52,7 @@ Each epic gives its MoSCoW tag, its state and its stories by state, its outcome,
 ### E01 Foundations
 Must · Active: 3 verified, 12 built, 2 proposed. The Cargo workspace, the Tauri shell, a logic-free React window over types generated from Rust, the store, the error catalogue, the headless `harness` command and the gate.
 
-Proposed: S272 The look line sets the window's size; S289 `chrono`, flagged unmaintained, is replaced or its exception confirmed by 17 December 2026.
+Proposed: S272 The look line sets the window's size; S289 `chrono`, flagged unmaintained, is replaced or its exception confirmed by 17 March 2027 (confirmed once, 16 December 2026).
 
 ### E02 Model hosts
 Must · Active: 4 verified, 25 built, 3 active, 4 proposed. Ollama, SGLang and vLLM hosts, on this computer and across the network, as one pool: each model measured on connect, roles routed by the measurements, pulls only with consent.
@@ -148,12 +148,12 @@ Should · Active: 2 built, 1 active. An encrypted store, a hardware-wrapped key 
 
 Active: S106 The data key, wrapped by the hardware.
 
-### E18 Linux, then Windows
-Should · Active: 2 active, 2 proposed. Packaging and a sandbox for each platform, and signed updates.
+### E18 Windows, then Linux
+Should · Active: 2 active, 2 proposed. Packaging and a sandbox for each platform, and signed updates. Windows comes first (ADR 0139).
 
 Active: S111 Linux desktop packages; S112 Signed updates with consent.
 
-Proposed: S110 The Linux sandbox; S113 Windows.
+Proposed: S113 Windows; S110 The Linux sandbox.
 
 ### E19 Scheduled tasks and search
 Could · Built: 2 built. Unattended runs on a signed allowlist, and search across chats.
@@ -162,7 +162,7 @@ Could · Built: 2 built. Unattended runs on a signed allowlist, and search acros
 Must · Built: 5 built. A project reads the person's other projects it draws on: live, one level deep, never mapped again, each claim naming its source's project.
 
 ### E21 The document-first window
-Must · Active: 2 verified, 19 built, 2 proposed. The open file at the centre, the project pane on the left, the Companion pane on the right; the design system, the checklist, "What it knows" and the plan card.
+Must · Active: 2 verified, 20 built, 2 proposed. The open file at the centre, the project pane on the left, the Companion pane on the right; the design system, the checklist, "What it knows" and the plan card.
 
 Proposed: S225 The window takes the design system; S227 The plan card.
 
