@@ -183,6 +183,7 @@ project behind it carries on.
 | Harness | Every learning gate with its value and default; the extraction budget; scheduled tasks |
 | Add-ons | Packs (modules) with their versions, and any refused with every problem; add-ons installed from a pinned source, and the install dialog ([Extending](Extending)) |
 | Security | What protects the data key; whether the sandbox passed its check this session |
+| Help | How to start and what to do when something fails, in seven short parts: what you need, the models, a project, the first map, asking, causes to check, failures. It comes with the app and opens no page elsewhere (S429) |
 | About | The version, updates, and everything the app ships that is not its own, each with its licence and text |
 
 **Memory** opens from the project switcher's menu: About you (the person's profile), what each project learned,
