@@ -84,7 +84,7 @@ Every task has a kind, and the kind sets the rules that bind it (ADR 0101, [Task
 | Constraint | Decision | ADR |
 |---|---|---|
 | Purpose | A sovereign local office harness; not for coding; tenders the first example, never the product's shape | 0100, 0102 |
-| Models | Local open weights only. The chat model on Ollama, SGLang or vLLM, here, across the person's network or over HTTPS; System One, a decision model on a model host, first for every bounded decision; embeddings inside the app | 0043, 0045, 0064, 0125 |
+| Models | Local open weights only. The chat model on Ollama, SGLang or vLLM, here, across the person's network or over HTTPS; System One, a decision model on a model host, first for every bounded decision; embeddings inside the app. Built, for now, for two hosts of 128 GB each ([What to run it on](Models-and-Hosts#what-to-run-it-on)) | 0043, 0045, 0064, 0125, 0138 |
 | Language and shell | Rust for all logic, in a Tauri 2 app; React and TypeScript for the window, with no logic | 0044 |
 | The window | Document-first: a file of the Working Folder at the centre, Word in the app's own editor; the app never drives Word or PowerPoint | 0084, 0103, 0087 |
 | Office files | Made and changed by the app's own typed tools; skills are written know-how | 0104 |

@@ -177,7 +177,7 @@ The data folder's layout is set in `crates/store/src/lib.rs`:
 
 ### First run
 
-The app makes its encrypted data folder and shows the recovery code once. The person then adds a model host they already run; the app probes it and measures its models. In-app models download only on the person's yes, named with their size and licence and checked by hash. **Not built**: a guided path from an empty computer to a working model host. Without a host, nothing that needs a model works.
+The app makes its encrypted data folder and shows the recovery code once. The Start screen's **Get ready** then says what is missing. The person adds the model hosts they already run; the app probes each and measures its models. In-app models download only on the person's yes, named with their size and licence and checked by hash. **Not built**: a guided path from an empty computer to a working model host. Without a host, nothing that needs a model works.
 
 ## Built and not built
 

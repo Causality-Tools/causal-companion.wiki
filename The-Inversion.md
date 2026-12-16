@@ -12,10 +12,10 @@ adopted. Read what follows as requirements, not ideas. The rule and the deviatio
 - **Models and hosts**: no new model or container is downloaded without its provenance cleared. The working model
   hosts are never changed, and their addresses never guessed. The development computer is a client; inference
   runs on the approved model hosts, with the full Decider where it is served.
-- **Checked against the code first.** The review read the public `dev` branch, not a pinned commit. Each finding
-  was checked at the tip on 14 December 2026 (`ddabc7d0`) and holds ([System One first](System-One-First#where-the-code-falls-short)).
-  A finding found fixed later is shown by a functional path test, never built twice. Existing modules are
-  extended, not written again.
+- **Checked against the code first.** The review's findings were checked at the tip it read and held. One found fixed
+  later is shown by a functional path test, never built twice. Existing modules are extended, not written again.
+- **Where it stands**: steps 1 and 2 below are built (arcs I1 and I2), step 3 in part (arc I3), steps 4 and 5 not
+  yet ([Backlog](Backlog#next-the-inversion-e28)).
 
 ## The order of work
 
@@ -51,40 +51,22 @@ generative-first. After a minimal check that the services and capabilities answe
 
 ## Before the inversion
 
-1. **Model identity and capabilities.** List the model hosts' actual endpoints, model ids, immutable model
-   identities, protocols, permissions and effective decision and Locate abilities. Check one made-up choice, a
-   yes or no, a score, a Locate over non-ASCII text, and one generation by the chat model. No timing target,
-   repeats or downloads. Pin the models to their roles in the existing host registry. A missing capability fails
-   visibly; the chat model never stands in for a typed decision.
-2. **Effective defaults.** Audit what the `harness` command, the window and migrated projects actually run, not
-   only what exists. `Levers::default` (`crates/app/src/lib.rs`) turns on the provisional pick, further look,
-   routing and triage, but leaves the reader at `Order`, which defers nothing. The intended profile must reach
-   the actual map and run, and run reports show the effective policy. Keep one coarse rollback switch, not a
-   second harness.
-3. **Permission apart from inference.** `asked_for_in_the_task` (`crates/app/src/work.rs`) uses a named-file test
-   and a file-intent decision at 0.5. Not a shown exploit, but a safety-sensitive path: a classifier may suggest
-   intent, never grant authority. Require the exact operation and the exact target, authorised by the person or a
-   scoped approval; otherwise ask. Test mixed instructions (read A, edit B), negation, ambiguous names, deletion
-   against edits, and hostile source text. Approval signatures, the sandbox and backups stay; egress and project
-   trust are never weakened.
-4. **README, set-up and `harness` help** name the models actually supported, the role pins, endpoints and
-   protocols, the reader modes and what happens when something is missing. Remove claims that Flash is the only
-   model used, or that decisions are optional or in shadow. Check the command syntax in the code, never guess it.
+Built, in arc I1:
 
-All four are built, in arc I1: `harness host check` (S400); the settings and models each map and answer ran with
-(S401); a change to a file granted only by the person's own words, bound by code (S402, ADR 0132); the README and
-help (S404). Arc I2 makes `Defer` the reader's default.
+- **Each role's model is checked on its host** (`harness host check`, S400), and a missing capability fails visibly: the
+  chat model never stands in for a typed decision ([Models and hosts](Models-and-Hosts#system-one-on-a-model-host)).
+- **Each map and answer shows the settings and models it ran with** (S401).
+- **A change to a file is granted only by the person's own words**, bound by code; a classifier may withhold the yes,
+  never give it (S402, ADR 0132).
+- **The README and the command's help** name what is supported and what happens when something is missing (S404).
 
 ## Mapping and reading
 
 ### A. Extractive and discriminative first
 
-As built in arc I2, a map finds candidate things by rule (`cc-extract/src/found.rs`: names, dates, amounts and
-the clauses either side of a word of time) and System One types them. **Causes are System One's alone** (S426): it is
-asked of each statement of a document what came of it, with no word of cause needed and across paragraphs
-([how](Reading-a-Folder#causes)). Focus then classifies who, when and where. The chat model reads only the passages
-left over. Focus keeps its caps of 24 passages a map and 10 first pairs a passage, and 400 characters' proximity. Locate answers a specific description but not a list, so it is used for a link's words, not to find
-candidates. Not yet built: candidates from the graph's aliases.
+Built in arc I2: code finds candidate things and System One types them; causes are System One's alone (S426), then who,
+when and where (S427); the chat model reads only the passages left over ([Reading a folder](Reading-a-Folder)). Not yet
+built: candidates from the graph's aliases.
 
 **Target**: index → structural preview → bundled skim → candidate entities and events from parsers, the graph
 and Locate → early novelty and category proposals → typed classification with evidence → deterministic write to
@@ -102,13 +84,11 @@ visible and can be retried. Test corrections and a source's deletion.
 
 ### B. A real reading funnel
 
-The reader supports `Order` and `Defer`; its queue (`cc-extract/src/reader/queue.rs`) has coverage floors, a
-stable low-priority sample, a deferred share and a weighted curiosity heuristic. `Defer` is the default since
-arc I2: a part the skim scores low throughout gets no things, focus or reading in that map, stays indexed and is
-kept, and the map's report counts the passages indexed, skimmed, looked at, put off, waiting and failed.
+Built in arc I2: `Defer` is the default, with coverage floors, a stable sample of the low parts and a share of each
+reading for what was put off before ([The skim](Reading-a-Folder#the-skim)). What holds from here:
 
-- **Bounded deferred reading becomes the normal profile** once these tests pass. Indexing, an explicit report of
-  incomplete coverage, and a manual full read all stay. Unread text is never absence of evidence.
+- **Indexing, an explicit report of incomplete coverage, and a manual full read all stay.** Unread text is never
+  absence of evidence.
 - **First-pass cards stay text-only**, apart from novelty scores that depend on the graph. Refresh what becomes
   relevant, already read or deferred, without invalidating the whole folder when the graph changes. Reprioritise
   on new entities, contradictions, categories and questions. A question's own reading can reach any deferred
@@ -119,10 +99,9 @@ kept, and the map's report counts the passages indexed, skimmed, looked at, put 
 
 ### C. The living ontology
 
-Categories (`cc-extract/src/categories.rs`) are proposed in batches of 12 passages of up to 1,500 characters,
-with verbatim examples checked, and admitted as provisional; focus freezes them before it classifies. Since arc I2
-discovery comes before focus in the same map, and once a category stands only focus queues unknowns. A new, high-impact one-off stays visible even when it does
-not earn a permanent type. Each category carries a definition, a parent, domain and range, a direction, positive
+Built in arc I2: categories are proposed before focus, in the same map, and once one stands only focus queues unknowns
+([Categories](Causal-Graph#categories-that-grow-with-the-folder)). What holds from here: a new, high-impact one-off
+stays visible even when it does not earn a permanent type. Each category carries a definition, a parent, domain and range, a direction, positive
 and negative examples, provenance, status and version. Subsumption is checked by meaning, not only by verbatim
 evidence; a specialised relation is not causal by default, and no transitivity is inferred from a name. A new
 category never discards an existing assertion or forces a false parent. Only the candidates a changed definition
@@ -132,12 +111,9 @@ the backlog is worked fairly under the caps.
 
 ## System One owns the agent's loop
 
-Today the core (`offer.rs`, `run.rs`) has bounded first picks, a plain-fact path from the graph and look-up
-selection. Since arc I3, System One judges what was found before any writing; short, code rebuilds the offer
-from what the look-ups found, for at most three rounds, and a plan the chat model wrote returns to the same
-judgement. The further look after writing stays only where that judgement is not asked or fails. Since arc I3 a run starts with no chat model where System One is on, and a question naming no thing
-the map resolves is offered the things in the passages search found; `task_candidates` still offers at most
-three things and three documents.
+Built in arc I3 so far: a run starts with no chat model; System One judges what was found before any writing, and
+code rebuilds the offer from it, for at most three rounds; a plan the chat model wrote returns to the same judgement
+([Asking](Asking#looking-up-and-writing)). The first offer still holds at most three things and three documents.
 
 - **Extend the state machine; add no second agent.** Its state holds a typed objective, the requirements, the
   evidence handles, the actions already run, open slots, the graph's current frontier, contradictions and the
@@ -179,7 +155,7 @@ change it.
   or invalidate on a provider change. Check every derived cache (focus, proposals, the skim) the same way,
   including a change of Locate ability or quantisation alone. Never confuse a cache of immutable source with
   assessments that depend on the graph.
-- **Caps and the backlog.** A map the app starts on its own skips categories, focus and joining. Optional
+- **Caps and the backlog.** A map the app starts on its own skips categories and joining. Optional
   enrichment becomes resumable, by a bounded continuation or an idle job, shown in the window and the `harness`
   command, stoppable, never a loop of full maps. An unchanged folder can finish pending work without extracting
   done passages again. Check that the 24-passage focus cap and the retry ceilings never make exhausted work look
@@ -234,6 +210,9 @@ approved hosts checks the wiring. A case that asserts a real model's ability is 
 | F18 | Routine claim checking | Supported and contradicted atomic claims settled with no chat model; ambiguity stays explicit or escalates |
 | F19 | Category reuse | A new category proposed and checked once, then reused by System One on later examples |
 | F20 | System One owns the default path | The trace shows a decision-led normal path in both the command and the window; no hidden planner, no silent chat fallback |
+
+**Path tests built so far**: F01 to F10, F14's permission cases, F16, F17, F19, and F20 for an ordinary question.
+**Still to build**: F11 to F13, the rest of F14, F15 and F18.
 
 ## When the milestone is met
 

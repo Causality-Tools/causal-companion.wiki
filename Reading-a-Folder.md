@@ -1,9 +1,5 @@
 How Causal Companion reads a project's folders into a [causal graph](Causal-Graph) and a [Wiki](Project-Wiki): a **map**. This page goes through a map step by step as it is built, and says which tier does each step: code, System One or the chat model ([System One first](System-One-First)).
 
-> **This is the map as built.** Code and System One find the things each passage names and classify the links
-> between them before the chat model reads anything, and the chat model reads only what they leave over; the skim
-> puts off what it scores low ([the inversion](The-Inversion#mapping-and-reading)).
-
 ## In short
 
 - **A map runs end to end on its own** (ADR 0063): find and parse the files, cut them into passages, embed them, skim them, read them, summarise them, link and join what they say, and write the Wiki. It shows its progress and can be stopped.
@@ -22,7 +18,7 @@ Each step waits for the one before, but two (S426): in a map the person starts, 
 | 1 | Find and parse | Code, in the parser worker | Walks the folders, hashes each file and parses the new or changed ones |
 | 2 | Passages | Code | Cuts each document's text into passages and indexes them for search by words |
 | 3 | Embed | The in-app embedding model | One vector per passage, for search by meaning |
-| 4 | Skim | System One | A card for each passage, which orders the reading and puts off what it scores low |
+| 4 | Skim | System One | A card for each passage, which orders the reading and puts off what it scores low ([below](#the-skim)) |
 | 5 | Document types | System One | Suggests a type for each file, where the project holds types |
 | 6 | Things | Code, then System One | Code finds candidate things in each passage; System One says what each is ([below](#things)) |
 | 7 | Causes, then who, when and where | System One, with code | What led to what, as each document states it, asked of its statements ([below](#causes)); then what each person, organisation, place and date is to a statement ([below](#who-when-and-where)) |
@@ -188,10 +184,8 @@ A map does no work twice that it can keep.
 | A joining judgement | The judge's own part of the rule changes ([Causal graph](Causal-Graph#joining-the-same-events)) |
 | A chapter digest, a Wiki overview | The chapter's text, or the page's facts, change |
 
-**The response cache answers the rest** (ADR 0081, ADR 0131). Every model call's complete reply is kept 60 days by default, found by what the model is sent and which model answers: the request as sent, the model with its digest and quantisation, the kind of call and the cache's version. Nothing else is in the key: not the host's address, the project or the step. So the same input to the same model gets the same answer from the cache.
+**The response cache answers the rest** (ADR 0081, ADR 0131): the same input to the same model gets the same answer, kept 60 days by default ([The response cache](Models-and-Hosts#the-response-cache)).
 
-- A reply cut at its cap, an error and a cancelled call are never kept.
-- A Private project's replies stay in its own file. Every other reply is kept in the shared cache, which every project reads ([Privacy and security](Privacy-and-Security)).
 - Each step remembers the key of its last call about each passage, pair or page, as hashes, so a call that misses the cache says why (S394).
 
 ## Stop
@@ -224,7 +218,7 @@ Each failure is named to the person, never silent (ADR 0042).
 ## Built, not built and parked
 
 - **Built**: every step above, from the window and from `harness map`.
-- **Not built**: putting low parts off by default; a type's summary instructions used by the map; CSV.
+- **Not built**: a type's summary instructions used by the map; candidates from the graph's aliases; CSV.
 - **Parked**: scans (the `ocr` feature); source code and repositories as projects (ADR 0102).
 
 Next: [Causal graph](Causal-Graph) for what a map writes, [Project Wiki](Project-Wiki) for the pages it leaves, [Asking](Asking) for how a question reads the result.

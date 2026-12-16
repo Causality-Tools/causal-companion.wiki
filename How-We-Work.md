@@ -1,9 +1,5 @@
 This page covers how Causal Companion is built: the backlog and its arcs, how a story is written and when it is done, the gate, commits, decisions, and how this wiki is kept. The instructions an AI coding assistant loads are on [Standing instructions](Standing-Instructions).
 
-## Standing instructions
-
-The instructions an AI coding assistant loads for this project are on [Standing instructions](Standing-Instructions).
-
 ## Who does what
 
 - **The product owner, Jon Anthony,** chooses the work, agrees each arc, decides what is raised, reviews the commits and pushes them.
@@ -76,7 +72,7 @@ As <someone>, I want <something>, so that <why>.
 - **One story per commit, committed locally**, in each repository the story touches, holding only that story's files. The message is at most three lines, names the story, and carries no trailers.
 - **Nothing is pushed or made public without the product owner's yes.** The product owner reviews the commits not yet pushed and pushes them. The code's working branch is `dev`.
 - **The product owner may push or commit while work goes on.** Check the remote branch and the tip before amending anything. A line already pushed is corrected by a new commit, never rewritten. Add files by name.
-- **Scan every commit for anything private**: its files, fixtures and messages. The code is licensed under Apache-2.0 and is to be published, so every commit is written as if it were public already.
+- **Scan every commit for anything private**: its files, fixtures and messages. The code is public, under Apache-2.0, and what is pushed stays published.
 
 ## Proposals and questions
 
@@ -119,4 +115,4 @@ Eight rules hold on every page and every change. A page or change that breaks on
 - **ADR numbers and story ids as plain text** (ADR 0125, S396), since code and commits cite them.
 - **Lean**: a page stays under 20 KB and never passes 30 KB. A page near the limit is cut to current state, not split.
 - **Format**: no front matter and no top heading; a page opens with one or two plain sentences, then `##` sections. Link pages as `[words](Page-Name)`. Refer to code by path in backticks. No mermaid.
-- **Nothing private, ever**: no client, real folder, answer key or finding from real work; no host address, network name, port or key; no person's name; no home-folder path or account detail.
+- **Nothing private, ever**: no client, real folder, answer key or finding from real work; no host address, network name, port or key; no person's name but the product owner's; no home-folder path or account detail.

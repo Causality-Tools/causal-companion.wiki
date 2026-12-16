@@ -24,7 +24,7 @@ modules, and the built-in tools every run starts from. It also lists what is par
 | Letters, reports or decks in your own template, or a kind of file read into named fields | A [document type](#document-types) |
 | A domain's own things in the graph: for a property firm, leases, tenants and break dates | A [module](#modules) |
 | The agent to know your house style or a standing instruction | Nothing: write a page in the [Wiki](Project-Wiki) |
-| Models on more hardware, or another machine | Nothing: add a model host in Settings ([Models and hosts](Models-and-Hosts)) |
+| Models on more hardware, or another machine | Nothing: add a model host in Settings ([What to run it on](Models-and-Hosts#what-to-run-it-on)) |
 
 ## Rules every add-on follows
 

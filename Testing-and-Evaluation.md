@@ -14,7 +14,7 @@ This page covers how Causal Companion is checked: the gate and the tests that ho
 | What | When | Runs |
 |---|---|---|
 | **A story's own tests** | As each story lands | The code compiles, test code included, and only the tests the story adds or changes run |
-| **The gate**, `cargo xtask gate` (`npm run gate`) | Once, at the end of an arc, before anything long-running | Every step below, about four to six minutes |
+| **The gate**, `cargo xtask gate` (`npm run gate`) | Once, at the end of an arc, before anything long-running | Every step below, about ten minutes |
 | **Release checks** | Before a release, when the product owner asks | Proposed, not built: the sandbox suite on each platform, an office round-trip suite, parser accuracy, a build for each platform |
 
 The gate's steps, in order, from `xtask/src/main.rs`. It stops at the first failure, naming the step and what failed, and prints how long each step took.
@@ -55,8 +55,8 @@ The inversion is proven by functional tests of the execution path, F01 to F20
 - **A chat model that refuses every call** (the stub host's `refuse_chat`) stands in where none should be needed:
   known-domain mapping, answers the graph holds, supported atomic claims, ordinary multi-hop look-ups. A call that
   should have gone fails the test even when the answer is right; an expected escalation allows only that call.
-  The app's path tests live together (`crates/app/src/tests/paths.rs`); the first pins today's map, which still
-  asks the chat model to extract, until arc I2 turns it around.
+  The app's path tests live together (`crates/app/src/tests/paths.rs`), those of the gate before writing in
+  `crates/core/src/tests/gate.rs`.
 - **Every call a role makes is asserted, answered from the cache or not**, so a saved reply cannot hide a
   dependency; the cache is never cleared. Saved replies live in the data folder (`cache.db`), so a live path run
   that must reach the model uses a fresh data folder.
@@ -144,14 +144,15 @@ The eval command of the headless `harness`. It spends real tokens on real local 
 - **A requirement is scored** on whether a claim answers it, cites a source, is supported, and stays within its word limit.
 - **Unsupported claims and invented evidence are counted.** Invented evidence must be zero: a figure no passage of the folder holds, or a source the run was never shown.
 - **A written file is reopened in the core and read whole**: its text, comments, structure and anchors. Word and PowerPoint are never opened.
+- **`--answers <folder>` keeps each run's answer**, outside every repository.
 - **Cost and time are reported beside the score**: model calls, tokens, calls answered from the cache, time, and the models and hosts each role went to.
 
 ### Three asks and a spread
 
 - **An answer-quality change is judged on three asks**, reported as a spread across them, never as one ask. One ask is a quick probe, and is said to be weak.
 - `--runs` defaults to 3. From the second run on, the roles under evaluation (by default the planner, the part reader and the checker; `--fresh` names others) are asked again, passing over their saved replies; every other call is answered from the cache.
-- **The noise floor first.** `harness eval --noise` asks each task twice on the same harness and keeps each measure's difference as the task's floor, until its key changes. A difference within the floor is not a result.
-- **Paired runs**: `--pairs N --arm-b <lever=value,...>` asks each task N times as the person's questions run (arm A) and N times with the levers set apart (arm B), in turn. Each task gets each arm's mean and spread, and the difference of the means marked **within** or **beyond** its floor, with what a run cost on each arm. In paired and noise runs every run asks the roles under test again.
+- **The noise floor first.** `harness eval --noise` asks each task twice on the same harness and keeps each measure's difference as the task's floor, until its key changes. A difference within the floor is not a result. The floor is kept under the key's folder; where none is stored, the key has changed, or it was measured on other models, the eval says so.
+- **Paired runs**: `--pairs N --arm-b <lever=value,...>` asks each task N times as the person's questions run (arm A) and N times with the levers set apart (arm B), in turn. Each task gets each arm's mean and spread, and the difference of the means marked **within** or **beyond** its floor, with what a run cost on each arm. In paired and noise runs every run asks the roles under test again. Each answer says what was switched off for it, and a lever not built yet is refused, saying what it waits on.
 - **A weaker model is the more telling signal.** A change that helps only the strongest model has not been shown to help.
 
 ### Levers
@@ -169,18 +170,20 @@ Each can be switched for arm B. A lever's default follows its measurement, and e
 | `route` | System One asked the task's kind: `act`, `shadow` (its choice only recorded) or `off` |
 | `rerank`, `read-whole`, `pre-check` | System One reorders search's first passages; chooses documents to read whole; checks each fact before the checker |
 | `correction-thinking` | The support check's one correction thinks before it writes |
-| `passes` | The project's documents read into the graph in one pass or two |
-| `lessons` | A review after each delivered run may write one lesson; off by default |
+| `passes` | The project's documents read into the graph in one pass or two. They are read the other way once, for all of arm B's runs, then read as set again; after an eval stopped part way, `harness map` puts them back before the next |
+| `lessons` | A review after each delivered run may write one lesson; off by default. A lesson with no step of the run behind it is refused, and one learned beside a document waits for the person ([Asking](Asking#learning)) |
 
-## System One first's last arc
+## Making results better
 
-The last arcs of epic E27, now built, make System One first's results better from where they stand (ADR 0125, ADR 0130). Nothing of System One first was measured or calibrated before them, and nothing older is compared: no baseline of an earlier harness and no contest between models.
+The rules a change to results is held to (ADR 0125, ADR 0130). No baseline of an earlier harness and no contest
+between models.
 
 - **The models are the ones served**, on their hosts, with the embedding model present, as a person runs them.
 - **The folders are made up**, each with labels written from its documents before it is mapped, never by the decision model.
-- **Where the results stand is measured first**: each folder mapped fresh, its links read against the labels, and the sample tasks asked three times each.
-- **Each later story makes one result better**, judged on the same folders before and after: answers on three asks against their keys, links against the labels, and the time a map and an ask take.
-- **Fails outright**: an invented span, a call outside policy, a write to the graph that was not allowed, a citation that does not hold. Each is fixed before anything else.
+- **Each story makes one result better**, judged on the same folders before and after: answers on three asks against
+  their keys, links against the labels, and the time a map and an ask take.
+- **Fails outright**: an invented span, a call outside policy, a write to the graph that was not allowed, a citation
+  that does not hold. Each is fixed before anything else.
 - **The decision model is never the only judge of itself.**
 
 One exception to waiting (ADR 0120): work that may not use a cloud model at all is measured when it arrives, on its own material, which stays out of every repository and page.

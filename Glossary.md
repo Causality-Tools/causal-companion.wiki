@@ -92,11 +92,17 @@ its documents'.
 **Skim**: System One's pass over every passage in a map, one request a passage. Its answers are the passage's
 **skim card**.
 
-**Reading** (the close reading): The chat model reading a document's parts into things and links, each with a
-quote. Also called extraction.
+**Statement**: A sentence of a document, or a clause of one, that System One is asked about: what came of it, and who,
+when and where.
+
+**Cause to check**: A cause System One found and was not sure enough of to draw. It waits in the window for the
+person's yes or no.
+
+**Reading** (the close reading): The chat model reading the parts that code and System One left over into things and
+links, each with a quote. Also called extraction.
 
 **Focus**: The map's step that classifies links by decision: System One says what a passage states of each pair
-of things near each other, and code writes a link or keeps a proposal.
+of things near each other, and code writes a link or keeps a proposal. Never a cause, which is found before it.
 
 **Locate**: A System One question that returns the exact words of a text that answer it; code checks the span
 against the source.
@@ -158,7 +164,7 @@ about a text in one pass, with probabilities, and writes nothing ([System One fi
 
 **Decider v1.3**: The System One model, 27B, from Perplexity. `pplx-decider-flash` is its named fallback.
 
-**Decision service**: A server of its own that serves the decision model beside the chat model.
+**Decision service**: A server of its own that serves the decision model and nothing else.
 
 **Line**: The probability a decision must reach before it acts. Every line is fixed in code and tagged
 `assumption` until measured.
