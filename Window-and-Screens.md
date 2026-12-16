@@ -146,6 +146,12 @@ Everything a run does is in view, in the chat, as it happens.
 A running map says its step in plain words, how far it has got, the document being read and the things and links
 found so far, with Stop and Watch. It ends with one short line, the full account behind Details.
 
+### Causes to check
+
+Above the project's graph, "12 causes to check" opens the list of causes System One found and was not sure enough
+to draw, each with why it waits and the document's words, and "It is a cause", "It is not" and Undo
+([Causal graph](Causal-Graph#causes-that-wait-for-the-person)). Nothing shows where none waits.
+
 ### The build view
 
 The first map of a new project takes over the window (ADR 0116). Watch opens it on any running map.
@@ -210,7 +216,7 @@ own, every word-and-ground pair on the stage is held to 4.5:1, and a missing bun
 
 | State | What |
 | --- | --- |
-| Built | The three panes with the Word editor at the centre; one Working Document a project; Sources, Files, Search chats, Checklist, Outline and What it knows; citations and files opening over the Companion pane; the Start screen with Start something; the new-project sheet; pickers and drag-in; kinds of task in the composer and on each result; Ask again as; the step list, approval cards and takeovers; file changes with diff and Undo; the build view; Settings as one page; Memory; search across chats; scheduled tasks and the tray |
+| Built | The three panes with the Word editor at the centre; one Working Document a project; Sources, Files, Search chats, Checklist, Outline and What it knows; citations and files opening over the Companion pane; the Start screen with Start something; the new-project sheet; pickers and drag-in; kinds of task in the composer and on each result; Ask again as; the step list, approval cards and takeovers; file changes with diff and Undo; the build view; the causes to check above the graph; Settings as one page; Memory; search across chats; scheduled tasks and the tray |
 | Partly built | The design system: the graph's stage, the build view and the map status draw from the tokens and fonts; the rest of the window keeps its older variables until it takes them |
 | Proposed | Any file of the Working Folder opening at the centre, with previews for workbooks, decks, PDFs, text and pictures (ADR 0103); a plan card when a turn needs one; a web search switch on the composer (ADR 0106); "What left this computer", the outbound log in Settings; a setting for tracked or plain changes; an unchecked turn's summary in chat search; search by meaning; system notifications for scheduled runs; a way for the checklist to mark items done |
 | Parked | Perspectives (angles), still on in the composer as `@` until a story moves them behind a switch ([Extending](Extending#parked)); a project's own values of the harness settings; Settings in a separate window |

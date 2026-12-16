@@ -65,11 +65,11 @@ The five families are causal, temporal, evidential, structural and semantic. The
 
 ## Proposals and links
 
-Two steps find links by decision: **causes** come from a document's statements, each asked what came of it ([Reading a folder](Reading-a-Folder#causes)); **focus** then links who, when and where from pairs of things. What either finds is first a **proposal**, and becomes a link only when code's policy passes it. Where the chat model reads a part left over, code checks the links it writes.
+Three steps find links by decision. **Causes** come from a document's statements, each asked what came of it, and **who, when and where** from the names each statement holds ([Reading a folder](Reading-a-Folder#causes)); **focus** then looks at pairs of things in a passage. What any of them finds is first a **proposal**, and becomes a link only when code's policy passes it. Where the chat model reads a part left over, code checks the links it writes.
 
 **Candidates first.** System One only chooses among what it is shown. For focus, code pairs the things a passage names within 400 characters of each other, with a signal word between them first: at most 10 pairs a passage (`assumption`), among 16 happenings and 16 other things. Two happenings are a pair only where a word of time stands between them, and no pair is offered a cause.
 
-**Bounded questions, the passage's own text as the state:**
+**Bounded questions, the passage's own text as the state, all its pairs asked together:**
 
 1. For each pair: is a relationship stated, none, not enough to tell, or denied?
 2. For a pair with something to say: which one link that its two kinds allow does the passage state (up to 8 offered), another relationship, or none? "Another relationship" sends the passage to the [categories' request](#categories-that-grow-with-the-folder), never to the nearest name.
@@ -89,7 +89,14 @@ Two steps find links by decision: **causes** come from a document's statements, 
 
 **What a source claims is kept apart from what is established.** A denied, reported, supposed or disputed claim, or an uncertain cause, stays a proposal with its reason. Claims that conflict are both kept: a proposal is keyed by its ends, its link, its passage, its evidence and the version it was decided under. A link a reading wrote that another passage denies is held as a proposal too, until no denial stands.
 
-`harness project proposals` lists them. System One never invents a candidate, and where it stops answering the step ends: nothing goes to the chat model instead.
+### Causes that wait for the person
+
+Above the project's graph, one line says how many causes wait to be checked, and opens as a list (S428): what may have led to what, why it waits, and the words of the document, which open it there.
+
+- **"It is a cause" draws it on the graph as the person's answer.** **"It is not" keeps it out**, whatever a model says at a later map. Either is undone in one press.
+- **An answer outlives the next map**, and an edit that only moves the words it rests on. Where the document no longer holds those words, the link goes and the answer is kept.
+
+`harness project proposals` lists every proposal. System One never invents a candidate, and where it stops answering the step ends: nothing goes to the chat model instead.
 
 ## Categories that grow with the folder
 
@@ -117,9 +124,9 @@ A chapter is a stable part of the project that depends on no question, so a long
 The same event told in two documents is joined into one by a `SAME_AS` link with both sources as evidence.
 
 - **Code finds the candidates**: pairs of events whose names share words or that share linked things, from an index; a word or thing shared by more than 50 events pairs none. Only events are paired.
-- **System One alone judges each pair**, yes or no with a probability. At 0.8 or more the two are joined (`assumption`). A pair it is unsure of stays two and is listed for the person.
+- **System One alone judges each pair**, yes or no with a probability. Pairs are asked together, up to 64 a request, each event told once on a numbered page (S427). At 0.8 or more the two are joined (`assumption`). A pair it is unsure of stays two and is listed for the person.
 - **The chat model's judging is parked**: switched off in code, kept so it can be turned back on.
-- **At most 200 pairs a map** (`assumption`), in passes of 30. What is left waits for the next map.
+- **At most 200 pairs a map** (`assumption`), in passes of 64. What is left waits for the next map.
 - **The joining rule is kept by judge** (S396). Each judgement records the part of the rule its judge answered under: for System One, its model and the question; for the chat model, its instructions. A pair is judged again only when its own judge's part changes, and a join the new rule no longer makes is taken out. **The line a "same" needs is in neither**: a new line re-reads the kept judgements and asks nothing.
 - **A join rests on a quote of each event** as its evidence.
 - **A pair the person parted is never judged again.**
@@ -166,5 +173,5 @@ A run reads the graph only through a closed set of typed walks in the `graph` cr
 
 ## Built and not built
 
-- **Built**: everything above. A map runs it from the window or `harness map`. Proposals, categories and the person-wide graph are reviewed only from the `harness` command (`harness project proposals`, `harness project categories`, `harness person-graph`); the window shows what a map's report says of them.
+- **Built**: everything above. A map runs it from the window or `harness map`. Causes that wait are checked in the window. Other proposals, categories and the person-wide graph are reviewed only from the `harness` command (`harness project proposals`, `harness project categories`, `harness person-graph`); the window shows what a map's report says of them.
 - **Not built**: a run reading the person-wide graph, and a view of it in the window; a list of categories in the window (a map's report names what it added); focus finding a thing named in other words, candidates by search of meaning, or pairs across two passages.
