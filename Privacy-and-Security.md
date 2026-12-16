@@ -206,7 +206,8 @@ Seatbelt profiles applied before the child's first instruction, never the deprec
 - **A self-check runs once a session.** If it fails, add-ons are "installed but off" with why, and Settings ›
   Security shows it.
 - **macOS only.** Linux (Landlock with seccomp) and Windows (restricted tokens and job objects) are proposed with
-  their builds; until a platform's sandbox is proven, what needs it stays off (ADR 0005).
+  their builds; until a platform's sandbox is proven, add-ons and pages from the web stay off there (ADR 0005). The
+  person's own files are still read, outside a sandbox, and every map says so.
 - **Parked**: the command tool and its two sandbox policies, which went with coding (ADR 0102); the OCR worker's
   policy, which went with OCR (ADR 0098). See [Extending](Extending#parked).
 

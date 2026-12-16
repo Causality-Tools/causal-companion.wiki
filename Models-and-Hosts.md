@@ -20,17 +20,21 @@ measured and routed, the response cache, and the embedding model that runs insid
 
 ## What to run it on
 
-**The models run on two NVIDIA DGX Sparks, with 128 GB of memory each, and the app on a Mac or Windows desktop** (ADR
-0138, ADR 0139). One DGX Spark serves the decision model, the other the chat model; the person's own computer holds
-neither. The Mac app runs today. **The Windows app is not built yet** ([Packaging](Architecture#packaging-and-updates)).
+**The app and the model hosts are two separate things.** Causal Companion is the harness: the app and the `harness`
+command, on the person's own desktop. A model host is a server the person runs, which the app only calls.
+
+- **The app is being tested on Mac and Windows desktops** (ADR 0139), built from source. Windows has no sandbox, keychain
+  or installer of its own yet ([Packaging](Architecture#packaging-and-updates)).
+- **The models run, for now, on two NVIDIA DGX Sparks with 128 GB of memory each** (ADR 0138): one serves the decision
+  model, the other the chat model.
 
 | Host | Serves | With | GPU memory in use, one reading |
 |---|---|---|---|
 | First | Decider v1.3, in 8-bit | A decision service of its own | About 34 GiB |
 | Second | Qwen 4 (`Qwen/Qwen4-35B-A3B-FP8`) | SGLang | About 55 GiB |
 
-- **Tested on two DGX Sparks, and on nothing else**, with the app on a Mac. Both models on one machine is untried.
-- **How long work takes there**, one run on 16 December 2026 with no embedding model loaded: a first map of the public
+- **The only model hosts tested are two DGX Sparks.** Both models on one machine is untried.
+- **How long work takes there**, one run with the app on a Mac on 16 December 2026 with no embedding model loaded: a first map of the public
   sample, 13 short invented documents, took 4 minutes 49 seconds, and one question about it 4 minutes 32 seconds,
   the checking of its 13 claims included. A later map reads only what changed.
 - **Those times need our decision service**, which answers eight requests at once and is in the code repository, in

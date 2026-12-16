@@ -90,7 +90,7 @@ Every task has a kind, and the kind sets the rules that bind it (ADR 0101, [Task
 | Office files | Made and changed by the app's own typed tools; skills are written know-how | 0104 |
 | Store and sharing | SQLite, one encrypted file per project and one for the person; every project Shared unless marked Private; a project draws on the person's other projects | 0052, 0083 |
 | Security boundary | One person's desktop: no sign-in, roles or admins | 0078 |
-| Platforms | The app on Mac and Windows desktops: macOS today, Windows next and not built yet, Linux after | 0047, 0139 |
+| Platforms | The app on Mac and Windows desktops, being tested on both; the Windows sandbox, keychain and package not built yet; Linux after | 0047, 0139 |
 | Licence | Apache-2.0 for code and docs; each model's own licence read before it is suggested or shipped | 0048 |
 | Carried rules | Entirely local with no server of its own, a core that names no domain, a reason on every link, nothing fails silently, signed approvals that fail closed | [Decisions](Decisions) |
 
