@@ -54,7 +54,7 @@ Must · Active: 3 verified, 12 built, 2 proposed. The Cargo workspace, the Tauri
 Proposed: S272 The look line sets the window's size; S289 `chrono`, flagged unmaintained, is replaced or its exception confirmed by 17 December 2026.
 
 ### E02 Model hosts
-Must · Active: 4 verified, 22 built, 3 active, 4 proposed. Ollama, SGLang and vLLM hosts, on this computer and across the network, as one pool: each model measured on connect, roles routed by the measurements, pulls only with consent.
+Must · Active: 4 verified, 25 built, 3 active, 4 proposed. Ollama, SGLang and vLLM hosts, on this computer and across the network, as one pool: each model measured on connect, roles routed by the measurements, pulls only with consent.
 
 Active: S015 Pull a model with consent; S129 Spike S7: Tailscale inside the app; S131 Add a host by its tailnet name.
 
@@ -161,7 +161,7 @@ Could · Built: 2 built. Unattended runs on a signed allowlist, and search acros
 Must · Built: 5 built. A project reads the person's other projects it draws on: live, one level deep, never mapped again, each claim naming its source's project.
 
 ### E21 The document-first window
-Must · Active: 2 verified, 18 built, 2 proposed. The open file at the centre, the project pane on the left, the Companion pane on the right; the design system, the checklist, "What it knows" and the plan card.
+Must · Active: 2 verified, 19 built, 2 proposed. The open file at the centre, the project pane on the left, the Companion pane on the right; the design system, the checklist, "What it knows" and the plan card.
 
 Proposed: S225 The window takes the design system; S227 The plan card.
 
@@ -201,7 +201,7 @@ Arcs I1 and I2 are built (S398 to S410), with System One finding the causes by i
 Every Built story owes its review with its epic (ADR 0096), held until the office harness works (ADR 0109). E27's arcs D1 to D6 are reviewed; its arcs D7 and D8 await their review. Beyond the reviews, the Built stories owe these checks, by epic. "A look" means the app launched and seen working; "three asks" means a change judged on three runs of the same questions, as a spread.
 
 - **E01 Foundations:** the window, a failure and a passing check seen in the app (S004, S006); a look at a night's build made with the look script (S236); a release build's first launch on the real keychain (S005); the first signed and notarized build, on the product owner's yes (S009); the gate at S318's commit, the release itself waiting on ADR 0119.
-- **E02 Model hosts:** a live vLLM host added, measured and asked (S123); timings and parity measured again (S124, S133, S134, S140); the app's own tailnet connection tried live: joining, a real peer, a restart on kept keys, leaving, a dropped network, an expired key, a day across sleep (S130, S320, S347); the host list seen filling in (S322).
+- **E02 Model hosts:** a live vLLM host added, measured and asked (S123); timings and parity measured again (S124, S133, S134, S140); the app's own tailnet connection tried live: joining, a real peer, a restart on kept keys, leaving, a dropped network, an expired key, a day across sleep (S130, S320, S347); the host list seen filling in (S322); an address on plain HTTP outside the network agreed to, the warning with Tailscale off, and the search model got from Get ready, each seen live (S422, S423).
 - **E03 In-app models:** the embedding model running in the sandboxed worker, in the app and in `harness ask` (S017); int8 against fp32 on real chunks (S019); the passage line drawn from the person's labels (S021).
 - **E04 Evaluation:** the commitment check read by hand against a real response's claims, then scored live (S154); the baseline read with the product owner (S237).
 - **E05 Agent loop:** the one-pass run judged on three asks, both ways timed (S238, S240, S241); a draft's speed and prose on the real hosts (S189); a form filled on this build (S324, S325); looks and pictures (S027, S239, S242, S251).

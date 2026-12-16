@@ -22,7 +22,10 @@ measured and routed, the response cache, and the embedding model that runs insid
 
 A model host is a server the person runs: **Ollama**, **SGLang** or **vLLM**, on this computer, on a machine on
 their own network or tailnet, or on a host reached over HTTPS. A host is an address, not an add-on: the person installs the server and gives the app its
-address, in Settings under Model hosts or with `harness host add`.
+address, in Settings › Models or with `harness host add`. **In the window it is one step** (S423): the address, the
+key where it has one (pasted, or read from a file the person picks), and whether it is trusted with Private
+projects. It goes on when the page is closed. Remove takes a host, its key and its measurements out of the app and
+leaves the models on it alone.
 
 When a host is added, the app:
 
@@ -109,7 +112,9 @@ Which a host speaks is found by a probe when the host is added or measured, and 
 with the model's digest, runtime, quantisation, whether it serves Locate and the limits tested. No ordinary
 start probes a host.
 
-**`harness host check`** checks each role's model on its host, never from the cache and with no timing (S400,
+**Check models**, in Settings › Models, asks each job's model on its host for real and says in a line each what
+answered, for Shared projects and for Private ones (S424). **`harness host check`** gives the same in full: it
+checks each role's model on its host, never from the cache and with no timing (S400,
 the inversion's test F01). Roles are routed as a new project's are. The decision model and its fallback are
 asked a choice, a yes or no and a score on made-up text; Locate is asked over text with accents, an emoji and
 Han characters, and passes only when its span lands on the right characters; each chat model is asked for one

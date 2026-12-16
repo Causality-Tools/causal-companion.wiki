@@ -39,6 +39,9 @@ The window lives in `apps/ui` (React and TypeScript, its views in `apps/ui/src/v
 
 Shown when no project is open.
 
+- **Get ready**, first, while a model the app needs is missing: each thing it works with, there or not, and one
+  button to Settings › Models, where all of it is set up (S422). Once the app can work, only what is optional and
+  missing is offered, in one line.
 - **Start something**: Respond to a tender, Write from a folder, Review a document. These are the skills that ship
   with the app ([Extending](Extending#skills)). Each card says its kind of task and whether it is source-checked.
   Choosing one makes a project from a folder, with the skill started.
@@ -64,13 +67,14 @@ the chats about them. How a folder is read is on [Reading a folder](Reading-a-Fo
 
 ### New project
 
-A sheet over the window, in three steps. Next is offered only when a step is complete, and says what is missing.
+One sheet over the window (S425). It says what is missing until the project can be made, the models it would lack
+at the level chosen among them.
 
-| Step | What the person does |
+| Part | What the person does |
 | --- | --- |
-| 1. Name and sources | A name. Add a folder…, Add a project… to draw on, or drag folders in from the Finder. One folder is the Working Folder, the first by default |
-| 2. A file to start on | Optional. Choose a Word file in the Working Folder (after a backup warning), create a blank one, or copy one under a new name, such as a buyer's response form |
-| 3. Shared or Private | In the core's words, saying what each means |
+| The folder | Add a folder…, Add a project… to draw on, or drag folders in from the Finder. One folder is the Working Folder, the first by default, and it names the project until the person does |
+| Who may read it | Shared or Private, in the core's words, saying what each means |
+| A Word document to work on | Optional, and folded away. Choose a Word file in the Working Folder (after a backup warning), create a blank one, or copy one under a new name, such as a buyer's response form |
 
 "Make the project" makes it in one go, or nothing, saying where it failed. The first map of a new project then
 takes over the window in the [build view](#the-build-view).
@@ -168,7 +172,7 @@ project behind it carries on.
 | --- | --- |
 | This project (while one is open) | Its name; its Working Document, changed or cleared; Shared or Private, saying what changes before it is saved; its sources; its document types; Export…; Delete project… |
 | General | Light or dark; the organisation's folder every project draws on; the Word editor's settings (pictures in documents, text shaping) |
-| Models | The model hosts, each with its models, measurements, trust for Private and roles; the models on this computer; saved model replies ([Models and hosts](Models-and-Hosts)) |
+| Models | What the app works with and whether it is there, with Check models; the model hosts, each with its models, measurements, trust for Private and roles, added and removed here; the models on this computer; saved model replies ([Models and hosts](Models-and-Hosts)) |
 | Network | The app's own private-network connection; the search engines |
 | Harness | Every learning gate with its value and default; the extraction budget; scheduled tasks |
 | Add-ons | Packs (modules) with their versions, and any refused with every problem; add-ons installed from a pinned source, and the install dialog ([Extending](Extending)) |
