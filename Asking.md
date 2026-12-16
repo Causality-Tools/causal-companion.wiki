@@ -12,6 +12,7 @@ How a question or task is worked, from the moment the person asks to the result 
 - **With System One on, an ask starts with no chat model set up** (arc I3). What code and System One can answer is answered; prose nobody can write is the passages found, quoted; a plan nobody can write ends the run, saying so. Nothing is invented.
 - **The core does no I/O.** It returns effects (call a model, ask System One, run a tool, ask the person, record a step), and a host performs them and feeds back the results. So every run can be replayed as a test.
 - **Every step is kept in the project's work graph with its reason**, and shown on the turn's step list.
+- **While a step runs, the step list shows what its model is streaming** (S430): its thinking, then the sentences of its reply, taken out of the structure it replies in and marked "not checked yet". It goes when the step ends, and is kept nowhere: the answer is what the run delivers.
 - **Each ask is one task of one kind**, under one budget. In the window every ask is a turn of the project's chat.
 
 ## Who does what
