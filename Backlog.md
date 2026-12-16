@@ -25,7 +25,7 @@ are proposed to the product owner as it comes up.
 |---|---|---|---|
 | I1 Trace, check and ledger | Every model call traced by role, purpose and reason; a chat model that refuses every call, for tests; each role's model checked on its host; the settings a map and a run used, shown; permission to change a file kept apart from any model's judgement; the call-site ledger; the README and help made true | F01; F14's permission cases; the ledger written | None: built |
 | I2 Mapping and reading inverted | Candidates from parsers, the graph and Locate, classified by System One, before any chat extraction; deferring low-ranked parts made the normal reader; early, bounded category discovery; enrichment that resumes, with its backlog shown | F02 to F07, F16, F19 | None: built (S405 to S410, S426 to S428), each F a path test |
-| I3 System One owns the loop | No planner needed to start a run; enough evidence judged before writing; the actions on offer rebuilt after each observation; wider candidates | F08 to F10, F17, F20 | S420; S413 and S417 to propose. Built: S411, S412, S414 to S416, S418, S419, S421 |
+| I3 System One owns the loop | No planner needed to start a run; enough evidence judged before writing; the actions on offer rebuilt after each observation; wider candidates | F08 to F10, F17, F20 | S420, S431 to S433; S413 and S417 to propose. Built: S411, S412, S414 to S416, S418, S419, S421 |
 | I4 Checks and caches | Routine claims checked by code and System One; cache identity; batching; Stop reaching the support check, a contradiction answer kept, the question embedded once | F11 to F13, F15, F18 | To propose |
 | I5 Proven | Every F test passing on the normal defaults; the report the directive asks for | F01 to F20 | To propose |
 
@@ -193,9 +193,9 @@ Proposed: S221 Respond to a tender: the questions as a checklist with weights, a
 Must · Built: 5 verified, 31 built. A map and an answer quick enough to work with, each step at the lowest tier that can do it: the decision interface, Decider v1.3, the reader, categories that grow, links as proposals, and a last arc that makes the results better.
 
 ### E28 The inversion
-Must · Active: 24 built, 1 active. System One takes over the thinking the chat model does on the main paths, instead of running beside it, in the directive's order: trace and check, mapping and reading, the agent's loop, checks and caches, then proof by tests F01 to F20 ([The inversion](The-Inversion)).
+Must · Active: 24 built, 4 active. System One takes over the thinking the chat model does on the main paths, instead of running beside it, in the directive's order: trace and check, mapping and reading, the agent's loop, checks and caches, then proof by tests F01 to F20 ([The inversion](The-Inversion)).
 
-Arcs I1 and I2 are built (S398 to S410), with System One finding the causes (S426, ADR 0137), then who, when and where (S427), by itself, and the causes it is unsure of checked by the person in the window (S428); arc I3 is built in part (S411, S412, S414 to S416, S418, S419, S421), S420 is active, and S413 and S417 are to propose. S415 and S416, the gate before writing and a plan's return to it, await the product owner's agreement as built.
+Arcs I1 and I2 are built (S398 to S410), with System One finding the causes (S426, ADR 0137), then who, when and where (S427), by itself, and the causes it is unsure of checked by the person in the window (S428); arc I3 is built in part (S411, S412, S414 to S416, S418, S419, S421), S420 and S431 to S433 (an answer from the Wiki first, ADR 0141) are active, and S413 and S417 are to propose. S415 and S416, the gate before writing and a plan's return to it, await the product owner's agreement as built.
 
 ## What is owed
 
