@@ -219,7 +219,7 @@ Every Built story owes its review with its epic (ADR 0096), held until the offic
 - **E17 Data at rest:** a real move to a second Mac with the recovery code (S107); an export opened on another computer (S108).
 - **E19 Scheduled tasks and search:** scheduled tasks and chat search seen in the app, and a live scheduled run (S114, S115).
 - **E20 Drawing on projects:** drawing on another project measured on three runs (S171); the organisation's folder answering a question in another project (S288).
-- **E21 The document-first window:** dialogs, Settings and the panes seen in the app (S161 to S164, S166, S167, S226, S252, S258, S270, S277, S286, S287, S342); three asks with a Working Document set and not set (S168); a live fetch of a public address (S169).
+- **E21 The document-first window:** dialogs, Settings and the panes seen in the app (S161 to S164, S166, S167, S226, S252, S258, S270, S277, S286, S287, S342); the Wiki's tree with its folders seen while a map writes it (S438, S439, built with S437, a still graph that takes no processor); three asks with a Working Document set and not set (S168); a live fetch of a public address (S169).
 - **E22 Our own Word editor:** a returned contract and a revised one worked in the app (S178); the kept selection seen (S255); the editor built on a second developer's computer (S305).
 - **E23 Task kinds:** a turn of each kind seen in the app (S181 to S186, S245, S248, S250).
 - **E24 The open document:** edits and drafts into the open document seen in the app (S194 to S196, S264, S274, S350); whether an edit's line of three times and 400 characters is right (S265).
