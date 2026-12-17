@@ -105,7 +105,7 @@ A project can draw on the person's other projects, already mapped, and read them
 
 ## The Wiki view
 
-The window shows the Wiki as a tree with search: the project's pages with the front page first, then Reference by module. A page opens from a cited document, a step or a thing in the graph. The person writes a new page there in plain Markdown, a file at the top of the folder named from its title, and edits their own pages. While a map writes the Wiki the tree grows page by page. [Window and screens](Window-and-Screens) shows it.
+The window shows the Wiki as a tree beside the page being read, each with its own scroll, and a search above both; in a narrow window the page takes the tree's place (S438). The tree has the project's pages with the front page first, then Reference by module. Its folders open and close: a page in the folder beside a page is listed under that page, a document's pages stand in the document's own folder, and a folder of more than twelve starts closed (S439). A page opens from a cited document, a step or a thing in the graph. The person writes a new page there in plain Markdown, a file at the top of the folder named from its title, and edits their own pages. While a map writes the Wiki the tree grows page by page. [Window and screens](Window-and-Screens) shows it.
 
 ## Built and not built
 

@@ -21,7 +21,7 @@ The window lives in `apps/ui` (React and TypeScript, its views in `apps/ui/src/v
 | Part | What it holds |
 | --- | --- |
 | Toolbar | The project switcher, whose menu holds recent projects, New project…, Project settings…, Memory… and Close project. The Working Document's name and "Saved" or "Unsaved changes". Toggles for the two panes. "Open in Word" |
-| Project pane, left | **Sources**: the project's folders with the Working Folder marked, the projects it draws on, and files it could not read, each with "Try again". **Files**: the Working Folder's files; the folder holding the project's Wiki is one closed row. **Search chats**. **Checklist**, when a skill gave the project one. **Outline**: the open Word document's headings. **What it knows**: Graph and Wiki, each opening at the centre |
+| Project pane, left | **Sources**: the project's folders with the Working Folder marked, the projects it draws on, and files it could not read, each with "Try again". **Files**: the Working Folder's files, every folder opened and closed by a click and closed at first, the one holding the project's Wiki among them; a page's file opens the page in the Wiki (S438, S439). **Search chats**. **Checklist**, when a skill gave the project one. **Outline**: the open Word document's headings. **What it knows**: Graph and Wiki, each opening at the centre |
 | Centre | The Working Document in the Word editor, a full page wide. Or the project's graph or its Wiki, each with a Close button. With no Working Document, "Choose or create a Working Document" above the graph |
 | Companion pane, right | The chat: each turn with its kind, its step list and its result. A pack suggestion card when one is offered. The composer below |
 | Status bar | The cog that opens Settings (bottom left); mapping and other long jobs, each with Stop; a passing notice; the project's level |
@@ -157,7 +157,8 @@ to draw, each with why it waits and the document's words, and "It is a cause", "
 The first map of a new project takes over the window (ADR 0116). Watch opens it on any running map.
 
 - **The graph grows across the window** as the map stores each thing and link, in 3D, or 2D where 3D cannot be
-  drawn.
+  drawn. Here and wherever the 3D graph is shown, it stops drawing once nothing moves, and starts again at a touch or
+  a change, so a still graph takes no processor (S437).
 - **A glass strip across the top** says what the status bar says, with Stop and "Carry on working", which closes the
   view while the map goes on. Escape is "Carry on working".
 - **A glass panel beside the graph is the Wiki being written**: "Writing page 4 of 19" with the page's title, the
