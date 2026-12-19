@@ -185,8 +185,9 @@ document that another corrects, a red herring, timing, and a list.
   checks included. Both are compared between arms beside model calls and tokens. System One's calls are answered
   from the response cache when a task is asked again on the same data folder, so only a task's first ask there
   shows the wait a new question has.
-- **A change is kept or dropped on it**: `--pairs N --arm-b direct=quick`, or `full-check=off`, runs the tasks both
-  ways in turn. One ask a task is a probe; three are a result.
+- **A change is kept or dropped on it**: `--direct off --pairs N --arm-b direct=quick`, or `--arm-b full-check=off`,
+  runs the tasks both ways in turn; `--direct` and `--check` set arm A, which otherwise asks as the app does by
+  default. One ask a task is a probe; three are a result.
 
 ### Levers
 
@@ -204,7 +205,7 @@ Each can be switched for arm B. A lever's default follows its measurement, and e
 | `rerank`, `read-whole`, `pre-check` | System One reorders search's first passages; chooses documents to read whole, only with the earlier start on; settles each fact it is sure of before the checker |
 | `correction-thinking` | The support check's one correction thinks before it writes |
 | `passes` | The project's documents read into the graph in one pass or two. They are read the other way once, for all of arm B's runs, then read as set again; after an eval stopped part way, `harness map` puts them back before the next |
-| `direct` | A question about a folder that fits one reading is written from all of it at once: `thinking`, `quick`, or `off`, the default (S450) |
+| `direct` | A question about a folder that fits one reading is written from all of it at once: `quick`, the default, `thinking` or `off` (S450, S455) |
 | `full-check` | The support check asks the chat model too; `off` is the quick check, by code and System One alone (S451) |
 | `lessons` | A review after each delivered run may write one lesson; off by default. A lesson with no step of the run behind it is refused, and one learned beside a document waits for the person ([Asking](Asking#learning)) |
 
