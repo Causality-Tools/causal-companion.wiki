@@ -25,8 +25,8 @@ are proposed to the product owner as it comes up.
 |---|---|---|---|
 | I1 Trace, check and ledger | Every model call traced by role, purpose and reason; a chat model that refuses every call, for tests; each role's model checked on its host; the settings a map and a run used, shown; permission to change a file kept apart from any model's judgement; the call-site ledger; the README and help made true | F01; F14's permission cases; the ledger written | None: built |
 | I2 Mapping and reading inverted | Candidates from parsers, the graph and Locate, classified by System One, before any chat extraction; deferring low-ranked parts made the normal reader; early, bounded category discovery; enrichment that resumes, with its backlog shown | F02 to F07, F16, F19 | None: built (S405 to S410, S426 to S428), each F a path test |
-| I3 System One owns the loop | No planner needed to start a run; enough evidence judged before writing; the actions on offer rebuilt after each observation; wider candidates | F08 to F10, F17, F20 | S420; S413 and S417 to propose. Built: S411, S412, S414 to S416, S418, S419, S421, S431 to S436 |
-| I4 Checks and caches | Routine claims checked by code and System One; cache identity; batching; Stop reaching the support check, a contradiction answer kept, the question embedded once | F11 to F13, F15, F18 | To propose |
+| I3 System One owns the loop | No planner needed to start a run; enough evidence judged before writing; the actions on offer rebuilt after each observation; wider candidates | F08 to F10, F17, F20 | S413, S417, S420. Built: S411, S412, S414 to S416, S418, S419, S421, S431 to S436 |
+| I4 Checks and caches | Routine claims checked by code and System One; cache identity; batching; Stop reaching the support check, a contradiction answer kept, the question embedded once | F11 to F15, F18 | S440, S397, S441 to S449 |
 | I5 Proven | Every F test passing on the normal defaults; the report the directive asks for | F01 to F20 | To propose |
 
 ### Then: a folder useful at once (E29)
@@ -40,7 +40,7 @@ measuring waits for the inversion's final benchmark.
 | Arc | Aim | Done when |
 |---|---|---|
 | R1 The right sentence, cheap search | The sentence that answers is the one quoted, chosen by code, and by Locate where code is unsure; search by meaning keeps only its best and loads the text of those alone | A question worded unlike its source quotes the answering sentence; the search matches an exhaustive one on every fixture |
-| R2 Ask while it maps | A question asked mid-map is answered from what is read so far and says what was and was not read; it sends the put-off passages it needs through the map's own steps (ADR 0143) | An ask during a held map answers from a passage already kept; one coverage statement in the command and the window; a put-off fact is recovered and kept |
+| R2 Ask while it maps | A question asked mid-map is answered from what is read so far and says what was and was not read; it sends the put-off passages it needs through the map's own steps (ADR 0143) | An ask during a held map answers from a passage already kept and shows the coverage statement (S446); a put-off fact is recovered and kept |
 | R3 Leads in groups | Related passages are grouped in an index that can be rebuilt and is never evidence; a broad question draws on distinct groups, with copies folded and differences kept; a look left unfinished resumes | A correction among twenty copies is found; dropping the index loses no source, link or page |
 | R4 Each question leaves more behind | What a question established is reused by the next; open questions are kept; the Wiki's facts are written before its prose | A reworded follow-up reuses the findings with nothing extracted twice; a changed source changes the answer and marks its pages |
 
@@ -208,9 +208,9 @@ Proposed: S221 Respond to a tender: the questions as a checklist with weights, a
 Must · Built: 5 verified, 31 built. A map and an answer quick enough to work with, each step at the lowest tier that can do it: the decision interface, Decider v1.3, the reader, categories that grow, links as proposals, and a last arc that makes the results better.
 
 ### E28 The inversion
-Must · Active: 24 built, 4 active. System One takes over the thinking the chat model does on the main paths, instead of running beside it, in the directive's order: trace and check, mapping and reading, the agent's loop, checks and caches, then proof by tests F01 to F20 ([The inversion](The-Inversion)).
+Must · Active: 24 built, 1 active, 13 proposed. System One takes over the thinking the chat model does on the main paths, instead of running beside it, in the directive's order: trace and check, mapping and reading, the agent's loop, checks and caches, then proof by tests F01 to F20 ([The inversion](The-Inversion)).
 
-Arcs I1 and I2 are built (S398 to S410), with System One finding the causes (S426, ADR 0137), then who, when and where (S427), by itself, and the causes it is unsure of checked by the person in the window (S428); arc I3 is built in part (S411, S412, S414 to S416, S418, S419, S421, and S431 to S436, an answer from the Wiki first, ADR 0141), S420 is active, and S413 and S417 are to propose. S415 and S416, the gate before writing and a plan's return to it, await the product owner's agreement as built.
+Arcs I1 and I2 are built (S398 to S410), with System One finding the causes (S426, ADR 0137), then who, when and where (S427), by itself, and the causes it is unsure of checked by the person in the window (S428); arc I3 is built in part (S411, S412, S414 to S416, S418, S419, S421, and S431 to S436, an answer from the Wiki first, ADR 0141), S420 is active, and S413 and S417 finish it; arc I4 is S440, S397 and S441 to S449. S415 and S416, the gate before writing and a plan's return to it, await the product owner's agreement as built.
 
 ### E29 A folder useful at once
 Must · Proposed: four arcs, their stories to propose. A new folder answers questions while it is still being read, what a question finds is kept for the next, and a correction changes both. Cheap discovery (words, vectors, groups) says where to look; only the causal graph says what a source states ([the arcs](#then-a-folder-useful-at-once-e29)).

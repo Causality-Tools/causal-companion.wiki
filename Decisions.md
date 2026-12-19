@@ -78,7 +78,7 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0110 · A run analyses the task once, looks everything up at once in code, and writes once**; one more pass only for a named gap, and a task that needs no lookup makes none. Amends 0089; amended by 0136.
 - **ADR 0136 · System One judges what was found before any writing** (S415, S416, 15 December 2026): short, code offers what the findings name, System One takes, and it judges again, for at most three rounds; a plan the chat model wrote returns to the same judgement. Where System One answered it, the writer writes once and the further look after writing is parked behind its lever; where it failed, the further look stays. Amends 0110; amended by 0141.
 - **ADR 0141 · A question is answered from the Wiki and the map first, then from search's passages, and only then by looking further** (S431 to S434, S436, the product owner, 16 December 2026). System One judges at each step whether it is enough; only a sure yes stops. Claims cite the passages behind the Wiki's words. Amends 0061, 0067 and 0136; parks 0070 and 0075.
-- **ADR 0142 · System One also clears a fact it is sure is stated** (S435, 16 December 2026, for the product owner's review). The fact is judged with its claim; the chat model judges what is left. Amends 0072.
+- **ADR 0142 · System One also clears a fact it is sure is stated** (S435; the product owner, 19 December 2026). The fact is judged with its claim; the chat model judges what is left. Amends 0072.
 
 ## The product, the app and documents
 
