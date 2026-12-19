@@ -29,7 +29,22 @@ are proposed to the product owner as it comes up.
 | I4 Checks and caches | Routine claims checked by code and System One; cache identity; batching; Stop reaching the support check, a contradiction answer kept, the question embedded once | F11 to F13, F15, F18 | To propose |
 | I5 Proven | Every F test passing on the normal defaults; the report the directive asks for | F01 to F20 | To propose |
 
-The office arcs keep their order after it; these still hold open stories:
+### Then: a folder useful at once (E29)
+
+Once the inversion is proven, and before the office arcs (the product owner, 19 December 2026). A new folder is
+useful while it is still being read, a second question gains from the first, and a correction changes both. The
+app stays as it is: one encrypted file a project, no server, no new model, no other database. Each arc's stories
+are proposed to the product owner as it comes up; its groupings and limits are `assumption`s until measured, and
+measuring waits for the inversion's final benchmark.
+
+| Arc | Aim | Done when |
+|---|---|---|
+| R1 The right sentence, cheap search | The sentence that answers is the one quoted, chosen by code, and by Locate where code is unsure; search by meaning keeps only its best and loads the text of those alone | A question worded unlike its source quotes the answering sentence; the search matches an exhaustive one on every fixture |
+| R2 Ask while it maps | A question asked mid-map is answered from what is read so far and says what was and was not read; it sends the put-off passages it needs through the map's own steps (ADR 0143) | An ask during a held map answers from a passage already kept; one coverage statement in the command and the window; a put-off fact is recovered and kept |
+| R3 Leads in groups | Related passages are grouped in an index that can be rebuilt and is never evidence; a broad question draws on distinct groups, with copies folded and differences kept; a look left unfinished resumes | A correction among twenty copies is found; dropping the index loses no source, link or page |
+| R4 Each question leaves more behind | What a question established is reused by the next; open questions are kept; the Wiki's facts are written before its prose | A reworded follow-up reuses the findings with nothing extracted twice; a changed source changes the answer and marks its pages |
+
+The office arcs keep their order after both; these still hold open stories:
 
 | Arc | Aim | Open stories |
 |---|---|---|
@@ -196,6 +211,9 @@ Must · Built: 5 verified, 31 built. A map and an answer quick enough to work wi
 Must · Active: 24 built, 4 active. System One takes over the thinking the chat model does on the main paths, instead of running beside it, in the directive's order: trace and check, mapping and reading, the agent's loop, checks and caches, then proof by tests F01 to F20 ([The inversion](The-Inversion)).
 
 Arcs I1 and I2 are built (S398 to S410), with System One finding the causes (S426, ADR 0137), then who, when and where (S427), by itself, and the causes it is unsure of checked by the person in the window (S428); arc I3 is built in part (S411, S412, S414 to S416, S418, S419, S421, and S431 to S436, an answer from the Wiki first, ADR 0141), S420 is active, and S413 and S417 are to propose. S415 and S416, the gate before writing and a plan's return to it, await the product owner's agreement as built.
+
+### E29 A folder useful at once
+Must · Proposed: four arcs, their stories to propose. A new folder answers questions while it is still being read, what a question finds is kept for the next, and a correction changes both. Cheap discovery (words, vectors, groups) says where to look; only the causal graph says what a source states ([the arcs](#then-a-folder-useful-at-once-e29)).
 
 ## What is owed
 

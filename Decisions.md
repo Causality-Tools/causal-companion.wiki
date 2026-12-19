@@ -6,7 +6,6 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0001 to 0042 come from the earlier design this product grew out of.** Those still true are listed here; where one names a detail of that design (Node, a hosted provider), the later ADR wins.
 - **Superseded ADRs are left out.** An ADR's line says what it supersedes or amends; where two disagree, the later wins.
 - **Every ADR is open to review.** A change lands as a new ADR; the old one is never edited to say something new.
-- A line that says the code does not yet match the decision names the story that will close the gap (see [Backlog](Backlog)).
 
 ## Models and System One
 
@@ -51,9 +50,10 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0121 · The Wiki is a folder of Markdown files**, the truth; the project's file keeps only an index of it, rebuilt at any time. Amends 0105; amended by 0122.
 - **ADR 0122 · The Wiki is the folder named `wiki` in the Working Folder**, started with every project; one already there is taken over; a link named `wiki` is another source, followed one level. Amends 0121.
 - **ADR 0123 · A page the person wrote in the Wiki's folder is evidence**: mapped and cited like any document. A page the app writes never is, and `Backups` folders are never mapped. Amends 0105.
-- **ADR 0126 · A folder is read in levels, by priority**: structure (code indexes everything), skim (System One), focus (System One with code) and deep (the chat model). The skim orders and defers and sets nothing aside for good; coverage has floors; a span comes only from the source's own text. Amends 0063 and 0065; amended by the directive v2.3.
+- **ADR 0126 · A folder is read in levels, by priority**: structure (code indexes everything), skim (System One), focus (System One with code) and deep (the chat model). The skim orders and defers and sets nothing aside for good; coverage has floors; a span comes only from the source's own text. Amends 0063 and 0065; amended by the directive v2.3 and 0143.
 - **ADR 0127 · Relation categories grow with the folder**: proposed by the chat model, checked in code, versioned per project. A link is a proposal before it is committed, and cause is never inferred along a path. Amends 0003.
 - **ADR 0137 · System One finds the causes by itself** (the product owner, 15 December 2026): code cuts a document into statements, and System One is asked of each what came of it, then how the text puts it. The chat model plays no part in finding a cause. A claimed, possible or denied cause is a proposal for the person. Amends 0126.
+- **ADR 0143 · A question may send put-off passages through the map's own steps** (the product owner, 19 December 2026). What it finds is kept under the map's rules, a cause still a proposal; an ask writes the graph no other way. Amends 0126.
 
 ## Answers and runs
 
