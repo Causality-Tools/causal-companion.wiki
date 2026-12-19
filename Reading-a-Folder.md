@@ -194,7 +194,7 @@ A map does no work twice that it can keep.
 
 ## Stop
 
-- **Stop ends a map at the next safe point.** A chat call checks it while it waits; System One's requests check it too, a Locate request among them (S443): one still waiting on its host is never sent.
+- **Stop ends a map at the next safe point.** A chat call checks it while it waits; System One's requests check it too, a Locate request among them (S443): one still waiting on its host is never sent, and the passage it was for waits for the next map.
 - **What was stored is kept.** A document read stays read; a part not reached stays owed and is read at the next map.
 - **The Wiki is still written.** A stopped map writes the pages it can with their facts, each page whose overview waits saying the map was stopped first, and ends saying how many of the planned pages are written.
 

@@ -55,7 +55,9 @@ The inversion is proven by functional tests of the execution path, F01 to F20
 - **A span says where a step's time went** (`harness ask --trace`, S449): one line for the reading before the
   first step, one for each step and one for the checks after the last, each with its whole time and four parts
   of it, in milliseconds: waiting for a place on the decision host, in the models (the decision host answering
-  and the chat model's calls), looking up, and in the project's database. A step's span runs from where it
+  and the chat model's calls, the fact check's among them), looking up, and in the project's database. A
+  look-up is timed from its start to its end, so what it asks the decision model and reads from the database
+  is in that count and in theirs too. A step's span runs from where it
   says it starts to where the next one does, so a call is counted on the step that made it; calls made at once
   are summed, so the parts can come to more than the whole. Where a step went another way it ends with the
   reason, one of three fixed in code: the choice was handed up to the chat model, the decision model did not
