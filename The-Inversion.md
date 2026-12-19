@@ -170,8 +170,8 @@ change it.
   cross-project facts, prompts and caches take their source's level. No private content in logs, scratch data,
   shared caches or public fallback endpoints. The model allowlist and provenance rules stay.
 - **Found by the team's own assessment**: Stop does not reach the support check, and its calls sit outside the
-  run's budget; a contradiction answer for a passage tried in the second search is thrown away; the question is
-  embedded several times in one ask; Stop does not reach a Locate request waiting in a host's queue.
+  run's budget; a contradiction answer for a passage tried in the second search is thrown away; Stop does not
+  reach a Locate request waiting in a host's queue.
 
 ## Functional acceptance
 

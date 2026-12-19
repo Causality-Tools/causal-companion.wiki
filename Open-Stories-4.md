@@ -4,21 +4,7 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ## E28 The inversion
 
-Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S440, S397 and S441 to S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
-
-### S440 · The question is embedded once and searched once
-**MoSCoW-Must** · Needs: S136 · State: Proposed
-
-As a person asking, I want my question turned into a vector once and the folder searched once, so that an ask does no work twice.
-
-**Acceptance criteria**
-- [ ] Within one ask, the same text is embedded once for the same model, counted at the model worker's stub; a question cut to the search's 200 characters is another text.
-- [ ] Each channel (words, meaning) is searched once per project for the same text, at the deepest depth the ask needs; the search tool is handed the prepared passages and searches nothing again.
-- [ ] The thirty System One reorders and the tool's two hundred are the lists they were before: tested with more than 200 hits, a passage found in both channels only past 50 deep, and paging.
-- [ ] A prepared passage is checked again against the project's access and its source before it is shown; changed, the search runs again.
-- [ ] Failures, each as before: no embedding model (words alone, said), a failed reordering (search's order, said), a project drawn on that is away (named).
-
-**Specified by:** [Asking](Asking#before-the-run-the-material), [The inversion](The-Inversion#completing-the-inversion).
+Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S440 (built), S397 and S441 to S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
 
 ### S397 · Cache identity proven, and a miss says what changed
 **MoSCoW-Must** · Needs: S394 · State: Proposed
