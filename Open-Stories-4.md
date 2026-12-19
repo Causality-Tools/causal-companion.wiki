@@ -4,18 +4,7 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ## E28 The inversion
 
-Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S397 and S440 to S443 (built) and S444 to S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
-
-### S444 · A contradiction found in the second search is kept
-**MoSCoW-Must** · State: Proposed
-
-As a person reading a checked answer, I want a passage that contradicts a claim kept wherever it was found, so that no contradiction is thrown away.
-
-**Acceptance criteria**
-- [ ] A fact whose first passages say nothing and whose second search finds a passage that denies it is marked contradicted, citing that passage (test).
-- [ ] Failure: the second search fails. The fact reads "not checked", never supported.
-
-**Specified by:** [Cited answers](Cited-Answers), [The inversion](The-Inversion#completing-the-inversion).
+Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S397 and S440 to S444 (built) and S445 to S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
 
 ### S445 · System One away is never a "no"
 **MoSCoW-Must** · Needs: S411 · State: Proposed

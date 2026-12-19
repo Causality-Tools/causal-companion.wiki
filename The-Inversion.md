@@ -169,9 +169,9 @@ change it.
 - **Security.** Gateway trust and the encrypted project boundaries stay. Derived graph and Wiki records,
   cross-project facts, prompts and caches take their source's level. No private content in logs, scratch data,
   shared caches or public fallback endpoints. The model allowlist and provenance rules stay.
-- **Found by the team's own assessment**: a contradiction answer for a passage tried in the second search is
-  thrown away. Built (S443): Stop and the run's budget reach the support check, and Stop reaches a Locate
-  request waiting in a host's queue.
+- **Found by the team's own assessment**, and built: Stop and the run's budget reach the support check, and
+  Stop reaches a Locate request waiting in a host's queue (S443); a contradiction found for a passage tried in
+  the second search is kept and cited (S444).
 
 ## Functional acceptance
 
