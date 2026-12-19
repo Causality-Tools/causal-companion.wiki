@@ -4,19 +4,7 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ## E28 The inversion
 
-Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S397 and S440 to S444 (built) and S445 to S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
-
-### S445 · System One away is never a "no"
-**MoSCoW-Must** · Needs: S411 · State: Proposed
-
-As a person whose decision model stops answering, I want every step to say so and carry on in a limited way, so that silence is never read as a judgement.
-
-**Acceptance criteria**
-- [ ] F11, at each point an ask consults System One (the task's kind, the pick, the reordering, enough-or-short, the fact check): a failure or a timeout is no false negative, is never saved, and the step names the limited mode it took.
-- [ ] With a chat model set up but away or refusing, prose nobody can write is the passages found, quoted, as it is with none set up.
-- [ ] In a map, an outage does not spend the tries focus has for a passage.
-
-**Specified by:** [Asking](Asking#budgets-stop-and-failures), [Reading a folder](Reading-a-Folder#failures).
+Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S397 and S440 to S445 (built) and S446 to S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
 
 ### S446 · The command and the window alike, with one coverage statement
 **MoSCoW-Must** · Needs: S410 · State: Proposed

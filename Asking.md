@@ -204,6 +204,8 @@ How the person likes work done, never the content of their work, kept in their o
 - **Stop** ends the run between effects, keeping what was done.
 - **Nothing fails silently** (ADR 0042): a failed tool, a part not read, a host lost, or a delivery that fails its schema twice is shown on its step, in plain words.
 - **The support check** runs after the run. Stop and the run's budget reach it: it ends between facts and says how many claims it checked ([Cited Answers](Cited-Answers#limits-as-built)).
+- **A decision model that does not answer is never a "no"** (S445). Its silence is not saved, so the next ask puts the question to it again, and each point says what it did in its place: the kind given stands; what the run starts from is not judged, and the run looks further; the way to work goes to the chat model's plan; a look-up it was silent about is taken; search's own order stands, and whether to read a page whole is judged no further, once one passage or page goes unanswered; what was found is not judged, and the run writes from it; a fact goes to the chat model, or reads "not checked".
+- **A chat model that does not answer** when asked to plan or to write an answer leaves the run to go on as it does with none set up (S445): it looks up what code offered and quotes the passages found, and the answer says the chat model did not write, why in its host's own words, and what to do. It is asked once. The run keeps the failure beside what it read, so an improve pass counts it as an outage, never as an answer. With nothing found to quote, or work only a writer makes, the run ends in the host's own words.
 
 ## Built, proposed, parked
 
