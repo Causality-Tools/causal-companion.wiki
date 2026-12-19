@@ -8,19 +8,7 @@ Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping an
 
 ## E30 Near the frontier
 
-Arc N1, straight to the answer ([Backlog](Backlog#first-near-the-frontier-e30)). The direct path (S450) is built, behind a switch left off until the scoreboard has judged it; so are the quick check by default (S451) and the end put to a reply that runs on in blank space (S454).
-
-### S452 · A scoreboard: how near a frontier model's answer, and how long the wait
-**MoSCoW-Must** · `assumption` · Needs: S126, S449 · Proposed
-
-As the product owner, I want one table that says how near each answer is to a frontier model's and how long I waited for it, so that every change to the harness is kept or dropped on a measure (ADR 0146).
-
-**Acceptance criteria**
-- [ ] Ten invented tasks over the demo folder, each with a reference answer made once, outside the app, and the quotes it rests on, loaded by `harness eval --set`.
-- [ ] The report gives, a task and overall: the reference's sentences found, the traps avoided, the wait to the first word and the wait to done.
-- [ ] `direct` and `full-check` are levers of an arm, so a paired run compares them.
-- [ ] Run once on the tested hosts; the figures are kept out of the wiki until read with the product owner.
-- [ ] Failure states: a key whose quote is not in its file is refused, by name.
+Arc N1, straight to the answer ([Backlog](Backlog#first-near-the-frontier-e30)). The direct path (S450) is built, behind a switch left off until the scoreboard has judged it; so are the quick check by default (S451), the end put to a reply that runs on in blank space (S454) and the scoreboard (S452). Its first runs are read with the product owner before any default changes.
 
 ### S453 · "Check sources": the full check asked for from an answer
 **MoSCoW-Should** · `assumption` · Needs: S451 · Proposed
@@ -28,6 +16,6 @@ As the product owner, I want one table that says how near each answer is to a fr
 As a person who must rely on an answer, I want to ask for the full check on it, so that I decide when the slower check is worth its wait.
 
 **Acceptance criteria**
-- [ ] An answer checked the light way offers "Check sources"; the full check then runs on it, and its marks, corrections and words replace the light check's.
+- [ ] An answer checked the quick way offers "Check sources"; the full check then runs on it, and its marks, corrections and words replace the quick check's.
 - [ ] A project or a kind of task can be set to check in full every time.
-- [ ] Failure states: no chat model for the checker role says so, and the light check's result stands.
+- [ ] Failure states: no chat model for the checker role says so, and the quick check's result stands.

@@ -145,7 +145,7 @@ The eval command of the headless `harness`. It spends real tokens on real local 
 - **A key is a Markdown file**, `*.key.md`: a `## Question`; an `## Expected answer`; `## Supporting quotes`, a table of each line of the answer with the file and the verbatim quote that bears it out; optionally `## Trap phrases` (false premises a good answer must not repeat); a `## Project` naming the mapped project.
 - **A document key** adds `## Requirements`, each in the asker's own words with its quote and any word limit, and may give a `## Task`: fill a response form, revise a clause as a tracked change, or build a deck. The task's file is checked to fit before anything is asked.
 - **A set is a folder of keys.** `harness eval --set <folder>` runs every task, with a summary for each and one for the set; `--key <file>` runs one. `--response <file.docx>` scores a Word file already written, asking nothing.
-- **Public samples**: `samples/demo-folder.key.md`, and the sets `samples/research-set` and `samples/document-set`, all made up, so anyone can run them. A test loads every public key as `harness eval` does.
+- **Public samples**: `samples/demo-folder.key.md`, and the sets `samples/research-set`, `samples/document-set` and `samples/scoreboard`, all made up, so anyone can run them. A test loads every public key as `harness eval` does.
 - **A key marks itself.** `public: true` marks a sample with nothing private in it. A key not so marked is refused inside a git repository, before anything is asked, and results are never kept inside one. A key marked `private: true`, or a Private project, keeps the log to its scores: no question, quote, file, name, claim or figure.
 - **Results go to the data folder's `eval-log/`** as JSON.
 
@@ -157,7 +157,7 @@ The eval command of the headless `harness`. It spends real tokens on real local 
 - **Unsupported claims and invented evidence are counted.** Invented evidence must be zero: a figure no passage of the folder holds, or a source the run was never shown.
 - **A written file is reopened in the core and read whole**: its text, comments, structure and anchors. Word and PowerPoint are never opened.
 - **`--answers <folder>` keeps each run's answer**, outside every repository.
-- **Cost and time are reported beside the score**: model calls, tokens, calls answered from the cache, time, and the models and hosts each role went to.
+- **Cost and time are reported beside the score**: model calls, tokens, calls answered from the cache, the wait to the first word and to done, and the models and hosts each role went to.
 
 ### Three asks and a spread
 
@@ -166,6 +166,25 @@ The eval command of the headless `harness`. It spends real tokens on real local 
 - **The noise floor first.** `harness eval --noise` asks each task twice on the same harness and keeps each measure's difference as the task's floor, until its key changes. A difference within the floor is not a result. The floor is kept under the key's folder; where none is stored, the key has changed, or it was measured on other models, the eval says so.
 - **Paired runs**: `--pairs N --arm-b <lever=value,...>` asks each task N times as the person's questions run (arm A) and N times with the levers set apart (arm B), in turn. Each task gets each arm's mean and spread, and the difference of the means marked **within** or **beyond** its floor, with what a run cost on each arm. In paired and noise runs every run asks the roles under test again. Each answer says what was switched off for it, and a lever not built yet is refused, saying what it waits on.
 - **A weaker model is the more telling signal.** A change that helps only the strongest model has not been shown to help.
+
+### The scoreboard
+
+How near the aim a build stands, in one run (S452, ADR 0146): `harness eval --set samples/scoreboard`, ten
+invented tasks over the demo folder, project `Demo`. They are a plain fact, a chain of causes, who decided, a
+document that another corrects, a red herring, timing, and a list.
+
+- **The reference is a frontier model's answer**, written once, outside the app, from the folder's documents, with
+  the quotes behind each of its sentences. The app never calls a hosted model, and only invented documents are ever
+  shown to one. The first references were written by the assistant that develops the app, which also wrote the
+  tasks: weaker than a blind run by another model, and to be replaced by one.
+- **Nearness** is said two ways: the reference's lines the answer says, checked or not, as System One judges
+  their meaning; and the reference's sentences a claim the check confirmed carries, with the traps avoided. The
+  first is how near the content is; the second, how much of it the person can rely on.
+- **The wait** is said twice for every run: to the answer's first word (the first token of the writing, or the
+  moment an answer code wrote was verified) and to done, checks included. Both are compared between arms beside
+  model calls and tokens.
+- **A change is kept or dropped on it**: `--pairs N --arm-b direct=quick`, or `full-check=on`, runs the tasks both
+  ways in turn. One ask a task is a probe; three are a result.
 
 ### Levers
 
@@ -183,14 +202,16 @@ Each can be switched for arm B. A lever's default follows its measurement, and e
 | `rerank`, `read-whole`, `pre-check` | System One reorders search's first passages; chooses documents to read whole, only with the earlier start on; settles each fact it is sure of before the checker |
 | `correction-thinking` | The support check's one correction thinks before it writes |
 | `passes` | The project's documents read into the graph in one pass or two. They are read the other way once, for all of arm B's runs, then read as set again; after an eval stopped part way, `harness map` puts them back before the next |
+| `direct` | A question about a folder that fits one reading is written from all of it at once: `thinking`, `quick`, or `off`, the default (S450) |
+| `full-check` | The support check asks the chat model too; off by default (S451) |
 | `lessons` | A review after each delivered run may write one lesson; off by default. A lesson with no step of the run behind it is refused, and one learned beside a document waits for the person ([Asking](Asking#learning)) |
 
 ## Making results better
 
 The rules a change to results is held to (ADR 0125, ADR 0130). No baseline of an earlier harness and no contest
 between models. Better means nearer [the aim](Goals#the-aim): a better result, a shorter wait, or both, on the
-person's own hardware (ADR 0144). How near a frontier model the results stand is not measured yet, and how to
-measure it is [open](Decisions#open-decisions).
+person's own hardware (ADR 0144). How near a frontier model the results stand is read from
+[the scoreboard](#the-scoreboard) (ADR 0146).
 
 - **The models are the ones served**, on their hosts, with the embedding model present, as a person runs them.
 - **The folders are made up**, each with labels written from its documents before it is mapped, never by the decision model.
