@@ -212,7 +212,7 @@ approved hosts checks the wiring. A case that asserts a real model's ability is 
 | F20 | System One owns the default path | The trace shows a decision-led normal path in both the command and the window; no hidden planner, no silent chat fallback |
 
 **Path tests built so far**: F01 to F10, F14's permission cases, F16, F17, F19, and F20 for an ordinary question.
-**Still to build**: F11, an unsupported claim kept as a caveat (the rest of F12), the rest of F14, and F15.
+**Still to build**: F11, the rest of F14, and F15.
 
 ## When the milestone is met
 

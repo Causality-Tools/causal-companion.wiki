@@ -29,7 +29,7 @@ Every place the chat model is called, by its purpose: the source symbol that mak
 | `brief` | `Run::brief_step`, only with the writer's material set to a brief | The writer's brief is written from what was found | Code: the evidence packet, the default | No brief call | Done |
 | `compact-history` | `Run::compact_step` | The chat's latest turn alone passes the planner's room; older turns are carried by their handles (S417) | Code keeps the evidence by handle; a summary is written only of turns that must be carried as prose | Rare | I3 |
 | `write` | `Run::model_step`, the delivery | The answer is prose | System Two, justified: the one call that must write | One writing call per answer, on evidence judged enough | Stays |
-| `repair` | `Run::model_step`, after the verifier | The verifier left claims unsupported | Code keeps an unsupported claim as a caveat; a repair only when what is left cannot stand | Rare | I4 |
+| `repair` | `Run::model_step`, after the verifier | The verifier left claims unsupported, and what stands cannot answer the question | Built (S442): an unsupported claim is kept as a caveat where code and System One say what stands answers | Rare | I4 |
 
 ## Checking
 
@@ -37,7 +37,7 @@ Every place the chat model is called, by its purpose: the source symbol that mak
 |---|---|---|---|---|---|
 | `split-claims` | `Checkers::split`, the support check | A claim of more than one short sentence is split into its facts | Built (S441): a claim code wrote from the map, and a claim of one short sentence, is one fact as written | Split only for free text | I4 |
 | `judge-fact` | `Checkers::check_fact`, the support check | System One was not sure of the fact, either way | Built (S435, S441): code checks numbers, dates and names; System One settles what it is sure of and names a contradiction | The chat model judges only an ambiguous or nuanced fact | I4 |
-| `correct-claim` | `Checkers::repair`, the support check | A claim failed its check | System Two, justified: the claim is rewritten | Only after a failed check | I4 |
+| `correct-claim` | `Checkers::repair`, the support check | A claim failed its check, and what stands does not answer the question | System Two, justified: the claim is rewritten. Built (S442): kept marked where System One says what stands answers | Only after a failed check | I4 |
 
 ## Other features
 

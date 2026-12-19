@@ -4,19 +4,7 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ## E28 The inversion
 
-Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S397, S440 and S441 (built) and S442 to S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
-
-### S442 · An unsupported claim is kept as a caveat
-**MoSCoW-Should** · Needs: S441 · State: Proposed
-
-As a person reading an answer, I want a claim its sources do not state marked, not rewritten by another call, so that the answer arrives sooner and hides nothing.
-
-**Acceptance criteria**
-- [ ] An answer with claims left unsupported keeps them, marked, with no `repair` call, where the claims that stand still answer the question.
-- [ ] A repair is asked only when what stands cannot answer it, and its reason is recorded on the step.
-- [ ] Failure: nothing stands. The answer says its sources do not state it, as today.
-
-**Specified by:** [Cited answers](Cited-Answers), [Call-site ledger](Call-Site-Ledger) (`repair`, `correct-claim`).
+Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S397 and S440 to S442 (built) and S443 to S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
 
 ### S443 · Stop and the budget reach the support check
 **MoSCoW-Must** · State: Proposed
