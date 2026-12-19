@@ -130,7 +130,7 @@ the host performs each call it asks for, so a run can be replayed.
 
 **Plan**: The chat model's typed plan of what to look up, written when the pick cannot act.
 
-**Quick answer**: A plain fact the map holds, written by code from its quoted links with no model writing.
+**Quick answer**: A plain fact the map holds, written by the chat model from the links that answer it and their quotes alone; by code where no chat model is set up.
 
 **Writer**: The chat model's call that writes the answer from a packet of the evidence found.
 

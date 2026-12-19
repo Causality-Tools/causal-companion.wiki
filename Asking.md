@@ -7,7 +7,7 @@ How a question or task is worked, from the moment the person asks to the result 
 ## In short
 
 - **A run is led by decisions** (ADR 0125, [System One First](System-One-First)). Code decides what it can. System One, the decision model, takes every bounded choice: a yes or no, a label, a pick from a list. The chat model plans open-ended work and writes.
-- **For a plain first question on a mapped folder, the chat model does not plan.** Everything before the writing is code or System One, and the chat model writes once. A plain fact the map already holds is answered with no model writing at all. The fact check after the writing is on [Cited Answers](Cited-Answers#the-support-check).
+- **For a plain first question on a mapped folder, the chat model does not plan.** Everything before the writing is code or System One, and the chat model writes once. A plain fact the map holds is written from its links alone. The fact check after the writing is on [Cited Answers](Cited-Answers#the-support-check).
 - **A question is answered from the Wiki and the map first** (ADR 0141). System One judges whether what the run starts from answers it. Sure, the chat model writes a short answer once, without thinking, with nothing planned or looked up. Not sure, search's passages are read too and it judges again; only then does the run look further.
 - **The chat model plans only where code cannot list what to do** and the Wiki did not answer: research, a response to fill, work that changes files, a follow-up in a chat, a skill in use, or where System One is unsure.
 - **With System One on, an ask starts with no chat model set up** (arc I3). What code and System One can answer is answered; prose nobody can write is the passages found, quoted; a plan nobody can write ends the run, saying so. Nothing is invented.
@@ -39,7 +39,7 @@ Each step of an ask, in order, with the tier that does it. "System One" is the d
 | | Flag a tool's output that addresses an AI | System One |
 | | Judge whether what was found is enough, and choose what else to look up | System One, at most three rounds |
 | | Rank what was found when it overflows the writer's room | System One |
-| | Answer a plain fact from the map | System One judges each link; code writes |
+| | Answer a plain fact from the map | System One judges each link; the chat model writes from them, code with none |
 | | Write the answer, draft or result | Chat model (planner; the drafter for a draft, edit or transformation) |
 | | Check every citation | Code (the verifier) |
 | | Repair dropped claims, once | Chat model |
@@ -106,9 +106,9 @@ Only a look-up tool that changes nothing and was offered to the run is bound. Wr
 
 **System One picks in one round**: which way to work, and of each look-up whether to take it. Sure of the way at 0.6 (`assumption`), it acts. A look-up is left out only when System One is sure to leave it: doubt takes it. Code checks every pick against the offer; anything not offered is refused and nothing runs on it.
 
-**The quick answer.** For a question about a thing the map names, and never one that asks how, or to explain, compare or sum up, code may offer a plain fact. System One is shown up to eight of the map's links for each thing named, with their first quotes. If it picks the plain fact, code walks the map and fetches each link's quotes. System One says of each link whether it answers what was asked, and of two or more whether they can all be true. Code then writes each answering link as one plain sentence, citing the link and its quotes, and the answer says no model wrote it for the question. Where no link answers, they may not all be true, or the check fails, the writer writes once instead.
+**The quick answer.** For a question about a thing the map names, and never one that asks how, or to explain, compare or sum up, code may offer a plain fact. System One is shown up to eight of the map's links for each thing named, with their first quotes. If it picks the plain fact, code walks the map and fetches each link's quotes. System One says of each link whether it answers what was asked, and of two or more whether they can all be true. The chat model then writes from those and their quotes alone, without thinking (S457, ADR 0149). With no chat model, or one that fails, code writes each link as a sentence and says so. Where no link answers, they may not all be true, or the check fails, the writer writes once instead.
 
-**A "why" from the map.** A question that asks only why (why, the cause, the reason, what led to it) is offered the quick answer where the map states a cause of a thing it names: a CAUSED or CONTRIBUTED_TO link. Only those links answer it: they are fetched first, System One is asked of each whether it gives the reason for what was asked, and the answer says each cause is as its source states it, a reported explanation, never one the app established (S412).
+**A "why" from the map.** A question that asks only why (the cause, the reason, what led to it) is offered the quick answer where the map states a cause of a thing it names: a CAUSED or CONTRIBUTED_TO link. Only those links answer it: they are fetched first, System One is asked of each whether it gives the reason asked for, and the answer gives each cause as its source reports it, never as one the app established (S412).
 
 ## The planner
 

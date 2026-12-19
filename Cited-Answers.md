@@ -55,7 +55,7 @@ After the verifier, and before "Done", each claim of a checked kind is checked f
 7. **Kept marked, or corrected once** (S442). Where System One says the claims that stand answer the question, at 0.7 or more (`assumption`), a claim with a fact still not stated is kept as written, marked, and nothing is asked of the chat model. Where they do not, none stands, or System One does not say, the check says why and the claim goes to the chat model once, thinking on, with its passages and the facts not stated. It rewrites the claim to say only what the passages state, or withdraws it. Each correction is held to a limit fitted to its claim. Corrected claims are split and checked again.
 8. **Then marked.** A claim that still fails is kept, marked "not backed", with why. A withdrawn claim becomes a caveat. A correction that fails or runs past its limit leaves its claim marked, and the check says how many were not corrected. The answer is still delivered.
 
-**A plain fact answered from the map** is checked the same way, each claim as one fact, by code and System One, with no chat model unless System One is unsure. If the check corrects one of its claims, the answer no longer says that no model wrote it.
+**A plain fact answered from the map** is checked the same way, each claim as one fact, by code and System One, with no chat model unless System One is unsure. Where code wrote it, with no chat model, and the check corrects one of its claims, the answer no longer says that no model wrote it.
 
 ## What the person sees
 

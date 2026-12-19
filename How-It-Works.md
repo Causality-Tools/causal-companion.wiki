@@ -26,7 +26,7 @@ flowchart TD
         code["Code<br/>searches by words and by meaning, builds the candidates,<br/>offers the look-ups and runs them together"]
         s1{"System One<br/>reads the kind of task, ranks what was found,<br/>picks the look-ups and judges: is this enough?"}
         plan["The chat model plans the look-ups"]
-        direct["Code writes the answer<br/>a plain fact or a stated cause, from its quoted links"]
+        direct["The chat model writes from the map's links alone<br/>a plain fact or a stated cause; code writes with no chat model"]
         write["The chat model writes, once<br/>prose and new reasoning, from what was found"]
         check["Checked by kind of task<br/>code first, then System One,<br/>the chat model only where they are unsure"]
         result(["The result, with what it drew on"])
@@ -126,8 +126,9 @@ full is on [Asking](Asking).
    map and Wiki.
 7. **Enough found?** (System One, then code). Judged before anything is written. Where it is short, code offers what the
    findings name and was not looked up, System One chooses, and step 6 runs again, three more times at most.
-8. **Write, and verify.** A plain fact, or a "why" the map states a cause for, is written by code from its quoted
-   links. Otherwise the chat model writes, once, from a packet of the evidence found. Code then checks that every
+8. **Write, and verify.** A plain fact, or a "why" the map states a cause for, is written by the chat model from
+   the links that answer it and their quotes alone, a few hundred characters; by code where no chat model is set
+   up. Otherwise the chat model writes, once, from a packet of the evidence found. Code then checks that every
    claim cites a passage the run was shown; a claim that does not becomes a caveat, and is repaired once only
    where the claims that stand cannot answer the question.
 9. **Check each fact** (code, System One, and the chat model only where they are unsure). A claim of more than

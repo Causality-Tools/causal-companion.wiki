@@ -208,6 +208,7 @@ Each can be switched for arm B. A lever's default follows its measurement, and e
 | `passes` | The project's documents read into the graph in one pass or two. They are read the other way once, for all of arm B's runs, then read as set again; after an eval stopped part way, `harness map` puts them back before the next |
 | `direct` | A question about a folder that fits one reading is written from all of it at once: `quick`, the default, `thinking` or `off` (S450, S455) |
 | `full-check` | The full support check: the chat model also splits a claim into its facts and corrects once. `off`, the default, is the quick check (S451, S456) |
+| `links-to-writer` | A plain fact the map answers is written by the chat model from the links that answer it. `off` has code write it, as it does with no chat model (S457) |
 | `lessons` | A review after each delivered run may write one lesson; off by default. A lesson with no step of the run behind it is refused, and one learned beside a document waits for the person ([Asking](Asking#learning)) |
 
 ## Making results better

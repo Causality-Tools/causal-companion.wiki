@@ -10,17 +10,6 @@ Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping an
 
 Arc N1, straight to the answer, is built (S450, S451, S452, S454). Arc N2, the chat model writes, from little, is under way ([Backlog](Backlog#first-near-the-frontier-e30)): the direct path is the default (S455) and so is the quick check, with a state of its own for a claim whose check was not finished (S456); its two other stories are below.
 
-### S457 · The chat model writes every answer where one is set up
-**MoSCoW-Must** · `assumption` · Needs: S450 · Proposed
-
-As a person asking a plain fact, I want it answered in a sentence that answers it, so that I am not given links of the map to read as an answer.
-
-**Acceptance criteria**
-- [ ] With a chat model set up, a plain fact or a stated cause the map answers is written by the chat model from the links System One judged to answer it and the passages they quote, and nothing else of the folder.
-- [ ] With no chat model, code writes it from the links as before.
-- [ ] The earlier way, code writing it where a chat model is there too, stays behind a lever left off.
-- [ ] Failure states: a chat model that does not answer when asked to write leaves code to write from the links, and the answer says so.
-
 ### S458 · What goes into the chat model is measured and kept small
 **MoSCoW-Must** · `assumption` · Needs: S452, S455 · Proposed
 
