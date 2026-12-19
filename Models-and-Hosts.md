@@ -122,6 +122,10 @@ How a host is called (`crates/models`):
 - **Thinking effort** on SGLang and vLLM is low, medium, high or xhigh, medium unless the person sets another.
 - **Every reply has a cap**, thinking included: what the context leaves, between 1,024 and 8,192 tokens
   (`assumption`). A reply that reaches it unfinished is asked once more without thinking.
+- **A structured reply that runs on in blank space is ended by code** (S454), on SGLang and vLLM: a model held
+  to a schema may write its answer and then only spaces and new lines until its cap, minutes on a busy host.
+  After 24 such pieces in a row (`assumption`) the app stops reading, which stops the host writing, closes
+  what was written and takes it as the answer; what closing cannot make an answer of is a reply cut at its cap.
 - **Only the `models` crate talks to a host**, and only through the egress gateway; every call is in the
   outbound log ([Architecture](Architecture)).
 
