@@ -132,7 +132,7 @@ the host performs each call it asks for, so a run can be replayed.
 **Verifier**: The check in code that every claim of a checked kind cites only what its run was shown
 ([Cited answers](Cited-Answers)).
 
-**Support check**: After the verifier, each claim split into facts, and each fact checked against its passages;
+**Support check**: After the verifier, each fact of each claim checked against its passages, by code and System One first;
 a failing claim is corrected once, then marked.
 
 **Handle**: The short name a passage, thing or link is shown under, which a claim cites.

@@ -85,8 +85,8 @@ full is on [Asking](Asking).
 8. **Write, and verify.** A plain fact, or a "why" the map states a cause for, is written by code from its quoted
    links. Otherwise the chat model writes, once, from a packet of the evidence found. Code then checks that every
    claim cites a passage the run was shown; a claim that does not is repaired once or dropped.
-9. **Check each fact** (code, System One and the chat model). Each claim is split into its facts, and each fact
-   is judged against the passages it cites.
+9. **Check each fact** (code, System One, and the chat model only where they are unsure). A claim of more than
+   one sentence is split into its facts, and each fact is checked against the passages it cites.
 10. **Re-cite, then correct.** A fact not stated is looked for in other passages of the documents its claim
     cites. Otherwise the claim is corrected once, checked again, and marked if it still fails
     ([Cited answers](Cited-Answers)).

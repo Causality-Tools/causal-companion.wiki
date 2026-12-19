@@ -1,8 +1,8 @@
 How a question or task is worked, from the moment the person asks to the result they see: what is gathered before the run, who decides each step, what the person sees, and what the app learns from them. How claims are checked is on [Cited Answers](Cited-Answers); the kinds of task are on [Task Kinds](Task-Kinds).
 
 > **This is the ask as built.** System One picks the look-ups and judges what they found before anything is
-> written. What is still the chat model's and need not be, a follow-up's plan and most of the fact check among it, is
-> on [System One first](System-One-First#where-the-code-falls-short).
+> written. What is still the chat model's and need not be is on
+> [System One first](System-One-First#where-the-code-falls-short).
 
 ## In short
 

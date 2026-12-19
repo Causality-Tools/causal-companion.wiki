@@ -21,20 +21,6 @@ As a person who changes a model or a document, I want only what depends on the c
 
 **Specified by:** [Reading a folder](Reading-a-Folder#what-is-kept-and-what-is-asked-again), [The inversion](The-Inversion#completing-the-inversion).
 
-### S441 · Claims code wrote are checked as typed facts
-**MoSCoW-Must** · `assumption` · Needs: S435 · State: Proposed
-
-As a person reading a checked answer, I want its plain facts checked by code and System One, so that the check is quick and does not lean on the model that wrote the answer.
-
-**Acceptance criteria**
-- [ ] A claim code wrote from the map is one fact as written, and a claim of one short sentence is not sent to be split: no `split-claims` call for either (path test).
-- [ ] Numbers, dates and names in a fact are compared in code with the passage it cites, by character, accents and emoji included (F12).
-- [ ] F18: with a chat model that refuses, a supported and a contradicted atomic claim are both settled by code and System One.
-- [ ] A fact System One is unsure of goes to the chat model; with none answering it reads "not checked", never verified.
-- [ ] Failure: System One away. Nothing is cleared or ruled out by it, and the answer says which claims were not checked.
-
-**Specified by:** [Cited answers](Cited-Answers), [Call-site ledger](Call-Site-Ledger) (`split-claims`, `judge-fact`), ADR 0142.
-
 ### S442 · An unsupported claim is kept as a caveat
 **MoSCoW-Should** · Needs: S441 · State: Proposed
 

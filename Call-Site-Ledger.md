@@ -35,8 +35,8 @@ Every place the chat model is called, by its purpose: the source symbol that mak
 
 | Purpose | Symbol | Today's reason | Replacement | Normal path | Arc |
 |---|---|---|---|---|---|
-| `split-claims` | `Checkers::split`, the support check | A claim's facts are split from its free text | Code: typed atomic claims; a claim code wrote from the map is one fact as written | Split only for free text | I4 |
-| `judge-fact` | `Checkers::check_fact`, the support check | System One was not sure of the fact, either way | Code checks numbers, dates and names; System One classifies support, contradiction and too little to say | The chat model judges only an ambiguous or nuanced fact | I4 |
+| `split-claims` | `Checkers::split`, the support check | A claim of more than one short sentence is split into its facts | Built (S441): a claim code wrote from the map, and a claim of one short sentence, is one fact as written | Split only for free text | I4 |
+| `judge-fact` | `Checkers::check_fact`, the support check | System One was not sure of the fact, either way | Built (S435, S441): code checks numbers, dates and names; System One settles what it is sure of and names a contradiction | The chat model judges only an ambiguous or nuanced fact | I4 |
 | `correct-claim` | `Checkers::repair`, the support check | A claim failed its check | System Two, justified: the claim is rewritten | Only after a failed check | I4 |
 
 ## Other features

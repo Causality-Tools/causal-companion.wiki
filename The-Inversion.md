@@ -139,10 +139,10 @@ change it.
 
 ## Completing the inversion
 
-- **The support check.** It has the chat model split facts and judge every one System One did not confidently
-  reject: a reasonable safeguard, but a costly step. Start from typed atomic claims and evidence handles, check
-  numbers, dates and entities in code, and have System One classify support, contradiction and insufficiency.
-  Ambiguous or nuanced claims still go to the chat model. A model's peak probability is not calibrated truth.
+- **The support check.** Built (S435, S441): a claim code wrote, or one short sentence, is one fact as written;
+  code checks numbers, dates and names; System One settles the facts it is sure of and names a contradiction.
+  The chat model splits a longer claim and judges the facts System One is unsure of. A model's peak probability
+  is not calibrated truth.
   Unsupported statements stay marked; an invented citation or a missing check is never counted as verified; no
   line is relaxed before the final evaluation.
 - **Batch and pace.** The core asks the way-of-working decision and each look-up apart, and focus works passage by
@@ -212,7 +212,7 @@ approved hosts checks the wiring. A case that asserts a real model's ability is 
 | F20 | System One owns the default path | The trace shows a decision-led normal path in both the command and the window; no hidden planner, no silent chat fallback |
 
 **Path tests built so far**: F01 to F10, F14's permission cases, F16, F17, F19, and F20 for an ordinary question.
-**Still to build**: F11 to F13, the rest of F14, F15 and F18.
+**Still to build**: F11, an unsupported claim kept as a caveat (the rest of F12), F13, the rest of F14, and F15.
 
 ## When the milestone is met
 
