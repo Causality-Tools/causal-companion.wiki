@@ -28,7 +28,7 @@ flowchart TD
         plan["The chat model plans the look-ups"]
         direct["Code writes the answer<br/>a plain fact or a stated cause, from its quoted links"]
         write["The chat model writes, once<br/>prose and new reasoning, from what was found"]
-        check["Checked by kind of task<br/>code first, then System One,<br/>the chat model only where they are unsure"]
+        check["Checked by kind of task<br/>code first, then System One;<br/>the chat model only when the full check is asked for"]
         result(["The result, with what it drew on"])
     end
     folder --> map
@@ -49,7 +49,7 @@ flowchart TD
 
 | The aim | What gives it |
 |---|---|
-| **Speed** | The map is made ahead, so an ask reads what is known instead of the files. Code does all that rules can. System One answers each bounded decision in one pass, many at a time. The chat model, the slowest step, writes once where writing is needed and not at all for a plain fact, though the checks may call it again. A call already made is answered from the response cache |
+| **Speed** | The map is made ahead, so an ask reads what is known instead of the files. Code does all that rules can. System One answers each bounded decision in one pass, many at a time. The chat model, the slowest step, writes once where writing is needed and not at all for a plain fact; the checks call it again only when the full check is asked for. A call already made is answered from the response cache |
 | **Intelligence** | The graph and the Wiki hold far more than a context window, with how things connect. System One judges whether enough was found, and looks further, before anything is written. The chat model reasons and writes where that is needed. The checks leave out what the sources do not say |
 | **Sovereign** | Every model is an open-weights one on a host the person adds. One way out, logged. A Private project's documents go only to hosts trusted for it |
 
@@ -130,11 +130,11 @@ full is on [Asking](Asking).
    links. Otherwise the chat model writes, once, from a packet of the evidence found. Code then checks that every
    claim cites a passage the run was shown; a claim that does not becomes a caveat, and is repaired once only
    where the claims that stand cannot answer the question.
-9. **Check each fact** (code, System One, and the chat model only where they are unsure). A claim of more than
-   one sentence is split into its facts, and each fact is checked against the passages it cites.
-10. **Re-cite, then correct.** A fact not stated is looked for in other passages of the documents its claim
-    cites. Otherwise the claim is corrected once, checked again, and marked if it still fails
-    ([Cited answers](Cited-Answers)).
+9. **Check each fact** (code, then System One). A claim of more than one sentence is cut into its sentences,
+   and each is checked against the passages it cites. What System One is not sure of reads "not confirmed".
+10. **Re-cite, then mark.** A fact not stated is looked for in other passages of the documents its claim
+    cites; still not stated, the claim is kept, marked. The full check, when asked for, has the chat model
+    judge what System One was not sure of and correct a claim once ([Cited answers](Cited-Answers)).
 11. **The answer** shows its claims with numbered sources, any caveats, and "How this answer was made". It says
     Done only once its claims are checked.
 

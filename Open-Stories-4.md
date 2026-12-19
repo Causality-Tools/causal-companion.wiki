@@ -8,20 +8,7 @@ Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping an
 
 ## E30 Near the frontier
 
-Arc N1, straight to the answer ([Backlog](Backlog#first-near-the-frontier-e30)). The direct path (S450) is built, behind a switch left off until the scoreboard has judged it.
-
-### S451 · Lighter checks by default: the chat model's fact check and correction only when asked
-**MoSCoW-Must** · `assumption` · Needs: S441, S442 · Proposed
-
-As a person waiting for an answer, I want it checked by what is quick, and the slow check only when I ask for it, so that I read a checked answer seconds after it is written (ADR 0147).
-
-**Acceptance criteria**
-- [ ] By default the support check asks the chat model nothing: code checks figures, dates and names, System One judges each claim, and a claim not stated is kept, marked.
-- [ ] A fact System One is not sure of reads as not confirmed, in its own words, never as stated and never as a failure of the check.
-- [ ] With the full check asked for (`harness ask --full-check`, and the lever in `harness eval`), the check runs as before: split, the chat model's judgement, one correction.
-- [ ] With no System One the chat model still checks, as before.
-- [ ] Path tests: a default ask whose checker refuses every call ends checked; the full check makes the checker's calls.
-- [ ] Failure states: System One silent on a fact reads "not checked", with why.
+Arc N1, straight to the answer ([Backlog](Backlog#first-near-the-frontier-e30)). The direct path (S450) is built, behind a switch left off until the scoreboard has judged it; so are the quick check by default (S451) and the end put to a reply that runs on in blank space (S454).
 
 ### S452 · A scoreboard: how near a frontier model's answer, and how long the wait
 **MoSCoW-Must** · `assumption` · Needs: S126, S449 · Proposed
