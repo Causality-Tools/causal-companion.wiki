@@ -203,7 +203,7 @@ How the person likes work done, never the content of their work, kept in their o
 - **The budget** starts at 40 model calls, 400,000 tokens and 30 minutes (`assumption`). It is told to the model once in fixed words, with one warning near its end; time is never in a prompt, so a run replays from the response cache (ADR 0086). Past a ceiling the run ends "over budget", saying which.
 - **Stop** ends the run between effects, keeping what was done.
 - **Nothing fails silently** (ADR 0042): a failed tool, a part not read, a host lost, or a delivery that fails its schema twice is shown on its step, in plain words.
-- **The support check** runs after the run, outside its budget, and Stop does not reach it; the person waits for it before "Done" ([Cited Answers](Cited-Answers#limits-as-built)).
+- **The support check** runs after the run. Stop and the run's budget reach it: it ends between facts and says how many claims it checked ([Cited Answers](Cited-Answers#limits-as-built)).
 
 ## Built, proposed, parked
 

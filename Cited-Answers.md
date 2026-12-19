@@ -108,9 +108,9 @@ A scholarly reference in a checked answer (a DOI, or authors and a year with a t
 
 ## Limits as built
 
-- **Stop does not reach the support check**, and "Done" waits for it, so the person may wait after the writing with no way to stop.
-- **Its calls are outside the run's budget.** The run's meter does not count them.
-- **System One only rules facts out.** Every fact it does not rule out goes to the chat model's judgement. Its line is an `assumption` until the final phase of System One first calibrates it ([System One First](System-One-First)).
+- **Stop reaches the support check** (S443). It ends between facts and gives up the call it is waiting on. The check says how many claims it checked, and each of the rest reads "Not checked against its sources: the check was stopped", never stated.
+- **Its calls to the chat model count in the run's budget** (S443). Past a ceiling the check ends the same way, naming the ceiling. System One's decisions are not counted, as in the run. The spend the run reports is still the run's own.
+- **System One's lines are an `assumption`** until the final phase of System One first calibrates them ([System One First](System-One-First)).
 - **Not built**: "Check sources" over a draft or a transformed file ([Task Kinds](Task-Kinds#unchecked-kinds)). Reading anchors back holds in tests on files saved again; it has not been checked after a real edit in Word or PowerPoint.
 
 Every change to reading or checking is judged on answer keys against the noise floor ([Testing and Evaluation](Testing-and-Evaluation)).

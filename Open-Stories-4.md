@@ -4,19 +4,7 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ## E28 The inversion
 
-Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S397 and S440 to S442 (built) and S443 to S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
-
-### S443 · Stop and the budget reach the support check
-**MoSCoW-Must** · State: Proposed
-
-As a person who presses Stop, I want the fact check to stop too, so that I am not kept waiting for a check I no longer want.
-
-**Acceptance criteria**
-- [ ] Stop ends the support check between facts; the answer shows how many claims were checked, and the rest read "not checked".
-- [ ] The check's calls count in the run's budget; past a ceiling it ends the same way, naming the ceiling.
-- [ ] Stop reaches a Locate request still waiting in its host's queue.
-
-**Specified by:** [Asking](Asking#budgets-stop-and-failures), [The inversion](The-Inversion#completing-the-inversion).
+Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S397 and S440 to S443 (built) and S444 to S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
 
 ### S444 · A contradiction found in the second search is kept
 **MoSCoW-Must** · State: Proposed
