@@ -133,7 +133,7 @@ Everything a run does is in view, in the chat, as it happens.
   file's hashes before and after, and Undo ([Office documents](Office-Documents#what-is-kept-and-undone)).
 - **The result.** A source-checked kind gives an answer with its citations, "Source-checked", "What it drew on" and
   "How this answer was made" (the checks, the sources for each claim, what was read, who answered, the settings it
-  ran with, the steps). An
+  ran with, how far the folder is read, the steps). An
   unchecked kind says "Not source-checked", shows what it drew on, and marks each gap where the documents did not
   hold what was needed ([Cited answers](Cited-Answers)).
 - **Under a result**: "Create a Word document" writes it into the project's `outputs` folder; under a cited answer

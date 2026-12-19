@@ -78,6 +78,9 @@ Claims the verifier dropped are added to the line ("2 more cited nothing the run
   the default, yours, an eval's, or unknown when it could not be read, never shown as a default. `harness ask`
   prints the same lines under the answer, and `harness map` after the map; an answer kept before they were recorded
   says so.
+- **How far the folder is read**: the statement of [where the reading stands](Reading-a-Folder#the-skim) as
+  the run ended, so what the answer could not have drawn on is plain: passages put off, failed or still waiting.
+  `harness ask` prints the same lines.
 - **Steps**: the turn's work graph, folded.
 
 **An unchecked kind's result** has the same panel, with no check of its sources listed. It says once: "Not source-checked: it is delivered as written, with no check against the project's sources." The run's last line is "Done. Not source-checked."; a chat that only talks ends "Done." See [Task Kinds](Task-Kinds#unchecked-kinds).

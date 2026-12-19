@@ -91,7 +91,7 @@ System One reads every passage once and keeps a **skim card** for it (ADR 0126).
 - **A card is kept** under the model, the questions and the form of what it was asked about, never the extraction prompt or the lines. A new line re-reads the kept cards and asks nothing (S396).
 - **No System One set up**: nothing is skimmed and the folder is read in its own order. **System One set up but not answering**: what it has not skimmed is put off, said, and read at a later map. Nothing goes to the chat model in its place.
 
-`harness project reading <project>` says where the reading stands: passages skimmed, parts still owed, what was put off and why.
+**Where the reading stands** is one statement, made by the same code wherever it shows: `harness project reading <project>`, the end of a map in the command and the window, and under every answer. Every count has its unit: documents read, read only in part, and not readable; passages indexed, embedded by the meaning model, skimmed and read closely; and those not read, each counted once as put off (with why), failed at every try, or waiting. A passage is read closely once it is looked at for things and links, or lies in a part a reading finished; one not read is never counted as read. With no meaning model, 0 are embedded and search is by words alone; with no System One, none is skimmed; both are said. `assumption`: a passage a different build of the decision model read still counts as read, as what it found still stands, while the map's own report counts under the build it ran with.
 
 ## Document types
 

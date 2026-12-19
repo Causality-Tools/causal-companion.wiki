@@ -176,6 +176,10 @@ change it.
   consults it, is never saved, and is said on the step; a chat model that does not answer leaves the passages
   found, quoted; and an outage spends none of the tries the closer reading has for a passage
   ([Asking](Asking#budgets-stop-and-failures)).
+- **The command and the window alike** (S446, F15): one statement of how far the folder is read, made by
+  shared code and shown by both; the same question asked through each runs the same harness with the same
+  settings, makes the same calls in the same order and cites the same span. The window's chat alone then hears
+  the question for the person's profile ([Reading a folder](Reading-a-Folder#the-skim)).
 
 ## Functional acceptance
 
@@ -215,8 +219,8 @@ approved hosts checks the wiring. A case that asserts a real model's ability is 
 | F19 | Category reuse | A new category proposed and checked once, then reused by System One on later examples |
 | F20 | System One owns the default path | The trace shows a decision-led normal path in both the command and the window; no hidden planner, no silent chat fallback |
 
-**Path tests built so far**: F01 to F13, F14's permission cases, and F16 to F20 (F20 for an ordinary question).
-**Still to build**: the rest of F14, and F15.
+**Path tests built so far**: F01 to F13, F14's permission cases, and F15 to F20 (F20 for an ordinary question).
+**Still to build**: the rest of F14.
 
 ## When the milestone is met
 

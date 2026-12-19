@@ -4,20 +4,7 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ## E28 The inversion
 
-Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S397 and S440 to S445 (built) and S446 to S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
-
-### S446 · The command and the window alike, with one coverage statement
-**MoSCoW-Must** · Needs: S410 · State: Proposed
-
-As a person, I want one plain statement of how far the folder has been read, the same in the window and the command, so that I know what an answer could and could not have drawn on.
-
-**Acceptance criteria**
-- [ ] One statement, from shared code: documents and passages indexed, embedded, skimmed, read closely, put off (with why), failed and unreadable, each with its unit. A passage not read counts as none of the read ones.
-- [ ] `harness project reading` and the window show the same statement for the same project (test over both).
-- [ ] F15: the same ask from the command and from the window runs the same core with the same effective settings, and reports the same coverage and sources.
-- [ ] Failures: no embedding model (embedded reads 0, search by words alone); no System One (nothing skimmed, said).
-
-**Specified by:** [Reading a folder](Reading-a-Folder#the-skim), [Window and screens](Window-and-Screens).
+Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S397 and S440 to S446 (built) and S447 to S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
 
 ### S447 · The rest of the file and project boundaries
 **MoSCoW-Must** · Needs: S402 · State: Proposed
