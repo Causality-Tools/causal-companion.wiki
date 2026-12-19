@@ -114,9 +114,9 @@ The chat model writes a structured plan where code cannot list the arguments, an
 - research (an inquiry's queries and sources are the planner's to write);
 - Fill a response;
 - work that changes files, unless the change goes through the editor;
-- a follow-up in a chat, which means what its earlier turns make it mean;
+- a follow-up in a chat that System One is unsure how to read ([below](#follow-up-turns-of-a-chat));
 - a skill in use, whose steps only the planner and the writer read;
-- a perspective to pick, where a project still holds more than its default one (perspectives are parked by ADR 0107, but one a project holds still frames its answers);
+- a perspective to pick, where a project still holds more than its default one and System One is unsure which (perspectives are parked by ADR 0107, but one a project holds still frames its answers; S413);
 - System One picked the hand-up, was unsure, took nothing, named something not offered, or did not answer.
 
 **With no chat model set up** (and System One on), nothing is handed up that need not be: the kind given stands; a follow-up, a skill or a perspective goes on from the task's own words, and its step says what was not read; the pick offers neither writing nor the hand-up; and where System One is unsure, leaves every look-up or does not answer, the run looks up what was offered. Nothing is read in parts, no chat is summarised, and no writer's room is fitted. Research, a response to fill and work that changes files end the run, saying a chat model is needed (`core/no-chat-model`).
@@ -161,7 +161,7 @@ The window offers the file tools to every kind. A Private project is never offer
 - **A chat is turns with parents** (ADR 0038), kept in the project's own file. Editing an earlier turn sends it again as a branch, and both lines stay.
 - **A chat's turns can be of different kinds**: a question, then an edit, then a question about the result.
 - **A follow-up reuses** the notes and the ledger already in the chat, so every handle shown earlier still verifies.
-- **A follow-up is planned by the chat model**, which is shown the turns before it. Since every window question is a chat turn, every turn after a line's first is planned this way. With no chat model set up it is taken in its own words, and its step says so.
+- **A follow-up is read before the run** (S413). System One is shown it with the question before it and asked whether it stands on its own. Sure it does (0.6, `assumption`), it is taken in its own words. Sure it does not, code binds it to the question before: it is searched with that question's words, offered the things that question named, and shown to System One with it. Either way no plan is written, and the step says how it was read. Unsure, the chat model plans it, shown the turns before; with no chat model set up it is taken in its own words, and its step says so.
 - **A long chat is summarised**: once earlier turns pass 60 % of the planner's measured context (`assumption`), the summariser writes the goals, decisions, open items and cited handles. The step list shows that as a divider.
 - **A scheduled task** asks in its chat after the latest turn, so it is a follow-up too, run under its signed allowlist.
 

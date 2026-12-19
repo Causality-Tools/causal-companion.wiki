@@ -4,7 +4,7 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ## E28 The inversion
 
-Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3 is built in part (S411, S412, S414 to S416, S418, S419, S421, S431 to S436); S413, S417 and S420 finish it. Arc I4, checks and caches, is S440, S397 and S441 to S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
+Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3 is built in part (S411, S412, S414 to S416, S418, S419, S421, S431 to S436, S413); S417 and S420 finish it. Arc I4, checks and caches, is S440, S397 and S441 to S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
 
 ### S420 · A decision role can be pinned
 **MoSCoW-Could** · Needs: S399 · Active: b0056840, fb779202. Left: the Hosts screen.
@@ -15,19 +15,6 @@ As a person with two hosts serving System One, I want to say which model makes e
 - [x] `harness host pin` and `unpin` take `decision`, `decision-fallback` and `locate`, only to a listed decision model; the README says how.
 - [ ] The Hosts screen pins them too.
 - [x] A pinned decision model is the one asked; an unpinned role is routed as before (the first model found serving it).
-
-### S413 · System One makes the plan's two bounded choices
-**MoSCoW-Should** · `assumption` · Needs: S411 · State: Proposed
-
-As a person in a chat, I want "and why did that happen?" answered without a plan being written first, so that a follow-up is as quick as the question before it.
-
-**Acceptance criteria**
-- [ ] A follow-up that refers back ("that", "it", "and why?") is bound by code to the things and evidence of the turn before, and offered that turn's thing: answered with no `plan` call (path test, a chat model that refuses).
-- [ ] System One says whether a follow-up stands on its own, at a line (`assumption`: 0.6); unsure, the planner as today.
-- [ ] A project still holding more than its default perspective has one picked by System One with no `plan` call.
-- [ ] Failure: nothing in the turn before binds. The planner plans as today where a chat model is set up; with none, the run goes on from the task's own words and says so.
-
-**Specified by:** [Asking](Asking#follow-up-turns-of-a-chat), [Call-site ledger](Call-Site-Ledger) (`plan`).
 
 ### S417 · The writer's room fitted by code
 **MoSCoW-Could** · Needs: S415 · State: Proposed
