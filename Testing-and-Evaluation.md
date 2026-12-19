@@ -179,7 +179,8 @@ document that another corrects, a red herring, timing, and a list.
   tasks: weaker than a blind run by another model, and to be replaced by one.
 - **Nearness** is said two ways: the reference's lines the answer says, checked or not, as System One judges
   their meaning; and the reference's sentences a claim the check confirmed carries, with the traps avoided. The
-  first is how near the content is; the second, how much of it the person can rely on.
+  first is how near the content is; the second, how much of it the person can rely on. A claim the check left
+  open credits nothing, and is counted as a measure of its own, apart from the unsupported claims (S456).
 - **The wait** is said twice for every run: to the answer's first word (the first token of the step that writes
   it, a moment before its first readable word, or the moment an answer code wrote was verified) and to done,
   checks included. Both are compared between arms beside model calls and tokens. System One's calls are answered
@@ -206,7 +207,7 @@ Each can be switched for arm B. A lever's default follows its measurement, and e
 | `correction-thinking` | The support check's one correction thinks before it writes |
 | `passes` | The project's documents read into the graph in one pass or two. They are read the other way once, for all of arm B's runs, then read as set again; after an eval stopped part way, `harness map` puts them back before the next |
 | `direct` | A question about a folder that fits one reading is written from all of it at once: `quick`, the default, `thinking` or `off` (S450, S455) |
-| `full-check` | The support check asks the chat model too; `off` is the quick check, by code and System One alone (S451) |
+| `full-check` | The full support check: the chat model also splits a claim into its facts and corrects once. `off`, the default, is the quick check (S451, S456) |
 | `lessons` | A review after each delivered run may write one lesson; off by default. A lesson with no step of the run behind it is refused, and one learned beside a document waits for the person ([Asking](Asking#learning)) |
 
 ## Making results better

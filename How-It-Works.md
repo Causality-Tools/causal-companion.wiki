@@ -131,10 +131,11 @@ full is on [Asking](Asking).
    claim cites a passage the run was shown; a claim that does not becomes a caveat, and is repaired once only
    where the claims that stand cannot answer the question.
 9. **Check each fact** (code, System One, and the chat model only where they are unsure). A claim of more than
-   one sentence is split into its facts, and each fact is checked against the passages it cites.
-10. **Re-cite, then correct.** A fact not stated is looked for in other passages of the documents its claim
-    cites. Otherwise the claim is corrected once, checked again, and marked if it still fails. A quick check,
-    by code and System One alone, is built behind a switch ([Cited answers](Cited-Answers)).
+   one sentence is cut into its sentences by code, and each is checked against the passages it cites.
+10. **Re-cite, then mark.** A fact not stated is looked for in other passages of the documents its claim
+    cites; still not stated, its claim is kept, marked. A claim whose check could not be finished is open, shown
+    as not confirmed. The full check, asked for, also splits a claim into its facts and corrects it once
+    ([Cited answers](Cited-Answers)).
 11. **The answer** shows its claims with numbered sources, any caveats, and "How this answer was made". It says
     Done only once its claims are checked.
 

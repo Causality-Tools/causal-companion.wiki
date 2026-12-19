@@ -8,19 +8,7 @@ Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping an
 
 ## E30 Near the frontier
 
-Arc N1, straight to the answer, is built (S450, S451, S452, S454). Arc N2, the chat model writes, from little, is under way ([Backlog](Backlog#first-near-the-frontier-e30)): the direct path is the default (S455, built), and its three other stories are below.
-
-### S456 · Only what System One leaves open goes to the chat model's check
-**MoSCoW-Must** · `assumption` · Needs: S451 · Active
-
-As a person waiting for an answer, I want its facts checked by code and System One first and the chat model asked only about what they leave open, so that the check is quick and a claim nobody could judge is not shown as a failed one.
-
-**Acceptance criteria**
-- [ ] By default a longer claim is split into its sentences by code, and each fact is checked by code, then System One; the chat model judges only a fact System One was not sure of or did not answer on. Nothing is corrected.
-- [ ] A claim with a fact whose check could not be finished (no chat model to judge it, its call failed, the check was stopped or the run reached its ceiling) is open: a state of its own, with why, never shown as stated and never as a failed check.
-- [ ] An open claim is not counted as marked in the window's headline, does not revert a promoted form in learning, and is a measure of its own on the scoreboard. It is still left out of a document written from an answer's supported claims.
-- [ ] The full check, in which the chat model splits, judges and corrects, stays behind `--check full` and the `full-check` lever.
-- [ ] Failure states: with no System One the chat model checks as before; with neither, the check says it did not run.
+Arc N1, straight to the answer, is built (S450, S451, S452, S454). Arc N2, the chat model writes, from little, is under way ([Backlog](Backlog#first-near-the-frontier-e30)): the direct path is the default (S455) and so is the quick check, with a state of its own for a claim whose check was not finished (S456); its two other stories are below.
 
 ### S457 · The chat model writes every answer where one is set up
 **MoSCoW-Must** · `assumption` · Needs: S450 · Proposed

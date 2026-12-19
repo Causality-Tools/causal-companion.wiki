@@ -35,9 +35,9 @@ Every place the chat model is called, by its purpose: the source symbol that mak
 
 | Purpose | Symbol | Today's reason | Replacement | Normal path | Arc |
 |---|---|---|---|---|---|
-| `split-claims` | `Checkers::split`, the support check | A claim of more than one short sentence is split into its facts | Built (S441): a claim code wrote from the map, and a claim of one short sentence, is one fact as written | Split only for free text; in the quick check, behind a switch, code cuts a claim into its sentences (S451, ADR 0147) | I4 |
+| `split-claims` | `Checkers::split`, the support check | A claim of more than one short sentence is split into its facts | Built (S441): a claim code wrote from the map, and a claim of one short sentence, is one fact as written | Only in the full check, asked for; by default code cuts a claim into its sentences (S456, ADR 0148) | I4 |
 | `judge-fact` | `Checkers::check_fact`, the support check | System One was not sure of the fact, either way | Built (S435, S441): code checks numbers, dates and names; System One settles what it is sure of and names a contradiction | The chat model judges only an ambiguous or nuanced fact; in the quick check, behind a switch, such a fact reads "not confirmed" and only one System One did not answer on is judged (S451) | I4 |
-| `correct-claim` | `Checkers::repair`, the support check | A claim failed its check, and what stands does not answer the question | System Two, justified: the claim is rewritten. Built (S442): kept marked where System One says what stands answers | Only after a failed check; in the quick check, behind a switch, the claim is kept, marked (S451) | I4 |
+| `correct-claim` | `Checkers::repair`, the support check | A claim failed its check, and what stands does not answer the question | System Two, justified: the claim is rewritten. Built (S442): kept marked where System One says what stands answers | Only in the full check, asked for; by default the claim is kept, marked (S456, ADR 0148) | I4 |
 
 ## Other features
 
