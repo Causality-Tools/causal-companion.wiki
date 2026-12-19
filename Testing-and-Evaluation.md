@@ -211,6 +211,7 @@ Each can be switched for arm B. A lever's default follows its measurement, and e
 | `links-to-writer` | A plain fact the map answers is written by the chat model from the links that answer it. `off` has code write it, as it does with no chat model (S457) |
 | `start-closes-look` | System One's judgement at the start that the Wiki and the map answer also closes the writer's further look, so it is offered no look-ups to name: a fifth of the writing call. `on`, the default since the scoreboard showed the answers no worse (S458, ADR 0150) |
 | `write-think` | How the writer thinks: `judged`, the default, not at all where System One judged what was found enough and at low effort elsewhere; `low`, at low effort; `host`, at the host's own effort (S459, ADR 0151) |
+| `material-once` | A line of the writer's material the evidence packet repeats, by its handle or its quote, is left out of it, so what was found is sent once. `on`, the default (S460) |
 | `lessons` | A review after each delivered run may write one lesson; off by default. A lesson with no step of the run behind it is refused, and one learned beside a document waits for the person ([Asking](Asking#learning)) |
 
 ## Making results better

@@ -8,7 +8,7 @@ Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping an
 
 ## E30 Near the frontier
 
-Arc N1, straight to the answer, is built (S450, S451, S452, S454). Arcs N1, straight to the answer, and N2, the chat model writes from little, are built. Arc N3, lists answered quickly, is under way ([Backlog](Backlog#first-near-the-frontier-e30)): on the usual path a list across the folder waited 111 s for its first word, 81 s of it the writer thinking over three times the folder's text; on the direct path, under a second. S459, the writer thinks only where it pays, is built.
+Arc N1, straight to the answer, is built (S450, S451, S452, S454). Arcs N1, straight to the answer, and N2, the chat model writes from little, are built. Arc N3, lists answered quickly, is under way ([Backlog](Backlog#first-near-the-frontier-e30)): on the usual path a list across the folder waited 111 s for its first word, 81 s of it the writer thinking over three times the folder's text; on the direct path, under a second. S459, the writer thinks only where it pays, and S460, what was found sent once, are built.
 
 ### S453 · "Check sources": the full check asked for from an answer
 **MoSCoW-Should** · `assumption` · Needs: S456 · Proposed
@@ -19,16 +19,6 @@ As a person who must rely on an answer, I want to ask for the full check on it, 
 - [ ] An answer checked the quick way offers "Check sources"; the full check then runs on it, and its marks, corrections and words replace the quick check's.
 - [ ] A project or a kind of task can be set to check in full every time.
 - [ ] Failure states: no chat model for the checker role says so, and the quick check's result stands.
-
-### S460 · The writer is sent one copy of what was found
-**MoSCoW-Must** · `assumption` · Needs: S458 · Active
-
-As a person waiting for an answer, I want the writer to read only what it needs, so that it starts sooner and loses nothing.
-
-**Acceptance criteria**
-- [ ] The writing call carries what the look-ups found once: the evidence packet or the passages, not both, chosen by the scoreboard's `material` lever.
-- [ ] The writing call's size on the list question is at most half of what it was (56,000 characters).
-- [ ] Failure states: material the packet cannot lay out still reaches the writer as passages.
 
 ### S461 · A folder past one reading answered from its chosen documents, whole
 **MoSCoW-Must** · `assumption` · Needs: S455, S459 · Active
