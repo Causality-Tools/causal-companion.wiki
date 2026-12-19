@@ -26,6 +26,8 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0130 · System One first's last arc makes the results better from where they stand.** It measures on made-up folders with the models served (Decider v1.3 and Qwen 4), keeps a change when the same folders read better, and compares nothing older. Amends 0125.
 - **ADR 0131 · A saved reply is found by the request and the model alone**: the request as sent, the model with its digest and quantisation, the kind of call and the cache's version. Amends 0081.
 - **The System One first directive, v2.3 (14 December 2026) · An inversion, not an addition.** System Zero (code) executes, System One directs, the causal graph remembers, System Two (the chat model) invents only where its capability is needed. Its eight rules are on [System One first](System-One-First#the-rules-the-work-follows). Judged by functional path tests (F01 to F20), with benchmarks after. Amends 0125 and 0126; where an earlier wording disagrees, the directive wins ([The inversion](The-Inversion)).
+- **ADR 0145 · The inversion's rule yields to the aim** (the product owner, 19 December 2026): the chat model may do what code or System One could wherever a measure shows a better or a quicker result. First case: a folder that fits one reading is written from at once (S450). Amends 0125 and the directive v2.3.
+- **ADR 0146 · Nearness to the frontier is measured against a frontier model's answers**, made once, outside the app, on invented tasks (the product owner, 19 December 2026); the app never calls one. Amends 0130; extends 0120.
 - **ADR 0135 · An unsure route asks System One again before the planner** (the product owner, 15 December 2026): where System One is not sure enough of a task's kind, it is asked once more, a narrower choice between the kind given and its own leading kind; only if it is still unsure does the planner choose, with that reason.
 
 - **ADR 0138 · Built, for now, for two model hosts of 128 GB each** (the product owner, 16 December 2026): one serves Decider v1.3, in 8-bit, and the other the chat model ([What to run it on](Models-and-Hosts#what-to-run-it-on)). Two DGX Sparks are the only model hosts tested. Amends 0129, where both shared a host; amended by 0139.
@@ -78,7 +80,8 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0110 · A run analyses the task once, looks everything up at once in code, and writes once**; one more pass only for a named gap, and a task that needs no lookup makes none. Amends 0089; amended by 0136.
 - **ADR 0136 · System One judges what was found before any writing** (S415, S416, 15 December 2026): short, code offers what the findings name, System One takes, and it judges again, for at most three rounds; a plan the chat model wrote returns to the same judgement. Where System One answered it, the writer writes once and the further look after writing is parked behind its lever; where it failed, the further look stays. Amends 0110; amended by 0141.
 - **ADR 0141 · A question is answered from the Wiki and the map first, then from search's passages, and only then by looking further** (S431 to S434, S436, the product owner, 16 December 2026). System One judges at each step whether it is enough; only a sure yes stops. Claims cite the passages behind the Wiki's words. Amends 0061, 0067 and 0136; parks 0070 and 0075.
-- **ADR 0142 · System One also clears a fact it is sure is stated** (S435; the product owner, 19 December 2026). The fact is judged with its claim; the chat model judges what is left. Amends 0072.
+- **ADR 0142 · System One also clears a fact it is sure is stated** (S435; the product owner, 19 December 2026). The fact is judged with its claim; the chat model judges what is left. Amends 0072; amended by 0147.
+- **ADR 0147 · By default code checks the citations and System One the facts** (S451; the product owner, 19 December 2026); the chat model's fact-by-fact check and its correction run only when asked for. Amends 0072, 0101 and 0142.
 
 ## The product, the app and documents
 
@@ -172,8 +175,6 @@ Each closes as an ADR or a story.
 - **O15 · Whether the decision model's host keeps room to spare** where it also serves the chat model (`assumption`: ADR 0138 gives each its own).
 - **O16 · Which category additions may stand as provisional without the person, and the growth budget**, before a real project is classified with a grown ontology (S365).
 - **O18 · Whether the decision interface and the reader become services of their own**: when a second product needs them; Rust interfaces in this workspace until then.
-- **How nearness to a frontier model is measured** (ADR 0144) when no build calls a hosted model; ADR 0120 lets one do the same tasks once, outside the app, for a measure.
-- **What of source-checking is relaxed for the aim**, and for which kinds of task (ADR 0144).
 - **Whether the final benchmark compares a pinned earlier build**: the directive's last step does, and ADR 0130 compares nothing older. Decided before that benchmark.
 - **Whether functional path tests count as the three asks an answer-quality change gets** (ADR 0130's rule): the directive runs each scenario once, as a test of the path, and leaves quality to the final benchmark.
 
