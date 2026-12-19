@@ -1,4 +1,4 @@
-Causal Companion is a private assistant for office work that runs on your own computer. It reads a folder of documents, spreadsheets, presentations, PDFs and email, maps what they say into a causal graph and a Wiki, and answers, drafts and edits with the sources cited. Its models are open-weights ones on model hosts you add, and a Private project's documents go only to those you mark as trusted.
+Causal Companion is a private assistant for office work that runs on your own computer. Its aim is near frontier levels of intelligence and speed with sovereign AI: the result and the wait you would get from a frontier hosted model, from open-weights models on hardware you control ([Goals](Goals#the-aim)). It reads a folder of documents, spreadsheets, presentations, PDFs and email, maps what they say into a causal graph and a Wiki, and answers, drafts and edits with the sources cited. Its models are open-weights ones on model hosts you add, and a Private project's documents go only to those you mark as trusted.
 
 This wiki describes the product as it stands, says what is built and what is proposed, and holds the backlog and the decisions the work follows.
 
@@ -11,7 +11,9 @@ This wiki describes the product as it stands, says what is built and what is pro
 
 ## How it decides
 
-A System One-first causal harness, supported by a generative model ([System One first](System-One-First)):
+A System One-first causal harness, supported by a generative model ([System One first](System-One-First)). Each
+of the four is there for the aim: code and System One make it quick, the graph lets a smaller model know more,
+and the chat model is kept for what only it can do ([the flow](How-It-Works#how-it-reaches-for-the-aim)):
 
 1. **System Zero executes**: code, for everything rules, look-ups, permissions and checks can do.
 2. **System One directs**: a decision model (Decider v1.3, 27B) selects, ranks, classifies, judges evidence and

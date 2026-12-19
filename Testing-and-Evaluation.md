@@ -188,7 +188,9 @@ Each can be switched for arm B. A lever's default follows its measurement, and e
 ## Making results better
 
 The rules a change to results is held to (ADR 0125, ADR 0130). No baseline of an earlier harness and no contest
-between models.
+between models. Better means nearer [the aim](Goals#the-aim): a better result, a shorter wait, or both, on the
+person's own hardware (ADR 0144). How near a frontier model the results stand is not measured yet, and how to
+measure it is [open](Decisions#open-decisions).
 
 - **The models are the ones served**, on their hosts, with the embedding model present, as a person runs them.
 - **The folders are made up**, each with labels written from its documents before it is mapped, never by the decision model.

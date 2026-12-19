@@ -101,6 +101,7 @@ Eight rules hold on every page and every change. A page or change that breaks on
 ### How decisions are made
 
 - **The product owner decides.** Proposals are put on screen first and recorded once agreed.
+- **A choice is judged against [the aim](Goals#the-aim)**: near frontier levels of intelligence and speed with sovereign AI (ADR 0144). Of two designs, the one that makes a result better or quicker on the person's own hardware is preferred.
 - **Decisions are ADRs**, listed on [Decisions](Decisions): every choice that is hard to reverse or not obvious.
 - **Every ADR is open to review when circumstances change.** A change lands as a new ADR that supersedes or amends the old one, and says which. An ADR holds at the strength it was decided: a preference for now is not a refusal for good.
 - **The rules above win over any page.** Where a page and the code disagree about what is built, the code is right and the page is fixed.
@@ -114,5 +115,5 @@ Eight rules hold on every page and every change. A page or change that breaks on
 - **Words**: Wiki, never Codex (the `codex` crate keeps its name in code only). System One for the decision tier; the chat model for the generative one.
 - **ADR numbers and story ids as plain text** (ADR 0125, S396), since code and commits cite them.
 - **Lean**: a page stays under 20 KB and never passes 30 KB. A page near the limit is cut to current state, not split.
-- **Format**: no front matter and no top heading; a page opens with one or two plain sentences, then `##` sections. Link pages as `[words](Page-Name)`. Refer to code by path in backticks. No mermaid.
+- **Format**: no front matter and no top heading; a page opens with one or two plain sentences, then `##` sections. Link pages as `[words](Page-Name)`. Refer to code by path in backticks. A diagram is a mermaid block in its page; draw.io, kept in `images/` beside its PNG export, only where the product owner asks for it.
 - **Nothing private, ever**: no client, real folder, answer key or finding from real work; no host address, network name, port or key; no person's name but the product owner's; no home-folder path or account detail.

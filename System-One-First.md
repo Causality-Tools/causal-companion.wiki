@@ -1,6 +1,8 @@
 Causal Companion is a **System One-first causal harness, supported by a generative model**. It is not a
 generative-first harness made quicker by a decision model. This is committed, not an experiment whose adoption
-waits on a benchmark (ADR 0125, and the directive of 14 December 2026, v2.3). This page states the rule, shows
+waits on a benchmark (ADR 0125, and the directive of 14 December 2026, v2.3). It is a means to the product's
+aim, near frontier levels of intelligence and speed with sovereign AI ([Goals](Goals#the-aim), ADR 0144): code
+and a decision model make a map and an answer quick, and the chat model is kept for what needs it. This page states the rule, shows
 where the code falls short of it today, and says how the work will be judged. The work itself is on
 [The inversion](The-Inversion).
 

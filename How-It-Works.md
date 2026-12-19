@@ -7,7 +7,50 @@ with the detail.
 
 ![A map and an ask, step by step, each step coloured by who does it: code, System One, the chat model or the embedding model](images/harness-flow.png)
 
-The diagram's source is [harness-flow.drawio](images/harness-flow.drawio), for draw.io.
+The diagram's source is [harness-flow.drawio](images/harness-flow.drawio), for draw.io. It shows every step;
+the flow below shows why the steps are split as they are.
+
+## How it reaches for the aim
+
+The aim is near frontier levels of intelligence and speed with sovereign AI ([Goals](Goals#the-aim)). An
+open-weights model alone does not give that, so the harness spends each kind of work where it is quickest and
+best. The picture shows the path as built; how near it comes is not yet measured.
+
+```mermaid
+flowchart TD
+    subgraph own["The person's own hardware: the desktop and their model hosts. Nothing leaves it"]
+        folder["A folder of the person's files"]
+        map["A map, made ahead and kept up as files change<br/>Code reads and indexes. System One finds the things,<br/>the causes, and who, when and where.<br/>The chat model writes the summaries"]
+        mem[("The causal graph and the Wiki<br/>what the files say, each link with its quote")]
+        task(["A task: a question, a draft, an edit"])
+        code["Code<br/>searches by words and by meaning, builds the candidates,<br/>offers the look-ups and runs them together"]
+        s1{"System One<br/>reads the kind of task, ranks what was found,<br/>picks the look-ups and judges: is this enough?"}
+        plan["The chat model plans the look-ups"]
+        direct["Code writes the answer<br/>a plain fact or a stated cause, from its quoted links"]
+        write["The chat model writes, once<br/>prose and new reasoning, from what was found"]
+        check["Checked by kind of task<br/>code first, then System One,<br/>the chat model only where they are unsure"]
+        result(["The result, with what it drew on"])
+    end
+    folder --> map
+    map --> mem
+    mem -. "read at every step" .-> code
+    task --> code
+    code --> s1
+    s1 -- "not enough: look further" --> code
+    s1 -- "unsure of the way" --> plan
+    plan --> code
+    s1 -- "enough, and the map states it" --> direct
+    s1 -- "enough, and it needs writing" --> write
+    direct --> check
+    write --> check
+    check --> result
+```
+
+| The aim | What gives it |
+|---|---|
+| **Speed** | The map is made ahead, so an ask reads what is known instead of the files. Code does all that rules can. System One answers each bounded decision in one pass, many at a time. The chat model, the slowest step, is called once where it is needed and not at all for a plain fact. A call already made is answered from the response cache |
+| **Intelligence** | The graph and the Wiki hold far more than a context window, with how things connect. System One judges whether enough was found, and looks further, before anything is written. The chat model reasons and writes where that is needed. The checks leave out what the sources do not say |
+| **Sovereign** | Every model is an open-weights one on a host the person adds. One way out, logged. A Private project's documents go only to hosts trusted for it |
 
 ## The parts in one look
 

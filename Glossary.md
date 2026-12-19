@@ -6,6 +6,11 @@ code span is the name the code uses.
 **Causal Companion**: A desktop app for office work on local models, for one person on their own computer
 ([Goals](Goals)).
 
+**The aim**: Near frontier levels of intelligence and speed with sovereign AI: the result and the wait a frontier
+hosted model would give, from open-weights models on hardware the person controls ([Goals](Goals#the-aim)).
+
+**Sovereign**: Run by the person, on their own hardware: no hosted model, and no server of the product's own.
+
 **Harness**: Everything around the models that makes them do the work: the loop, the tools, the graph and the
 Wiki, the rules. Also the product as a whole.
 

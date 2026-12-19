@@ -2,6 +2,7 @@ The one ordered backlog of Causal Companion: how it works, the arcs still to bui
 
 ## How the backlog works
 
+- **The aim orders it** (ADR 0144): near frontier levels of intelligence and speed with sovereign AI ([Goals](Goals#the-aim)). An arc earns its place by the better result or shorter wait it brings.
 - **One backlog, kept in the wiki**, never on a board (ADR 0049). Each epic keeps its number for good; story ids (S001, S002 and on) are global and never reused, and a commit names the story it delivers.
 - **Work runs in one-day sprints of arcs** (ADR 0077, 0128): an arc is an ordered set of stories with one aim, and ends with something a person can do in the window that they could not before. A sprint completes as many arcs as it can, and an agreed arc is built in one go.
 - **Every story** has acceptance criteria anyone can check, a MoSCoW tag, its failure states named with what the person sees (ADR 0042), and `assumption` where it rests on a guess not yet validated.

@@ -2,7 +2,7 @@ The architecture decisions in force, by area and number, then those still open. 
 
 ## How to read this
 
-- **ADR 0043 onward set the current direction.** ADR 0100 to 0109 set what the product is; ADR 0125 sets how it works: code first, then System One, then the chat model, made binding as an inversion by the directive of 14 December 2026.
+- **ADR 0043 onward set the current direction.** ADR 0100 to 0109 set what the product is and ADR 0144 its aim; ADR 0125 sets how it works: code first, then System One, then the chat model, made binding as an inversion by the directive of 14 December 2026.
 - **ADR 0001 to 0042 come from the earlier design this product grew out of.** Those still true are listed here; where one names a detail of that design (Node, a hosted provider), the later ADR wins.
 - **Superseded ADRs are left out.** An ADR's line says what it supersedes or amends; where two disagree, the later wins.
 - **Every ADR is open to review.** A change lands as a new ADR; the old one is never edited to say something new.
@@ -21,12 +21,12 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0081 · Every model call is answered once from a response cache**, kept 60 days by default and clearable; an evaluation re-samples only the roles it tests. Amends 0023; amended by 0082 and 0131.
 - **ADR 0082 · Saved replies are shared across projects, except a Private project's.** Saved replies and embeddings sit in their own encrypted file, each entry knowing the projects that used it; a Private project keeps its own in its file. Amends 0081.
 - **ADR 0086 · The model is told its budget once, in fixed words, and warned once near its end.** The time never goes into a prompt, so a run replays from the response cache.
-- **ADR 0125 · System One first.** Each step goes to the lowest tier that can do it: code; else System One (Decider v1.3, 27B) for every bounded decision; else the chat model for open-ended work and prose. A decision model only chooses among what code offers, acts on a provisional line with "unknown" as an answer, and is calibrated at the end; new weights wait behind the product owner's gate; no cloud fallback. Supersedes 0069; amends 0045, 0054, 0055 and 0109; amended by 0129 and 0130; amended by the directive v2.3.
+- **ADR 0125 · System One first.** Each step goes to the lowest tier that can do it: code; else System One (Decider v1.3, 27B) for every bounded decision; else the chat model for open-ended work and prose. A decision model only chooses among what code offers, acts on a provisional line with "unknown" as an answer, and is calibrated at the end; new weights wait behind the product owner's gate; no cloud fallback. Supersedes 0069; amends 0045, 0054, 0055 and 0109; amended by 0129, 0130 and the directive v2.3.
 - **ADR 0129 · Decider v1.3 is served on the chat model's hosts**, with first claim on them. The app runs on the person's computer, sets decision and chat roles independently, and never starts, stops or changes what a host serves. A decision service that stops answering pauses the step; it is never replaced unseen by the chat model. Amends 0125.
 - **ADR 0130 · System One first's last arc makes the results better from where they stand.** It measures on made-up folders with the models served (Decider v1.3 and Qwen 4), keeps a change when the same folders read better, and compares nothing older. Amends 0125.
 - **ADR 0131 · A saved reply is found by the request and the model alone**: the request as sent, the model with its digest and quantisation, the kind of call and the cache's version. Amends 0081.
 - **The System One first directive, v2.3 (14 December 2026) · An inversion, not an addition.** System Zero (code) executes, System One directs, the causal graph remembers, System Two (the chat model) invents only where its capability is needed. Its eight rules are on [System One first](System-One-First#the-rules-the-work-follows). Judged by functional path tests (F01 to F20), with benchmarks after. Amends 0125 and 0126; where an earlier wording disagrees, the directive wins ([The inversion](The-Inversion)).
-- **ADR 0135 · An unsure route asks System One again before the planner** (the product owner, 15 December 2026): where System One is not sure enough of a task's kind, it is asked once more, a narrower choice between the kind given and its own leading kind; only if it is still unsure does the planner choose, with that reason. Preferred to the kind given standing, and to the planner choosing at once.
+- **ADR 0135 · An unsure route asks System One again before the planner** (the product owner, 15 December 2026): where System One is not sure enough of a task's kind, it is asked once more, a narrower choice between the kind given and its own leading kind; only if it is still unsure does the planner choose, with that reason.
 
 - **ADR 0138 · Built, for now, for two model hosts of 128 GB each** (the product owner, 16 December 2026): one serves Decider v1.3, in 8-bit, and the other the chat model ([What to run it on](Models-and-Hosts#what-to-run-it-on)). Two DGX Sparks are the only model hosts tested. Amends 0129, where both shared a host; amended by 0139.
 - **ADR 0139 · The app is for Mac and Windows desktops; the models run on DGX Sparks** (the product owner, 16 December 2026). The two hosts of 0138 are two NVIDIA DGX Sparks: a Mac or a Windows computer runs the app, never the pair of models. The app is being tested on both. The Windows sandbox, keychain and package come next, with Linux after (`assumption`). Amends 0138 and 0047.
@@ -71,7 +71,7 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0089 · An answer's gaps are followed up with the read tools**, not by reading the whole material; an absence is stated only after it has looked. Supersedes 0061's escalation; amended by 0110.
 - **ADR 0091 · Targeted reading and its recall gate are retired**; what a question misses is measured, not gated. Amends 0061.
 - **ADR 0093 · A research task's method comes from the pinned core** until the harness tree's texts reach prompts (S188); its contract stays pinned, and its method then moves to the research skill.
-- **ADR 0101 · Rules bind by kind of task.** Answers, research and filled responses are source-checked; drafts, edits, transformations, file work and chat are not, and say "Not source-checked". Work can start before anything is mapped. Amends 0006, 0046, 0054, 0059, 0063 and 0085.
+- **ADR 0101 · Rules bind by kind of task.** Answers, research and filled responses are source-checked; drafts, edits, transformations, file work and chat are not, and say "Not source-checked". Work can start before anything is mapped. Amends 0006, 0046, 0054, 0059, 0063 and 0085; amended by 0144.
 - **ADR 0106 · Browser work is research for now**, switched on in the window; operating a browser waits for a spike (S230). Amends 0005 and 0018.
 - **ADR 0133 · With no chat model, a run quotes its sources** (S411, 15 December 2026): with System One on, a run starts with no chat model; what code and System One can answer is answered, and prose nobody can write is the passages found, in their sources' own words, with a caveat that no model wrote or chose them. A plan nobody can write ends the run saying why.
 - **ADR 0134 · A "why" the map states a cause for is answered from the map** (S412, 15 December 2026): only from its stated causal links, each given as its source states it, never as a cause the app established. Reverses the quick answer's rule that a "why" never takes the map's path (S378).
@@ -105,7 +105,7 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0094 · Tracked changes are reviewed in the app**, in the fork's own review module and margin; the person's edits are tracked as "You" while a change is pending, and anyone's change can be decided. Amends 0079 and 0087.
 - **ADR 0097 · Scans are not read** until a reader of our own renders their pages; "Read with a model" stays specified. Supersedes 0092; amended by 0098.
 - **ADR 0098 · The OCR code is kept behind the cargo feature `ocr`, left off**: the default build reads no scans. Amends 0097.
-- **ADR 0100 · The product is a sovereign local office harness**: documents, spreadsheets, presentations, PDFs, folders and web research on local models, made stronger by the graph and the Wiki. Tenders are its first example. It is not for coding. Amends 0046.
+- **ADR 0100 · The product is a sovereign local office harness**: documents, spreadsheets, presentations, PDFs, folders and web research on local models, made stronger by the graph and the Wiki. Tenders are its first example. It is not for coding. Amends 0046; amended by 0144.
 - **ADR 0102 · Coding is parked behind a feature left off**: the command tool, the proof of a change, repositories and coding tasks; the file tools and the sandbox stay. The move behind the `coding` feature is S213, not yet built. Amends 0046.
 - **ADR 0103 · The centre opens any file in the Working Folder, one at a time**: Word in the editor, other kinds as previews. The Companion works on the open file, its changes to Word tracked by default, with one backup at its first change. Amends 0084 and 0085; amended by 0108.
 - **ADR 0104 · Office files are made and changed by native typed tools in Rust** (Word, workbooks, decks, PDFs). A skill is written know-how, its scripts never run; skills ship in the box. Amends 0034 and 0079.
@@ -115,6 +115,7 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0115 · The graph opens in 3D and is seen growing**, on a stage that follows the theme, as a map stores each thing and link from an ordered record the core keeps. Amends 0051; amended by 0117.
 - **ADR 0116 · A first map takes over the window** with the build view; a map names what it is doing; the Wiki is written page by page, each finished page revealed at reading pace. Amends 0084 and 0111.
 - **ADR 0118 · The Word editor's source lives in the app's repository**, with its history, not as a submodule. Amends 0087.
+- **ADR 0144 · The aim is near frontier levels of intelligence and speed with sovereign AI** (the product owner, 19 December 2026). The earlier product was about evidence-backed answers; this one puts intelligence and speed on the person's own hardware first. System One first, the graph, the Wiki and source-checking are means to it. Source-checking may be relaxed a little for it, each change by a later ADR; until then 0101 stands. Amends 0100 and 0101.
 
 ## Privacy, safety and security
 
@@ -171,7 +172,9 @@ Each closes as an ADR or a story.
 - **O15 · Whether the decision model's host keeps room to spare** where it also serves the chat model (`assumption`: ADR 0138 gives each its own).
 - **O16 · Which category additions may stand as provisional without the person, and the growth budget**, before a real project is classified with a grown ontology (S365).
 - **O18 · Whether the decision interface and the reader become services of their own**: when a second product needs them; Rust interfaces in this workspace until then.
-- **Whether the final benchmark compares a pinned earlier build.** The directive's last step compares "the pinned old baseline and the new build" once the inversion is complete; ADR 0130 compares nothing older. The directive is the later word: decided before the final benchmark.
+- **How nearness to a frontier model is measured** (ADR 0144) when no build calls a hosted model; ADR 0120 lets one do the same tasks once, outside the app, for a measure.
+- **What of source-checking is relaxed for the aim**, and for which kinds of task (ADR 0144).
+- **Whether the final benchmark compares a pinned earlier build**: the directive's last step does, and ADR 0130 compares nothing older. Decided before that benchmark.
 - **Whether functional path tests count as the three asks an answer-quality change gets** (ADR 0130's rule): the directive runs each scenario once, as a test of the path, and leaves quality to the final benchmark.
 
 Open questions from the epics:

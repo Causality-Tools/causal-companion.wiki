@@ -1,11 +1,33 @@
 What Causal Companion is for, what it is not for, and the constraints every other page answers to. What is
 built today is on [How it works](How-It-Works); what is proposed and parked is on the [Backlog](Backlog).
 
+## The aim
+
+**Near frontier levels of intelligence and speed with sovereign AI** (ADR 0144). Every goal, rule and
+constraint below serves it.
+
+- **Intelligence.** On a person's real office work, a result as good as a frontier hosted model would give
+  with the same files: it understands the material, reasons across it and writes well.
+- **Speed.** A folder is useful soon after it is opened, and an answer comes quickly enough to work with, turn
+  after turn.
+- **Sovereign.** Open-weights models only, on hardware the person controls. Nothing of theirs leaves it
+  (ADR 0043).
+- **The harness closes the distance.** An open-weights model alone is behind a frontier one. Code, a decision
+  model, a causal graph and a Wiki around it make up the difference
+  ([how](How-It-Works#how-it-reaches-for-the-aim)).
+- **Every other rule is a means.** System One first is how it is quick. The graph and the Wiki are how a
+  smaller model knows more. Source-checking is how an answer of fact is trusted. A rule that costs intelligence
+  or speed is weighed against the aim.
+- **Source-checking may be relaxed a little in its favour.** The product this one grew out of was about
+  evidence-backed answers; this one puts intelligence and speed first. What is relaxed, and for which kinds of
+  task, is not yet decided: until it is, [the rules by kind](#rules-bind-by-kind-of-task) stand as built.
+- **How near it is has not been measured**, and how to measure it is open ([Decisions](Decisions#open-decisions)).
+
 ## In short
 
-- **A sovereign, local harness for office work.** It does on the person's own hardware what hosted desktop
-  agents do in the cloud: it works with local folders and files, on local open-weights models only (ADR 0100,
-  ADR 0043).
+- **A sovereign, local harness for office work, built for [the aim](#the-aim).** It does on the person's own
+  hardware what hosted desktop agents do in the cloud: it works with local folders and files, on local
+  open-weights models only (ADR 0100, ADR 0043).
 - **Office work, not coding.** Documents, spreadsheets, presentations, PDFs, files and folders, and the web for
   research. Coding is parked behind a feature left off (ADR 0102).
 - **One person's desktop.** Whoever is logged in to the computer is the user. There is no sign-in of the app's
@@ -28,7 +50,7 @@ privileged or confidential files often cannot allow that.
 
 Open-weights models are good enough for most of this work when the harness around them is good. A local model
 has a smaller context window and weaker tool use than a frontier one, so this harness does more of the work
-itself:
+itself, so that a person gives up as little as possible, in quality or in time, for keeping their work at home:
 
 - **Knowledge held outside the context.** The graph holds what the material says, with a reason on every link.
   The Wiki holds what is known and how the work is done, so a small window holds what matters.
@@ -47,6 +69,7 @@ These are aims. Each page says what of its part is built.
 
 | # | Goal | What it means | How we will know |
 |---|---|---|---|
+| Aim | **Near frontier intelligence and speed, sovereign** | [The aim](#the-aim): the result and the wait a frontier hosted agent would give, on the person's own hardware | Open, `assumption`: the same invented tasks done once by a frontier hosted model outside the app, as ADR 0120 allows for a measure, and compared for quality and time |
 | G1 | **Local open weights only** | No hosted model API in any build, development included. Every model runs on hardware the person controls | No code names a hosted model vendor; with the network limited to the person's model hosts, every feature works |
 | G2 | **A multi-purpose office harness** | One loop and one tool set for Word documents, workbooks, decks, PDFs, files and folders, and web research; more through skills and add-on servers. No part of the core assumes one kind of work | The same build does each proving task from the window |
 | G3 | **The open document at the centre** | Any file in the Working Folder opens there, Word in the app's own editor; the Companion changes it with its tools, and every change is shown and can be undone | A person finishes a document without leaving the window |
@@ -96,7 +119,8 @@ Every task has a kind, and the kind sets the rules that bind it (ADR 0101, [Task
 
 ## What the first version must prove
 
-That a person does real office work in the window, end to end, on a local model. Two proving grounds:
+That a person does real office work in the window, end to end, on a local model, with a result and a wait near
+those of a frontier hosted agent. Two proving grounds:
 
 1. **A tender answered into its response document.** The tender's folder is mapped beside what the organisation
    knows; each question is answered into the response, in Word, at the centre of the window; every answer is
