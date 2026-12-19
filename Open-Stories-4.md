@@ -8,7 +8,7 @@ Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping an
 
 ## E30 Near the frontier
 
-Arc N1, straight to the answer, is built (S450, S451, S452, S454). Arcs N1, straight to the answer, and N2, the chat model writes from little, are built. Arc N3, lists answered quickly, is under way ([Backlog](Backlog#first-near-the-frontier-e30)): on the usual path a list across the folder waited 111 s for its first word, 81 s of it the writer thinking over three times the folder's text; on the direct path, under a second.
+Arc N1, straight to the answer, is built (S450, S451, S452, S454). Arcs N1, straight to the answer, and N2, the chat model writes from little, are built. Arc N3, lists answered quickly, is under way ([Backlog](Backlog#first-near-the-frontier-e30)): on the usual path a list across the folder waited 111 s for its first word, 81 s of it the writer thinking over three times the folder's text; on the direct path, under a second. S459, the writer thinks only where it pays, is built.
 
 ### S453 · "Check sources": the full check asked for from an answer
 **MoSCoW-Should** · `assumption` · Needs: S456 · Proposed
@@ -19,16 +19,6 @@ As a person who must rely on an answer, I want to ask for the full check on it, 
 - [ ] An answer checked the quick way offers "Check sources"; the full check then runs on it, and its marks, corrections and words replace the quick check's.
 - [ ] A project or a kind of task can be set to check in full every time.
 - [ ] Failure states: no chat model for the checker role says so, and the quick check's result stands.
-
-### S459 · The writer thinks only where it pays
-**MoSCoW-Must** · `assumption` · Needs: S458 · Active
-
-As a person asking a question of a large folder, I want the answer to start soon, so that the Companion is usable for everyday questions.
-
-**Acceptance criteria**
-- [ ] Where System One judged the material enough (the start or the gate), the writer writes with no thinking; elsewhere it thinks at low effort.
-- [ ] A lever, `write-think`, sets it on the scoreboard: `judged` (the default), `low`, or `host` (the host's own effort).
-- [ ] What the writer did shows where the run is explained: thought, or wrote at once.
 
 ### S460 · The writer is sent one copy of what was found
 **MoSCoW-Must** · `assumption` · Needs: S458 · Active

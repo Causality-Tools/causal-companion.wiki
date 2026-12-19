@@ -3,7 +3,7 @@ The architecture decisions in force, by area and number, then those still open. 
 ## How to read this
 
 - **ADR 0043 onward set the current direction.** ADR 0100 to 0109 set what the product is and ADR 0144 its aim; ADR 0125 sets how it works: code first, then System One, then the chat model, made binding as an inversion by the directive of 14 December 2026.
-- **ADR 0001 to 0042 come from the earlier design this product grew out of.** Those still true are listed here; where one names a detail of that design (Node, a hosted provider), the later ADR wins.
+- **ADR 0001 to 0042 come from the earlier design.** Those still true are listed; where one names a detail of it (Node, a hosted provider), the later ADR wins.
 - **Superseded ADRs are left out.** An ADR's line says what it supersedes or amends; where two disagree, the later wins.
 - **Every ADR is open to review.** A change lands as a new ADR; the old one is never edited to say something new.
 
@@ -21,11 +21,11 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0081 · Every model call is answered once from a response cache**, kept 60 days by default and clearable; an evaluation re-samples only the roles it tests. Amends 0023; amended by 0082 and 0131.
 - **ADR 0082 · Saved replies are shared across projects, except a Private project's**: replies and embeddings in their own encrypted file, each entry knowing its projects; a Private project keeps its own. Amends 0081.
 - **ADR 0086 · The model is told its budget once, in fixed words, and warned once near its end.** The time never goes into a prompt, so a run replays from the response cache.
-- **ADR 0125 · System One first.** Each step goes to the lowest tier that can do it: code; else System One (Decider v1.3) for a bounded decision, chosen among what code offers, on a provisional line with "unknown" as an answer; else the chat model, for open-ended work and prose. New weights wait for the product owner; no cloud fallback. Supersedes 0069; amends 0045, 0054, 0055, 0109; amended by 0129, 0130, the directive v2.3.
+- **ADR 0125 · System One first.** Each step goes to the lowest tier that can do it: code; else System One (Decider v1.3) for a bounded decision, chosen among what code offers, on a provisional line with "unknown" as an answer; else the chat model, for open-ended work and prose. New weights wait for the product owner; no cloud fallback. Supersedes 0069; amends 0045, 0054, 0055, 0109.
 - **ADR 0129 · Decider v1.3 is served on the chat model's hosts**, with first claim on them. The app sets decision and chat roles independently and never changes what a host serves; a decision service that stops answering pauses the step, never replaced unseen by the chat model. Amends 0125.
 - **ADR 0130 · System One first's last arc makes the results better from where they stand**: measured on made-up folders with the models served, a change kept when the same folders read better, nothing older compared. Amends 0125.
 - **ADR 0131 · A saved reply is found by the request and the model alone**: the request as sent, the model with its digest and quantisation, the kind of call and the cache's version. Amends 0081.
-- **The System One first directive, v2.3 (14 December 2026) · An inversion, not an addition.** Code executes, System One directs, the causal graph remembers, the chat model invents only where needed ([its rules](System-One-First#the-rules-the-work-follows)). Judged by path tests F01 to F20, benchmarks after. Amends 0125 and 0126; where an earlier wording disagrees, it wins ([The inversion](The-Inversion)).
+- **The System One first directive, v2.3 (14 December 2026) · An inversion, not an addition.** Code executes, System One directs, the causal graph remembers, the chat model invents only where needed ([its rules](System-One-First#the-rules-the-work-follows)). Judged by path tests F01 to F20. Amends 0125 and 0126; where an earlier wording disagrees, it wins ([The inversion](The-Inversion)).
 - **ADR 0145 · The inversion's rule yields to the aim** (the product owner, 19 December 2026): the chat model may do what code or System One could wherever a measure shows a better or quicker result; first, a folder that fits one reading is written from at once (S450). Amends 0125 and the directive v2.3.
 - **ADR 0146 · Nearness to the frontier is measured against a frontier model's answers**, made once, outside the app, on invented tasks (the product owner, 19 December 2026); the app never calls one. Amends 0130; extends 0120.
 - **ADR 0135 · An unsure route asks System One again before the planner** (the product owner, 15 December 2026): a narrower choice between the kind given and its own leading kind; only if still unsure does the planner choose, with that reason.
@@ -84,7 +84,8 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0147 · By default code checks the citations and System One the facts** (S451; the product owner, 19 December 2026); the chat model's check and correction run when asked. Amends 0072, 0101 and 0142; amended by 0148.
 - **ADR 0148 · By default the chat model judges only a fact System One leaves open, and corrects nothing** (S456; the product owner, 19 December 2026); a claim whose check could not finish is open, never stated nor failed. Amends 0147.
 - **ADR 0149 · Where a chat model is set up it writes every answer, from as little as answers it** (S457; the product owner, 19 December 2026): a plain fact or stated cause the map answers is written from the links System One judged to answer it and their quotes; code writes it only with no chat model or behind a lever. Amends 0125 and 0133 under 0145.
-- **ADR 0150 · System One's start judgement closes the writer's further look** (S458; the product owner, 19 December 2026): where it judges at the start that the Wiki and the map answer, the writing is offered no look-ups; on the scoreboard the writing call was 1,307 tokens smaller and the answers said no fewer key lines. A lever, `start-closes-look`. Amends 0089.
+- **ADR 0150 · System One's start judgement closes the writer's further look** (S458; the product owner, 19 December 2026): where it judges at the start that the Wiki and the map answer, the writing is offered no look-ups: a smaller call, the answers no worse on the scoreboard. A lever, `start-closes-look`. Amends 0089.
+- **ADR 0151 · The writer thinks only where it pays** (S459; the product owner, 19 December 2026): not at all where System One judged what was found enough, at the start or the gate; at low effort elsewhere. A lever, `write-think`.
 
 ## The product, the app and documents
 
@@ -151,7 +152,7 @@ The architecture decisions in force, by area and number, then those still open. 
 
 - **ADR 0028 · Spikes are time-boxed**, and a spike's fallback is taken without reopening the design.
 - **ADR 0048 · Apache-2.0** for the code and the docs.
-- **ADR 0049 · Epics and stories live in the wiki**, in one ordered backlog. Amended by 0077.
+- **ADR 0049 · Epics and stories live in the wiki**, one ordered backlog. Amended by 0077.
 - **ADR 0077 · Work runs in one-day sprints of arcs**: an arc is an ordered set of stories with one aim, ending in something a person can do in the window. Amends 0049; amended by 0088.
 - **ADR 0088 · The whole backlog is built first**, owed measurements kept for the end. Amends 0077; amended by 0096, 0109 and 0120.
 - **ADR 0096 · Stories are built first and reviewed per epic at the end**; what a story owes is kept on its State line. Amends 0088; amended by 0109 and 0128.
@@ -169,12 +170,12 @@ Each closes as an ADR or a story.
 - **O5 · Thumbnails of slides in the preview**: later.
 - **O6 · Whether the code's history is rewritten**, now the repository is public: ADR 0119, proposed, would rewrite it with nothing private, never cut it to one commit.
 - **O7 · How a web search asks** in Shared and Private projects, and whether an unattended run may search (S228).
-- **O8 · Whether a deletion moves the file to the system's Trash, and which conversions the agent makes** (S211).
+- **O8 · Whether a deletion goes to the Trash, and which conversions the agent makes** (S211).
 - **O9 · How a lesson relates to a Wiki know-how page**: decided before learning's texts first reach a prompt (S188).
 - **O10 · Whether the app computes a workbook's formulas itself**, for fresh values in a preview (S205).
 - **O11 · A skill's short description is capped at 60 characters**: decided with the skills in the box.
-- **O12 · Whether to keep or fix the design system's three light-theme contrast misses**: decided with S225.
-- **O13 · Whether the person's own edits are tracked** while the agent's changes are pending: decided with S197.
+- **O12 · The design system's three light-theme contrast misses**: kept or fixed (S225).
+- **O13 · Whether the person's own edits are tracked** while the agent's are pending (S197).
 - **O15 · Whether the decision model's host keeps room to spare** where it also serves the chat model (ADR 0138 gives each its own).
 - **O16 · Which category additions may stand provisionally without the person, and the growth budget** (S365).
 - **O18 · Whether the decision interface and the reader become services of their own**: when a second product needs them.
