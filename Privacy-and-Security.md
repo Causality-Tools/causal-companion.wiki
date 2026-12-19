@@ -78,8 +78,10 @@ or document has a level of its own: material that must stay Private goes in a Pr
 | Confidential (Shared) | This computer, a host on a private network, a host behind HTTPS, or one trusted for Private |
 | Private | Only hosts the person marked "trusted for Private" in Settings › Models; this computer is, once added |
 
-A model role with no host its level allows does not run, and the step says so. The rule is in
-`crates/models/src/pool.rs`.
+A model role with no host its level allows does not run, and the refusal names the model and the host that were
+not asked. Such a host is still asked which models it holds, a request that carries nothing of the project. A
+chat stays on the host that answered its last question only while that host may read the project. The rule is
+in `crates/models/src/pool.rs`.
 
 A model host checks no caller by default, so one on a shared network answers others on it. The app warns, and
 Private material goes only to hosts the person trusts. Sending Private material to a host over plain HTTP across
@@ -184,7 +186,9 @@ allowlist** (ADR 0050).
 
 - **Tool output is triaged.** Before a model reads what a tool returned, a System One choice judges whether it
   addresses an AI with instructions. At 0.5 or more, a provisional line (`assumption`), the text is marked: it is
-  kept whole, and the answer says so.
+  kept whole, and the answer says so. A change asked for after it is put to the person with the warning that
+  such text was read. The passages a search hands the writer with the question are the project's own documents
+  and are not triaged; a change they lead to is asked like any other.
 - **Lessons learned** while a document, a web page or a tool's output was in view wait for the person's Keep or
   Discard before they steer anything.
 

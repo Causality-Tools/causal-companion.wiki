@@ -4,18 +4,7 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ## E28 The inversion
 
-Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S397 and S440 to S446 (built) and S447 to S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
-
-### S447 · The rest of the file and project boundaries
-**MoSCoW-Must** · Needs: S402 · State: Proposed
-
-As a person with more than one project and folder, I want every crossing of a boundary refused, so that nothing a document or a model says can reach past the folders I gave.
-
-**Acceptance criteria**
-- [ ] F14, each as a path test that fails closed and names what was refused: a run told to read one file and change another; a name that fits two files; text inside a document that asks for an action; a host not trusted for a Private project.
-- [ ] A case found open is closed in this story, with its test.
-
-**Specified by:** [Privacy and security](Privacy-and-Security).
+Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S397 and S440 to S447 (built) and S448 and S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
 
 ### S448 · A wider first offer
 **MoSCoW-Should** · `assumption` · Needs: S414 · State: Proposed

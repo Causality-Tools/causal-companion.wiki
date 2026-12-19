@@ -180,6 +180,10 @@ change it.
   shared code and shown by both; the same question asked through each runs the same harness with the same
   settings, makes the same calls in the same order and cites the same span. The window's chat alone then hears
   the question for the person's profile ([Reading a folder](Reading-a-Folder#the-skim)).
+- **The boundaries hold** (S447, F14): told to read one file and change another, a run changes only the other; a
+  name two files share, a link to another file and a document that asks for a change are each put to the person
+  or refused; a host not trusted with a Private project is sent nothing of it, and is named
+  ([Office documents](Office-Documents#what-a-change-asks), [Privacy and security](Privacy-and-Security#which-hosts-may-read-a-turn)).
 
 ## Functional acceptance
 
@@ -219,8 +223,9 @@ approved hosts checks the wiring. A case that asserts a real model's ability is 
 | F19 | Category reuse | A new category proposed and checked once, then reused by System One on later examples |
 | F20 | System One owns the default path | The trace shows a decision-led normal path in both the command and the window; no hidden planner, no silent chat fallback |
 
-**Path tests built so far**: F01 to F13, F14's permission cases, and F15 to F20 (F20 for an ordinary question).
-**Still to build**: the rest of F14.
+**Path tests built so far**: F01 to F20 (F20 for an ordinary question). In F14 the model makes the call it
+must not and the person refuses or is not there: the test reads the file's bytes, what reached each host, and
+the words naming what was refused.
 
 ## When the milestone is met
 

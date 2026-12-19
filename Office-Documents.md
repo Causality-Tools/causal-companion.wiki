@@ -78,7 +78,10 @@ The tools live in `crates/tools/src/files.rs`.
   every sentence naming it is plain: no question, no negation, no condition or ask for leave ("if", "before",
   "ask", "should"). "Read A and edit B" asks about A; "don't change B", "ask me before you edit B" and "who
   edited B?" ask; a name two files share asks unless the task gives the path; a file named only inside a source
-  asks. Words in double quotes are what is to be written, not the request: `add "do not park by the gate" at the
+  asks. A name that spells a file's whole path names that file only: `plan.md` is the file at the top of the
+  folder, though a subfolder holds another. A name that is a link to another file asks, as the change would land
+  on that file. Short of its whole path a name does not name a file in a hidden folder or among the kept copies,
+  and a folder nested too deep to search for a second file of the name (24 folders, `assumption`) asks. Words in double quotes are what is to be written, not the request: `add "do not park by the gate" at the
   end of B` changes B with no ask. System One may withhold the yes when it doubts the task asks for a change,
   never give it. Whatever code cannot bind asks.
 - **A task that changes other files asks once.** It states its list first; the takeover lists each file and whether
