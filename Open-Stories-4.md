@@ -10,17 +10,6 @@ Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping an
 
 Arc N1, straight to the answer, is built (S450, S451, S452, S454). Arc N2, the chat model writes, from little, is under way ([Backlog](Backlog#first-near-the-frontier-e30)): the direct path is the default (S455) and so is the quick check, with a state of its own for a claim whose check was not finished (S456); its two other stories are below.
 
-### S458 · What goes into the chat model is measured and kept small
-**MoSCoW-Must** · `assumption` · Needs: S452, S455 · Proposed
-
-As the product owner, I want to see how much each path sends the chat model and what that costs in waiting, so that each path sends no more than its answer needs.
-
-**Acceptance criteria**
-- [ ] The scoreboard reports the prompt tokens of the call that writes, and of every chat call of a run, as costs compared between arms.
-- [ ] The wait to the first word on a folder read for the first time is measured at three folder sizes on the tested hosts, and the direct path's size limit is set from it.
-- [ ] The usual path's writing call sends no more than the measure shows its answer needs; what is cut is named with its saving.
-- [ ] Failure states: a host that gives no token count reads as not counted, never as zero.
-
 ### S453 · "Check sources": the full check asked for from an answer
 **MoSCoW-Should** · `assumption` · Needs: S456 · Proposed
 

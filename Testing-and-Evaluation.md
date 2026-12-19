@@ -157,7 +157,7 @@ The eval command of the headless `harness`. It spends real tokens on real local 
 - **Unsupported claims and invented evidence are counted.** Invented evidence must be zero: a figure no passage of the folder holds, or a source the run was never shown.
 - **A written file is reopened in the core and read whole**: its text, comments, structure and anchors. Word and PowerPoint are never opened.
 - **`--answers <folder>` keeps each run's answer**, outside every repository.
-- **Cost and time are reported beside the score**: model calls, tokens, calls answered from the cache, the wait to the first word and to done, and the models and hosts each role went to.
+- **Cost and time are reported beside the score**: model calls, tokens, calls answered from the cache, the tokens the chat model was sent in all and to write the answer (by the host's own count; a host that gives none reads "not counted", never zero, S458), the wait to the first word and to done, and the models and hosts each role went to. `harness ask --timing` gives each chat call's prompt by section: the folder, orientation, plan, task, material, the map's links, chosen results, the evidence packet, tool results.
 
 ### Three asks and a spread
 
@@ -209,6 +209,7 @@ Each can be switched for arm B. A lever's default follows its measurement, and e
 | `direct` | A question about a folder that fits one reading is written from all of it at once: `quick`, the default, `thinking` or `off` (S450, S455) |
 | `full-check` | The full support check: the chat model also splits a claim into its facts and corrects once. `off`, the default, is the quick check (S451, S456) |
 | `links-to-writer` | A plain fact the map answers is written by the chat model from the links that answer it. `off` has code write it, as it does with no chat model (S457) |
+| `start-closes-look` | System One's judgement at the start that the Wiki and the map answer also closes the writer's further look, so it is offered no look-ups to name: a fifth of the writing call. `off`, the default until the scoreboard shows the answers no worse (S458) |
 | `lessons` | A review after each delivered run may write one lesson; off by default. A lesson with no step of the run behind it is refused, and one learned beside a document waits for the person ([Asking](Asking#learning)) |
 
 ## Making results better
