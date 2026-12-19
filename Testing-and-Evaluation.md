@@ -52,6 +52,16 @@ The inversion is proven by functional tests of the execution path, F01 to F20
   (`--trace`, S398). Checks over it (`cc_models::paths`) assert no call to the chat model, chat calls only for the
   purposes allowed, one call before another (the evidence check before the first writer call), and the answer
   written once; a check that fails names each call it did not allow.
+- **A span says where a step's time went** (`harness ask --trace`, S449): one line for the reading before the
+  first step, one for each step and one for the checks after the last, each with its whole time and four parts
+  of it, in milliseconds: waiting for a place on the decision host, in the models (the decision host answering
+  and the chat model's calls), looking up, and in the project's database. A step's span runs from where it
+  says it starts to where the next one does, so a call is counted on the step that made it; calls made at once
+  are summed, so the parts can come to more than the whole. Where a step went another way it ends with the
+  reason, one of three fixed in code: the choice was handed up to the chat model, the decision model did not
+  answer, or the fallback decision model answered. A span holds counts and that reason only: no word of a
+  source, a question or a reply, no address and no key. Spans are kept with the run's result, not saved, and
+  the window does not show them.
 - **A chat model that refuses every call** (the stub host's `refuse_chat`) stands in where none should be needed:
   known-domain mapping, answers the graph holds, supported atomic claims, ordinary multi-hop look-ups. A call that
   should have gone fails the test even when the answer is right; an expected escalation allows only that call.

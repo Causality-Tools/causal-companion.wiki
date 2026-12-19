@@ -189,6 +189,9 @@ change it.
   names, three in all, so a question worded differently from the documents is offered a walk of what it did
   not name and the path to it; the rest are kept and come back a round at a time
   ([Asking](Asking#choosing-what-to-look-up)).
+- **Where a step's time went** (S449): each step has a light span, its wait for the decision host, its time in
+  the models, its look-ups, its time in the project's database and, where one was taken, a fallback's reason
+  ([Testing and evaluation](Testing-and-Evaluation#path-tests)).
 
 ## Functional acceptance
 

@@ -4,15 +4,4 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ## E28 The inversion
 
-Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S397 and S440 to S448 (built) and S449, agreed on 19 December 2026. Arc I5's stories are written here once the product owner agrees them.
-
-### S449 · Light spans on each step
-**MoSCoW-Could** · State: Proposed
-
-As a person wondering where an answer's time went, I want each step's time told apart, so that a slow step can be found without a benchmark.
-
-**Acceptance criteria**
-- [ ] A step's trace carries its wait in the host's queue, its inference, its retrieval, its time in the database and, where one was taken, a fallback's reason.
-- [ ] No text of a source and no key is in a span.
-
-**Specified by:** [The inversion](The-Inversion#completing-the-inversion).
+Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is built (S397, S440 to S449). No story of the inversion is open: arc I5's stories are written here once the product owner agrees them.
