@@ -8,7 +8,7 @@ Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping an
 
 ## E30 Near the frontier
 
-Arc N1, straight to the answer, is built (S450, S451, S452, S454). Arcs N1, straight to the answer, and N2, the chat model writes from little, are built. Arc N3, lists answered quickly, is under way ([Backlog](Backlog#first-near-the-frontier-e30)): on the usual path a list across the folder waited 111 s for its first word, 81 s of it the writer thinking over three times the folder's text; on the direct path, under a second. S459, the writer thinks only where it pays, and S460, what was found sent once, are built.
+Arc N1, straight to the answer, is built (S450, S451, S452, S454). Arcs N1, straight to the answer, and N2, the chat model writes from little, are built. Arc N3, lists answered quickly, is under way ([Backlog](Backlog#first-near-the-frontier-e30)): on the usual path a list across the folder waited 111 s for its first word, 81 s of it the writer thinking over three times the folder's text; on the direct path, under a second. S459, the writer thinks only where it pays, S460, what was found sent once, S461, a large folder answered from its chosen documents, and S462, a list written item by item, are built; the arc's measure is owed.
 
 ### S453 · "Check sources": the full check asked for from an answer
 **MoSCoW-Should** · `assumption` · Needs: S456 · Proposed
@@ -19,23 +19,3 @@ As a person who must rely on an answer, I want to ask for the full check on it, 
 - [ ] An answer checked the quick way offers "Check sources"; the full check then runs on it, and its marks, corrections and words replace the quick check's.
 - [ ] A project or a kind of task can be set to check in full every time.
 - [ ] Failure states: no chat model for the checker role says so, and the quick check's result stands.
-
-### S461 · A folder past one reading answered from its chosen documents, whole
-**MoSCoW-Must** · `assumption` · Needs: S455, S459 · Active
-
-As a person with a large folder, I want a question answered as quickly as on a small one, so that the folder's size does not decide the wait.
-
-**Acceptance criteria**
-- [ ] Where the folder does not fit one reading, System One chooses the documents the question bears on, and they are written from whole, at once, as the direct path writes a folder, up to a room set from the measure.
-- [ ] Where the chosen documents do not fit the room, the usual path runs, as now.
-- [ ] The scoreboard gains an invented folder past one reading and list questions over it, with references written by the assistant.
-- [ ] Failure states: System One not answering leaves the usual path.
-
-### S462 · A list written item by item
-**MoSCoW-Should** · `assumption` · Needs: S455 · Active
-
-As a person asking what was agreed and whether each thing was done, I want every item and its state, so that nothing agreed is lost from the answer.
-
-**Acceptance criteria**
-- [ ] A question that asks after several things and the state of each is written item by item, each with its state and source, on the direct path and on the usual one.
-- [ ] One answer in the window shows one writing step, not three.

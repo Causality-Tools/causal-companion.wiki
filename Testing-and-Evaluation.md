@@ -212,6 +212,8 @@ Each can be switched for arm B. A lever's default follows its measurement, and e
 | `start-closes-look` | System One's judgement at the start that the Wiki and the map answer also closes the writer's further look, so it is offered no look-ups to name: a fifth of the writing call. `on`, the default since the scoreboard showed the answers no worse (S458, ADR 0150) |
 | `write-think` | How the writer thinks: `judged`, the default, not at all where System One judged what was found enough and at low effort elsewhere; `low`, at low effort; `host`, at the host's own effort (S459, ADR 0151) |
 | `material-once` | A line of the writer's material the evidence packet repeats, by its handle or its quote, is left out of it, so what was found is sent once. `on`, the default (S460) |
+| `chosen-whole` | A folder past one reading is written from the documents System One chooses for the question, each whole, where they fit. `on`, the default (S461) |
+| `list-by-item` | A question after several things and the state of each is written item by item, each with its state and source. `on`, the default (S462) |
 | `lessons` | A review after each delivered run may write one lesson; off by default. A lesson with no step of the run behind it is refused, and one learned beside a document waits for the person ([Asking](Asking#learning)) |
 
 ## Making results better
