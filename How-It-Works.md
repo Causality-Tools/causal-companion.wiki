@@ -41,6 +41,7 @@ flowchart TD
     plan --> code
     s1 -- "enough, and the map states it" --> direct
     s1 -- "enough, and it needs writing" --> write
+    task -. "behind a switch: a folder that fits one reading" .-> write
     direct --> check
     write --> check
     check --> result
@@ -140,6 +141,10 @@ full is on [Asking](Asking).
 The run is the agent core, which does no I/O: it asks for each model call or look-up as an effect, and the host
 performs it. So every run can be replayed as a test ([Architecture](Architecture)). With no chat model set up, an
 ask still starts: where prose is needed it quotes the passages found, and says so.
+
+**A shorter way, behind a switch** (S450, ADR 0145): where every passage of the folder fits one reading, steps 1
+to 7 are skipped and the chat model writes from the whole folder at once. It is off until the scoreboard has
+judged it ([Asking](Asking#before-the-run-the-material)).
 
 ## Other kinds of work
 

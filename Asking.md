@@ -69,6 +69,8 @@ These take up to 20,000 characters. **Search's passages** fill the rest of the r
 
 The earlier start, every summary and up to three documents read whole (ADR 0070, ADR 0075), is kept behind a lever left off.
 
+**A folder that fits one reading, written from at once** (S450, ADR 0145; a switch, off until the scoreboard has judged it). For a question, with a chat model to write and no other project drawn on, code gives the writer every passage of every document, in the documents' order, where they come to no more than about 150,000 characters (`assumption`) and half of what the writing call may send. Nothing is searched, reordered, opened, judged or looked up first, and System One is asked nothing before the writing. The folder opens the prompt, the same words whatever is asked, and the task and a chat's earlier turns follow it, so a host that keeps a prompt's opening need not read the folder again for the next question. `harness ask --direct thinking` lets the writer think first; `--direct quick` does not. The answer is verified and checked as any other, and the reading says "Started from the whole folder". A larger folder, a draft or any other kind, and a project drawn on, go as above.
+
 Beside the material, every step is given:
 
 - **The Wiki's index**, which orients the run and is never a source ([Project Wiki](Project-Wiki)).
@@ -212,6 +214,6 @@ How the person likes work done, never the content of their work, kept in their o
 | State | What |
 |---|---|
 | Built | Everything above unless marked otherwise: the material, routing, the pick and the quick answer, the planner's hand-ups, look-ups at once, triage, System One judging whether what was found is enough before writing and the rounds that follow it, the evidence packet, reading in parts, the further look where the gate is not asked, chats with branches, the harness tree and its layers, the harness page, the improve pass, the profile |
-| Off by default | Lesson writing |
+| Off by default | Lesson writing; a folder that fits one reading written from at once (S450) |
 | Proposed, not built | The plan card and its estimate; tree text reaching prompts; asking the person and checking for a contradiction as offered actions |
 | Parked | Perspectives (ADR 0107); the command tool and the Change kind, with coding (ADR 0102) |

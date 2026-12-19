@@ -13,12 +13,23 @@ How a story is picked up, built and recorded is on [How We Work](How-We-Work).
 
 ## Arcs still to build
 
+### First: near the frontier (E30)
+
+The aim is measured and worked towards directly (ADR 0144 to 0147; the product owner, 19 December 2026): a
+scoreboard says how near a result is to a frontier model's and how long the person waited, and each change to the
+harness is kept or dropped by it. Where it shows a better or a quicker result, the inversion's rule yields
+(ADR 0145). Later arcs are proposed from what the scoreboard shows.
+
+| Arc | Aim | Done when | Open stories |
+|---|---|---|---|
+| N1 Straight to the answer | A question about a folder that fits one reading is written from all of it at once, behind a switch; by default code checks the citations and System One the facts, the chat model's check and correction only when asked; a scoreboard of ten invented tasks with a frontier model's answers as the reference | Each has its path tests; the scoreboard runs on the tested hosts and reports nearness, the wait to the first word and the wait to done | S450, S451, S452 |
+
 ### Next: the inversion (E28)
 
 System One first (E27, arcs D1 to D8) is built, but an external review found the main paths still
 generative-first. Mapping is now inverted; asking is in part, and checking is not yet
 ([where the code falls short](System-One-First#where-the-code-falls-short)). **The inversion, E28, comes
-before every other arc**, in the directive's order ([The inversion](The-Inversion#the-order-of-work)); its tests
+before every other arc but those the product owner puts first for the aim** (ADR 0145), in the directive's order ([The inversion](The-Inversion#the-order-of-work)); its tests
 F01 to F20 say when it is done. Its open stories are on [Open Stories 4](Open-Stories-4); each later arc's
 are proposed to the product owner as it comes up.
 
@@ -216,6 +227,9 @@ Arcs I1 and I2 are built (S398 to S410), with System One finding the causes (S42
 ### E29 A folder useful at once
 Must · Proposed: four arcs, their stories to propose. A new folder answers questions while it is still being read, what a question finds is kept for the next, and a correction changes both. Cheap discovery (words, vectors, groups) says where to look; only the causal graph says what a source states ([the arcs](#then-a-folder-useful-at-once-e29)).
 
+### E30 Near the frontier
+Must · Active: arc N1. Results as near a frontier model's as open-weights models on the person's own hardware can give, with the shortest wait: measured on a scoreboard, and worked towards one change at a time ([the arc](#first-near-the-frontier-e30)).
+
 ## What is owed
 
 Every Built story owes its review with its epic (ADR 0096), held until the office harness works (ADR 0109). E27's arcs D1 to D6 are reviewed; its arcs D7 and D8 await their review. Beyond the reviews, the Built stories owe these checks, by epic. "A look" means the app launched and seen working; "three asks" means a change judged on three runs of the same questions, as a spread.
@@ -245,3 +259,4 @@ Every Built story owes its review with its epic (ADR 0096), held until the offic
 - **E26 Skills in the box:** each skill in the box started in the app, the tender checklist on the public sample bid folder (S220, S222 to S224, S253).
 - **E28 The inversion:** the follow-up's question and its line judged on three asks, a chain's kind among them (S413); a long reading cut to fit and a long chat carried by its handles, each judged on three asks (S417); pictures of a decision role pinned on the Hosts screen and of the statement under an answer, both read in the window by script (S420, S446); the causes to check, and how causal links stand out on the graph, looked at: the list was worked by script in the real window, its look not yet seen (S428); pictures of a run with no chat model in the window (S411, S414); an unsure route asked again, seen live (S421); a round after the gate judged a question short, seen live (S415); causes read in a long document, joined across documents, on a host that does not read a shared page once, and the time a large folder takes (S426, S427); events joined across many documents, asked a page at a time (S427); three asks of a question the Wiki answers and of one it does not, for the lines System One judges the start, the pages and the facts at (S431 to S436); an ask with the decision model's host switched off for real, timed, and the same short outage kept from spending a passage's tries in the things, causes and who steps, as it now is in the closer reading (S445); the statement of how far a folder is read timed on a large folder (S446); the wider first offer judged on three asks, as a spread (S448).
 - **E27 System One first:** looks at the window (S361 to S363, S367); a run with the decision model away, end to end (S372); S373's line calibrated; a made-up folder mapped twice (S374); a map with no request timed out (S375); the map's links against labels (S376); an ask that cites a passage it was never shown (S377); the arc's first measure (S384).
+- **E30 Near the frontier:** the direct path judged on the scoreboard, on three asks and on a folder near its limit, and what the host keeps of a prompt's opening read from its log, before the switch is set on (S450).

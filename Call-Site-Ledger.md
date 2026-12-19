@@ -28,7 +28,7 @@ Every place the chat model is called, by its purpose: the source symbol that mak
 | `read-part` | `Run::read_parts` | Work that must read a long document whole; a question's reading is cut to fit by code (S417) | Code and System One rank and fit what is read | The evidence fits the writing call; parts read apart only where a long document must be read whole | I3 |
 | `brief` | `Run::brief_step`, only with the writer's material set to a brief | The writer's brief is written from what was found | Code: the evidence packet, the default | No brief call | Done |
 | `compact-history` | `Run::compact_step` | The chat's latest turn alone passes the planner's room; older turns are carried by their handles (S417) | Code keeps the evidence by handle; a summary is written only of turns that must be carried as prose | Rare | I3 |
-| `write` | `Run::model_step`, the delivery | The answer is prose | System Two, justified: the one call that must write | One writing call per answer, on evidence judged enough | Stays |
+| `write` | `Run::model_step`, the delivery | The answer is prose | System Two, justified: the one call that must write | One writing call per answer, on evidence judged enough; behind a switch left off, the same call on the whole of a folder that fits one reading, with nothing judged first (S450, ADR 0145) | Stays |
 | `repair` | `Run::model_step`, after the verifier | The verifier left claims unsupported, and what stands cannot answer the question | Built (S442): an unsupported claim is kept as a caveat where code and System One say what stands answers | Rare | I4 |
 
 ## Checking
