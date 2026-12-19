@@ -4,22 +4,7 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ## E28 The inversion
 
-Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S440 (built), S397 and S441 to S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
-
-### S397 · Cache identity proven, and a miss says what changed
-**MoSCoW-Must** · Needs: S394 · State: Proposed
-
-As a person who changes a model or a document, I want only what depends on the change asked again, so that a saved reply is never stale and never wasted.
-
-**Acceptance criteria**
-- [ ] F13, one thing changed at a time: the model's digest, its precision, its Locate ability, a question's wording, a passage's text, the ontology. Each asks again only what depends on it (the skim, things, causes, focus, the reordering, the fact check); nothing else.
-- [ ] A change of display setting asks nothing again.
-- [ ] A Private project's saved replies never answer another project.
-- [ ] The saved vector's key tells a question from a passage.
-- [ ] A reply that timed out or was too long is never saved as a "no".
-- [ ] A call that misses the cache says which part of its request changed.
-
-**Specified by:** [Reading a folder](Reading-a-Folder#what-is-kept-and-what-is-asked-again), [The inversion](The-Inversion#completing-the-inversion).
+Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S397, S440 and S441 (built) and S442 to S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
 
 ### S442 · An unsupported claim is kept as a caveat
 **MoSCoW-Should** · Needs: S441 · State: Proposed

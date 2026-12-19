@@ -175,18 +175,22 @@ A map does no work twice that it can keep.
 |---|---|
 | Parsing | The file's hash changes, or its format's reader is newer |
 | Embedding | The passage's text or the embedding model changes |
-| A skim card | The passage, the questions, the form of what is asked or the model changes. On a later map the three novelty questions are asked again once the graph has changed |
+| A skim card | The passage, the questions, the form of what is asked or the model's build changes. On a later map the three novelty questions are asked again once the graph has changed |
 | A document's extraction | Its text, the ontology, the extraction prompt or the passes change, or a part of it failed |
 | A summary | The document or the prompt changes; a folder's, when its input changes |
-| Causes; who, when and where | The text of the stretch, the rules or the questions, the ontology or the model changes |
+| Things; causes; who, when and where | The text of the passage or stretch, the rules or the questions, the ontology or the model's build changes |
 | A category request | A new passage is waiting for one; a passage is put once |
-| Focus | The passage's text changes, or a new category fits it |
+| Focus | The passage's text, the ontology or the model's build changes, or a new category fits it |
 | A joining judgement | The judge's own part of the rule changes ([Causal graph](Causal-Graph#joining-the-same-events)) |
 | A chapter digest, a Wiki overview | The chapter's text, or the page's facts, change |
 
 **The response cache answers the rest** (ADR 0081, ADR 0131): the same input to the same model gets the same answer, kept 60 days by default ([The response cache](Models-and-Hosts#the-response-cache)).
 
 - Each step remembers the key of its last call about each passage, pair or page, as hashes, so a call that misses the cache says why (S394).
+- **The model's build is its name, its digest and its precision** (S397). Each project keeps the builds of the decision model it has met. Another digest, or the same digest at another precision, has every decision step look again; what the folder held stays in the map until the new build has looked. A part a host does not give is not a change, and is filled in once learned. A folder mapped before builds were kept stands on the first build met (`assumption`), so it is not asked again.
+- **A step that looks again sends its request, and the response cache answers it where the request is the one sent before.** So another ontology has the steps look again, and only those whose questions changed reach the host; the first build back again is answered from what was saved.
+- **A host found to serve Locate asks nothing again** (`assumption`): the evidence of passages already read is not placed again. Nor does a display setting.
+- **A request that got no answer is never kept as one**: its passage waits, counted as waiting, and is asked about again.
 
 ## Stop
 

@@ -150,11 +150,11 @@ change it.
   actual capacity, and reuse the host lanes and the cache. Never replace a millisecond look-up with a model call
   about whether to do it. Add light spans for queue wait, inference, retrieval, the database and the reason for a
   fallback; no performance campaigns.
-- **Cache identity.** `relevance_for` reads by passage and question hash only, though a model name is stored.
-  Where it is used, include the model's revision or digest, the question's version and the context that matters,
-  or invalidate on a provider change. Check every derived cache (focus, proposals, the skim) the same way,
-  including a change of Locate ability or quantisation alone. Never confuse a cache of immutable source with
-  assessments that depend on the graph.
+- **Cache identity.** Built (S397): every saved step of a map stands on the decision model's build, its name,
+  digest and precision, and test F13 changes one thing at a time and reads from the trace what was asked again
+  ([Reading a folder](Reading-a-Folder#what-is-kept-and-what-is-asked-again)). `relevance_for`, which reads by
+  passage and question hash only, has no caller. Never confuse a cache of immutable source with assessments
+  that depend on the graph.
 - **Caps and the backlog.** A map the app starts on its own skips categories and joining. Optional
   enrichment becomes resumable, by a bounded continuation or an idle job, shown in the window and the `harness`
   command, stoppable, never a loop of full maps. An unchanged folder can finish pending work without extracting
@@ -212,7 +212,7 @@ approved hosts checks the wiring. A case that asserts a real model's ability is 
 | F20 | System One owns the default path | The trace shows a decision-led normal path in both the command and the window; no hidden planner, no silent chat fallback |
 
 **Path tests built so far**: F01 to F10, F14's permission cases, F16, F17, F19, and F20 for an ordinary question.
-**Still to build**: F11, an unsupported claim kept as a caveat (the rest of F12), F13, the rest of F14, and F15.
+**Still to build**: F11, an unsupported claim kept as a caveat (the rest of F12), the rest of F14, and F15.
 
 ## When the milestone is met
 

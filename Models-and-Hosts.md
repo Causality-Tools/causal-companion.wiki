@@ -174,10 +174,13 @@ rule: the same input to the same model gets the same answer from the cache.
 
 - **The key is what the model is sent and which model answers, and nothing else** (ADR 0131): the request as
   sent (messages, tools, schema, sampling, thinking), the model with its digest where the host gives one and its
-  quantisation, the kind of call, and the cache's version. Never the host, the project or the step.
+  quantisation, the kind of call, and the cache's version. Never the host, the project or the step. The model
+  that finds spans is keyed with its precision too (S397).
 - **A model with no digest is known by its name** (`assumption`). OpenAI-compatible hosts give none, so a new
   build served under the same name must be given a new name.
 - **A reply kept under the older key still answers**, and is kept again under the new key with its age.
+- **A saved vector's key tells a question from a passage** (S397): an embedding model may embed the two
+  differently. A question's vector is kept for its ask only, not between questions.
 - **Shared unless Private** (ADR 0082). A call whose context holds nothing Private is kept in the shared cache,
   an encrypted file of its own, with the projects that made or used each entry. A Private project's replies
   stay in its own file and go with it; it may reuse a shared reply and never writes one.
