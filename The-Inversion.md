@@ -182,8 +182,13 @@ change it.
   the question for the person's profile ([Reading a folder](Reading-a-Folder#the-skim)).
 - **The boundaries hold** (S447, F14): told to read one file and change another, a run changes only the other; a
   name two files share, a link to another file and a document that asks for a change are each put to the person
-  or refused; a host not trusted with a Private project is sent nothing of it, and is named
+  or refused; a host not trusted with a Private project is sent nothing of it, and a refusal names the chat
+  model and host not asked
   ([Office documents](Office-Documents#what-a-change-asks), [Privacy and security](Privacy-and-Security#which-hosts-may-read-a-turn)).
+- **A wider first offer** (S448, `assumption`): the things search's first passages hold join those the question
+  names, three in all, so a question worded differently from the documents is offered a walk of what it did
+  not name and the path to it; the rest are kept and come back a round at a time
+  ([Asking](Asking#choosing-what-to-look-up)).
 
 ## Functional acceptance
 

@@ -4,20 +4,7 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ## E28 The inversion
 
-Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S397 and S440 to S447 (built) and S448 and S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
-
-### S448 · A wider first offer
-**MoSCoW-Should** · `assumption` · Needs: S414 · State: Proposed
-
-As a person whose question words things differently from the documents, I want the things search's passages hold offered beside those my question names, so that a lead is not lost because one name matched.
-
-**Acceptance criteria**
-- [ ] The things found in search's first passages, and by a known alias, join those the task names as candidates, each kept once; before, a name that matched kept them out (a tested choice of S414, reversed here).
-- [ ] The offer stays small (three things, `assumption`); the rest are kept, named as not yet looked at, and can be offered after an observation.
-- [ ] A paraphrased question over two links is offered an action that was not on offer before (path test); candidates left are never counted as looked at.
-- [ ] Failure: search finds nothing. The offer is as today, and says so.
-
-**Specified by:** [Asking](Asking#choosing-what-to-look-up), [System One first](System-One-First#still-open) (deviation 7).
+Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S397 and S440 to S448 (built) and S449, agreed on 19 December 2026. Arc I5's stories are written here once the product owner agrees them.
 
 ### S449 · Light spans on each step
 **MoSCoW-Could** · State: Proposed
