@@ -6,12 +6,12 @@ built today is on [How it works](How-It-Works); what is proposed and parked is o
 **Near frontier levels of intelligence and speed with sovereign AI** (ADR 0144). Every goal, rule and
 constraint below serves it.
 
-- **Intelligence.** On a person's real office work, a result as good as a frontier hosted model would give
+- **Intelligence.** On a person's real office work, a result near the one a frontier hosted model would give
   with the same files: it understands the material, reasons across it and writes well.
 - **Speed.** A folder is useful soon after it is opened, and an answer comes quickly enough to work with, turn
   after turn.
-- **Sovereign.** Open-weights models only, on hardware the person controls. Nothing of theirs leaves it
-  (ADR 0043).
+- **Sovereign.** Open-weights models only, on hardware the person controls. Their documents go to no hosted
+  model, and whatever leaves goes through one gateway, logged (ADR 0043).
 - **The harness closes the distance.** An open-weights model alone is behind a frontier one. Code, a decision
   model, a causal graph and a Wiki around it make up the difference
   ([how](How-It-Works#how-it-reaches-for-the-aim)).
@@ -69,7 +69,7 @@ These are aims. Each page says what of its part is built.
 
 | # | Goal | What it means | How we will know |
 |---|---|---|---|
-| Aim | **Near frontier intelligence and speed, sovereign** | [The aim](#the-aim): the result and the wait a frontier hosted agent would give, on the person's own hardware | Open, `assumption`: the same invented tasks done once by a frontier hosted model outside the app, as ADR 0120 allows for a measure, and compared for quality and time |
+| Aim | **Near frontier intelligence and speed, sovereign** | [The aim](#the-aim): a result and a wait near those a frontier hosted agent would give, on the person's own hardware | Open, `assumption`: the same invented tasks done once by a frontier hosted model outside the app, as ADR 0120 allows for a measure, and compared for quality and time |
 | G1 | **Local open weights only** | No hosted model API in any build, development included. Every model runs on hardware the person controls | No code names a hosted model vendor; with the network limited to the person's model hosts, every feature works |
 | G2 | **A multi-purpose office harness** | One loop and one tool set for Word documents, workbooks, decks, PDFs, files and folders, and web research; more through skills and add-on servers. No part of the core assumes one kind of work | The same build does each proving task from the window |
 | G3 | **The open document at the centre** | Any file in the Working Folder opens there, Word in the app's own editor; the Companion changes it with its tools, and every change is shown and can be undone | A person finishes a document without leaving the window |

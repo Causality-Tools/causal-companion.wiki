@@ -6,8 +6,8 @@ code span is the name the code uses.
 **Causal Companion**: A desktop app for office work on local models, for one person on their own computer
 ([Goals](Goals)).
 
-**The aim**: Near frontier levels of intelligence and speed with sovereign AI: the result and the wait a frontier
-hosted model would give, from open-weights models on hardware the person controls ([Goals](Goals#the-aim)).
+**The aim**: Near frontier levels of intelligence and speed with sovereign AI: a result and a wait near those a
+frontier hosted model would give, from open-weights models on hardware the person controls ([Goals](Goals#the-aim)).
 
 **Sovereign**: Run by the person, on their own hardware: no hosted model, and no server of the product's own.
 
