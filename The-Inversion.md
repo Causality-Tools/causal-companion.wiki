@@ -14,7 +14,7 @@ adopted. Read what follows as requirements, not ideas. The rule and the deviatio
   runs on the approved model hosts, with the full Decider where it is served.
 - **Checked against the code first.** The review's findings were checked at the tip it read and held. One found fixed
   later is shown by a functional path test, never built twice. Existing modules are extended, not written again.
-- **Where it stands**: steps 1 and 2 below are built (arcs I1 and I2), step 3 in part (arc I3), steps 4 and 5 not
+- **Where it stands**: steps 1 to 3 below are built (arcs I1 to I3), steps 4 and 5 not
   yet ([Backlog](Backlog#next-the-inversion-e28)).
 
 ## The order of work

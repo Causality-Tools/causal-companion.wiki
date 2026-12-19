@@ -4,17 +4,7 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ## E28 The inversion
 
-Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3 is built in part (S411, S412, S414 to S416, S418, S419, S421, S431 to S436, S413, S417); S420's screen finishes it. Arc I4, checks and caches, is S440, S397 and S441 to S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
-
-### S420 · A decision role can be pinned
-**MoSCoW-Could** · Needs: S399 · Active: b0056840, fb779202. Left: the Hosts screen.
-
-As a person with two hosts serving System One, I want to say which model makes each kind of decision, so that a run asks the one I chose.
-
-**Acceptance criteria**
-- [x] `harness host pin` and `unpin` take `decision`, `decision-fallback` and `locate`, only to a listed decision model; the README says how.
-- [ ] The Hosts screen pins them too.
-- [x] A pinned decision model is the one asked; an unpinned role is routed as before (the first model found serving it).
+Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is S440, S397 and S441 to S449, agreed on 19 December 2026 and built in that order. Arc I5's stories are written here once the product owner agrees them.
 
 ### S440 · The question is embedded once and searched once
 **MoSCoW-Must** · Needs: S136 · State: Proposed
