@@ -180,10 +180,12 @@ document that another corrects, a red herring, timing, and a list.
 - **Nearness** is said two ways: the reference's lines the answer says, checked or not, as System One judges
   their meaning; and the reference's sentences a claim the check confirmed carries, with the traps avoided. The
   first is how near the content is; the second, how much of it the person can rely on.
-- **The wait** is said twice for every run: to the answer's first word (the first token of the writing, or the
-  moment an answer code wrote was verified) and to done, checks included. Both are compared between arms beside
-  model calls and tokens.
-- **A change is kept or dropped on it**: `--pairs N --arm-b direct=quick`, or `full-check=on`, runs the tasks both
+- **The wait** is said twice for every run: to the answer's first word (the first token of the step that writes
+  it, a moment before its first readable word, or the moment an answer code wrote was verified) and to done,
+  checks included. Both are compared between arms beside model calls and tokens. System One's calls are answered
+  from the response cache when a task is asked again on the same data folder, so only a task's first ask there
+  shows the wait a new question has.
+- **A change is kept or dropped on it**: `--pairs N --arm-b direct=quick`, or `full-check=off`, runs the tasks both
   ways in turn. One ask a task is a probe; three are a result.
 
 ### Levers
@@ -203,7 +205,7 @@ Each can be switched for arm B. A lever's default follows its measurement, and e
 | `correction-thinking` | The support check's one correction thinks before it writes |
 | `passes` | The project's documents read into the graph in one pass or two. They are read the other way once, for all of arm B's runs, then read as set again; after an eval stopped part way, `harness map` puts them back before the next |
 | `direct` | A question about a folder that fits one reading is written from all of it at once: `thinking`, `quick`, or `off`, the default (S450) |
-| `full-check` | The support check asks the chat model too; off by default (S451) |
+| `full-check` | The support check asks the chat model too; `off` is the quick check, by code and System One alone (S451) |
 | `lessons` | A review after each delivered run may write one lesson; off by default. A lesson with no step of the run behind it is refused, and one learned beside a document waits for the person ([Asking](Asking#learning)) |
 
 ## Making results better

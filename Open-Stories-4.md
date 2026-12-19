@@ -8,7 +8,7 @@ Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping an
 
 ## E30 Near the frontier
 
-Arc N1, straight to the answer ([Backlog](Backlog#first-near-the-frontier-e30)). The direct path (S450) is built, behind a switch left off until the scoreboard has judged it; so are the quick check by default (S451), the end put to a reply that runs on in blank space (S454) and the scoreboard (S452). Its first runs are read with the product owner before any default changes.
+Arc N1, straight to the answer ([Backlog](Backlog#first-near-the-frontier-e30)). The direct path (S450) is built, behind a switch left off until the scoreboard has judged it; so are the quick check, behind a switch too (S451), the end put to a reply that runs on in blank space (S454) and the scoreboard (S452). Its first runs are read with the product owner before any default changes.
 
 ### S453 · "Check sources": the full check asked for from an answer
 **MoSCoW-Should** · `assumption` · Needs: S451 · Proposed
@@ -16,6 +16,7 @@ Arc N1, straight to the answer ([Backlog](Backlog#first-near-the-frontier-e30)).
 As a person who must rely on an answer, I want to ask for the full check on it, so that I decide when the slower check is worth its wait.
 
 **Acceptance criteria**
+- [ ] A claim the quick check leaves open has a state of its own: not a failed check in the window's headline, in learning or in the eval.
 - [ ] An answer checked the quick way offers "Check sources"; the full check then runs on it, and its marks, corrections and words replace the quick check's.
 - [ ] A project or a kind of task can be set to check in full every time.
 - [ ] Failure states: no chat model for the checker role says so, and the quick check's result stands.
