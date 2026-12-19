@@ -84,6 +84,7 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0147 · By default code checks the citations and System One the facts** (S451; the product owner, 19 December 2026); the chat model's fact-by-fact check and its correction run only when asked for. Amends 0072, 0101 and 0142; amended by 0148.
 - **ADR 0148 · By default the chat model judges only a fact System One leaves open, and corrects nothing** (S456; the product owner, 19 December 2026). A claim whose check could not be finished is open: never stated, never a failed check. Amends 0147.
 - **ADR 0149 · Where a chat model is set up it writes every answer, from as little as answers it** (S457; the product owner, 19 December 2026). A plain fact or a stated cause the map answers is written by the chat model from the links System One judged to answer it and their quotes, nothing else; code writes it only with no chat model, or behind a lever left off. What each path sends the chat model is measured and kept small (S458). Amends 0125 and 0133 under 0145.
+- **ADR 0150 · System One's start judgement closes the writer's further look** (S458; 19 December 2026, for the product owner to confirm). Where System One judges at the start that the Wiki and the map answer, the writing is offered no look-ups to name: on the scoreboard, three asks a task, the writing call was 1,307 tokens smaller wherever it judged so, and the answers said no fewer key lines (21.3 of 30 against 19.7). A lever, `start-closes-look`. Amends 0089.
 
 ## The product, the app and documents
 
