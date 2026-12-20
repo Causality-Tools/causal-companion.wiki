@@ -4,7 +4,34 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ## E28 The inversion
 
-Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is built (S397, S440 to S449). No story of the inversion is open: arc I5's stories are written here once the product owner agrees them.
+Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is built (S397, S440 to S449). Arc I5, proven, is agreed (the product owner, 20 December 2026): S463 to S465.
+
+### S463 · Every F test on the shipping defaults
+**MoSCoW-Must** · Needs: S455 to S462 · Active
+
+As the product owner, I want the inversion's tests to run the product as people run it, so that a pass proves the shipped path and not one only tests take.
+
+**Acceptance criteria**
+- [ ] Each of F01 to F20 runs on the product's normal defaults; a test that needs another setting says which and why.
+- [ ] What fails on the defaults is fixed in the product, never by a setting only tests use.
+
+### S464 · The command and the window alike, live
+**MoSCoW-Must** · Needs: S463 · Active
+
+As a person asking in the window, I want the same path the command takes, so that an answer is written once and as quickly.
+
+**Acceptance criteria**
+- [ ] One live smoke on the approved hosts: the same question from the command and from the window takes the same decision-led path, with one writing call each (F15, F20).
+- [ ] The window's repeated writing calls are found and fixed; a map resumed beside an ask does not fail the project's file.
+
+### S465 · The directive's report, and the milestone
+**MoSCoW-Must** · Needs: S463, S464 · Active
+
+As the product owner, I want the report the directive asks for, so that I can see the inversion complete or what is not.
+
+**Acceptance criteria**
+- [ ] A matrix of implemented, tested and remaining; the commits; the call-site ledger; which paths still need the chat model, and why.
+- [ ] Deviations 3, 6 and 7 marked met, or reported incomplete with what is left; The inversion and System One first say where the milestone stands.
 
 ## E30 Near the frontier
 
