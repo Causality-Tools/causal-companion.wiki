@@ -9,16 +9,7 @@ Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping an
 
 ## E30 Near the frontier
 
-Arcs N1 to N3 are built ([Backlog](Backlog#first-near-the-frontier-e30)). Arc N4, lists without the wait, is agreed (the product owner, 20 December 2026), S466 to S468 built (S467 kept or dropped by the arc's measure): on a folder past one reading a cold list question waited 21 s for its first word, about 15 s of it System One scoring every document's summary, one call each.
-
-### S469 · The evidence packet alone
-**MoSCoW-Should** · `assumption` · Needs: S460 · Active
-
-As a person asking on the usual path, I want the writer sent only what answers, so that it writes sooner.
-
-**Acceptance criteria**
-- [ ] Where System One judged what was found enough, the writer is sent the evidence packet alone, not the run's material beside it.
-- [ ] The writing call is measurably smaller, and on three asks the nearness is not clearly lower.
+Arcs N1 to N3 are built ([Backlog](Backlog#first-near-the-frontier-e30)). Arc N4, lists without the wait, is agreed (the product owner, 20 December 2026), S466 to S469 built (S467 and S469 kept or dropped by the arc's measure): on a folder past one reading a cold list question waited 21 s for its first word, about 15 s of it System One scoring every document's summary, one call each.
 
 ### S453 · "Check sources": the full check asked for from an answer
 **MoSCoW-Should** · `assumption` · Needs: S456 · Proposed
