@@ -14,16 +14,16 @@ Arc F2, chosen quickly and cited right, is agreed (the product owner, 20 Decembe
 three stories built in one go and measured at its end.
 
 ### S482 · Cards chosen quickly: two rankings in turn
-**MoSCoW-Must** · `assumption` · Needs: S478 · Active
+**MoSCoW-Must** · `assumption` · Needs: S478 · Built (`b4d203d9`); owed: its measure, with the arc
 
 As a person asking a large folder, I want a cold answer's first word within 10 seconds without losing the document that
 says what was done, so that a question is quick and still right.
 
 **Acceptance criteria**
-- [ ] On the fast map, where more cards stand than are scored, the cards System One scores are taken in turn from
+- [x] On the fast map, where more cards stand than are scored, the cards System One scores are taken in turn from
   search's ranking and from code's ranking by the question's words in each document's best sentence, those the question
   names first; 40 at most (`assumption`: five rounds of eight), not 96.
-- [ ] A document search ranks past the cut, whose sentence shares the question's words, is scored (a path test).
+- [x] A document search ranks past the cut, whose sentence shares the question's words, is scored (a path test).
 - [ ] Measured with the arc: the ten scoreboard questions over the 71-document invented folder, three asks against
   `question-cards=off`: a cold first word under 10 s, key lines made not below arc F1's 18.7 of 30.
 
