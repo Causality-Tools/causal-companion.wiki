@@ -1,4 +1,4 @@
-Where a map's and a question's time goes, how the work on Causal Companion runs, and the rules that slow both, with what changes. Written on 20 December 2026, when the product owner stopped a map of a 71-document invented folder at half an hour as unusable and set the target: **a usable map in under 5 minutes, depth at question time** (ADR 0153). The arc that builds it is F1 "Fast prep" ([Backlog](Backlog#then-a-folder-useful-at-once-e29)), built on the code's `fast_prep` branch (S470 to S481) and not yet measured; a phase of refinement follows.
+Where a map's and a question's time goes, how the work on Causal Companion runs, and the rules that slow both, with what changes. Written on 20 December 2026, when the product owner stopped a map of a 71-document invented folder at half an hour as unusable and set the target: **a usable map in under 5 minutes, depth at question time** (ADR 0153). The arc that builds it is F1 "Fast prep" ([Backlog](Backlog#then-a-folder-useful-at-once-e29)), built on the code's `fast_prep` branch (S470 to S481); measured, the same folder maps in 82 s; refinement follows.
 
 ## A map today
 
@@ -17,8 +17,12 @@ flowchart TD
 
 | Step | 71 invented documents, 20 December | Kind of work |
 |---|---|---|
-| Files and passages, indexed by meaning | 29 min (should be about one: S472 gives it every core and optimised parsers, not yet measured) | Code, and the in-app embedding model on four processor threads |
+| Files and passages, indexed by meaning | 29 min; 37 s in the fast map (S472: every core, optimised parsers) | Code, and the in-app embedding model (four threads before S472, every core since) |
 | Choosing, reading, summarising, joining, Wiki | Stopped after 10 min; arc N3's map of the same folder took about 25 min in all | System One and the chat model, on every document |
+
+**The fast map, measured** (20 December, a fresh data folder, the same 71 documents): **82 s in all**. The files read
+in 4.4 s, indexed by meaning in 33 s, the cards in 0.4 s, System One's labels in 38 s (71 requests, eight at once),
+topics, graph and Wiki in under a second together. No chat call.
 
 ## A question today
 
@@ -36,7 +40,11 @@ flowchart TD
     WR --> CH[Checked against the sources]
 ```
 
-A list question on the same folder, cold, in arc N3: the first word at 21 s, done at 41 s on the chosen path, of which about 15 s was System One scoring 69 summaries; 82 s and 130 s on the usual path. Arc N4 cut the scoring; its measure was dropped for this arc.
+A list question on the same folder, cold, in arc N3: the first word at 21 s, done at 41 s on the chosen path, of which about 15 s was System One scoring 69 summaries; 82 s and 130 s on the usual path. Arc N4 cut the scoring to search's first 24 documents; its measure was dropped for this arc.
+On the fast map the same question was done at 40 s cold, but from one document: the one that says what was done
+ranked 38th in search, so it was never scored, and with every card scored, cards cleared System One's line far less
+often than summaries had. Three asks covered fewer of the reference's rows than arc N3's (4 of 8 against 6.3).
+Choosing from cards is proposed.
 
 ## Fast prep
 

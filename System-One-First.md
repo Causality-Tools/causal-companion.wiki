@@ -10,7 +10,10 @@ where the code falls short of it today, and says how the work will be judged. Th
 
 **The inversion is complete** (arcs I1 to I5, 20 December 2026). Every one of its tests, F01 to F20, passes on the
 product's shipping defaults (S463), and a live smoke on the model hosts took the same path from the `harness`
-command and the window, writing each answer once (S464). The seven deviations are corrected, below.
+command and the window, writing each answer once (S464). The seven deviations are corrected, below. On the code's
+`fast_prep` branch (arc F1) a map is the fast map: the tests that prove the readers' work at map time drive the parked
+deep map, and each has a fast version proving the same work done in depth at question time, the chat model refusing
+every call (F02 to F07, and F13's six).
 
 - **A map**: code and System One find the things, the causes, and who, when and where; the chat model reads only what
   they leave over, and writes the summaries ([Reading a folder](Reading-a-Folder)).

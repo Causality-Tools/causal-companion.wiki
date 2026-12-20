@@ -2,7 +2,7 @@ How Causal Companion reads a project's folders into a [causal graph](Causal-Grap
 
 ## In short
 
-- **A map does only what is quick, and depth comes at question time** (ADR 0153, arc F1, on the code's `fast_prep` branch): it reads the files, indexes the passages, makes a card for each document and writes the graph and the Wiki from the cards ([below](#the-fast-map)). The deep map, every document read in depth, is parked behind the `deep-map` lever; the steps below are its. A map shows its progress and can be stopped.
+- **A map does only what is quick, and depth comes at question time** (ADR 0153, arc F1, on the code's `fast_prep` branch): the files read and indexed, a card for each document, the graph and the Wiki from the cards ([below](#the-fast-map)). The deep map, every document read in depth, is parked behind the `deep-map` lever; the steps below are its. A map shows its progress and can be stopped.
 - **Each step goes to the lowest tier that can do it** (ADR 0125). Code parses, chunks, finds candidate things, plans, checks and writes. System One makes the bounded decisions: the skim, document types, what each candidate is, focus, Locate and joining. The chat model does the open-ended work: reading what code and System One leave over, summaries, category proposals, chapter digests and Wiki overviews.
 - **Where System One is set up but does not answer, nothing goes to the chat model in its place.**
 - **A map never changes a source file.** What it learns goes into the project's own file and the Wiki's folder.
@@ -11,13 +11,13 @@ How Causal Companion reads a project's folders into a [causal graph](Causal-Grap
 
 ## The fast map
 
-The default since arc F1 (ADR 0153; built, not yet measured). After the files are read, cut into passages and
+The default since arc F1 (ADR 0153): a 71-document invented folder in 82 s. After the files are read, cut into passages and
 embedded (steps 1 to 3 below), the map:
 
 1. **Cards** (S473): a card for each document, by code, with no model: its kind and title, headings, an email's
    sender, recipients and subject, the dates, names, amounts and files it names, its key phrases and its key
    sentences, quoted. Made again only when a document of the folder changes.
-2. **Labels, beside the topics** (S474, S475): System One says, eight cards at once, whether each holds
+2. **Labels, beside the topics** (S474, S475): System One says, eight cards at once and again for another build of it, whether each holds
    decisions, actions, dates, causes and problems, and what each name on it is; meanwhile code groups the
    documents into topics by meaning and finds those near each other, and an email the one it replies to.
 3. **The graph** (S476): each person, organisation and place System One typed, and each date and amount, with its
@@ -25,7 +25,9 @@ embedded (steps 1 to 3 below), the map:
 4. **The living Wiki** (S477): pages written by code from the cards ([Project Wiki](Project-Wiki)).
 
 The report gives each step's time; with no System One the cards stand unlabelled, said. A question's
-documents are read in depth by System One beside its answer, never delaying it, and marked only once read through (S479);
+documents are read in depth by System One beside its answer, never delaying it: things, causes, who, then a skim of
+those documents and what each pair is (an order in time is no cause); marked once read through, under the decision
+model's build and the ontology (S479);
 what is found joins the graph and the Wiki's pages (S480); with nothing asked, `harness deepen` reads the most
 linked documents in depth, a batch at a time, any question stopping it (S481).
 
@@ -109,9 +111,9 @@ System One reads every passage once and keeps a **skim card** for it (ADR 0126).
 - **By default the skim puts low parts off** (the reader `defer`). A part the skim scores low throughout gets no things, focus or reading in that map. It stays indexed by words and meaning, so a question still finds it, and is kept for a later map. Floors are kept: each document's opening and closing, each top-level section's start, a 1-in-20 sample of the low parts, a tenth of each reading for what was put off. `harness map --reader order` looks at every part, the low ones last. `assumption`: the lines a card is read at.
 - **The cards also choose** which passages the focus step looks at and which go to the categories' request.
 - **A card is kept** under the model, the questions and the form of what it was asked about, never the extraction prompt or the lines. A new line re-reads the kept cards and asks nothing (S396).
-- **No System One set up**: nothing is skimmed and the folder is read in its own order. **System One set up but not answering**: what it has not skimmed is put off, said, and read at a later map. Nothing goes to the chat model in its place.
+- **No System One set up**: nothing is skimmed and the folder is read in its own order. **System One set up but not answering**: what it has not skimmed is put off, said, and read at a later map, never by the chat model.
 
-**Where the reading stands** is one statement wherever it shows (`harness project reading`, the end of a map, under every answer), each count with its unit: documents read, in part and unreadable; passages indexed, embedded, skimmed and read closely; and those not read, once each as put off (with why), failed or waiting. A passage is read closely once System One has looked at it for things and causes, or the chat model has read its part. `assumption`: a passage another build of the decision model read still counts as read.
+**Where the reading stands** is one statement (`harness project reading`, a map's end, under every answer), each count with its unit: documents read, in part and unreadable; passages indexed, embedded, skimmed and read closely; and those not read, once each as put off (with why), failed or waiting. A passage is read closely once System One has looked at it for things and causes, or the chat model has read its part. `assumption`: a passage another build of the decision model read still counts as read.
 
 ## Document types
 
@@ -209,19 +211,19 @@ A map does no work twice that it can keep.
 - Each step remembers the key of its last call about each passage, pair or page, as hashes, so a call that misses the cache says why (S394).
 - **The model's build is its name, its digest and its precision** (S397). Each project keeps the builds of the decision model it has met. Another digest, or the same digest at another precision, has every decision step look again; what the folder held stays in the map until the new build has looked. A part a host does not give is not a change, and is filled in once learned. A folder mapped before builds were kept stands on the first build met (`assumption`), so it is not asked again.
 - **A step that looks again sends its request, and the response cache answers it where the request is the one sent before.** So another ontology has the steps look again, and only those whose questions changed reach the host; the first build back again is answered from what was saved.
-- **A host found to serve Locate asks nothing again** (`assumption`): the evidence of passages already read is not placed again. Nor does a display setting.
-- **A request that got no answer is never kept as one**: its passage waits, counted as waiting, and is asked about again.
+- **Neither Locate newly served nor a display setting asks anything again** (`assumption`): evidence already placed stays.
+- **A request that got no answer is never kept as one**: its passage waits, counted so, and is asked again.
 
 ## Stop
 
-- **Stop ends a map at the next safe point.** A chat call checks it while it waits; System One's requests check it too, a Locate request among them (S443): one still waiting on its host is never sent, and the passage it was for waits for the next map.
+- **Stop ends a map at the next safe point.** A chat call checks it while it waits; System One's requests too, Locate's among them (S443): one still waiting on its host is never sent, its passage waiting for the next map.
 - **What was stored is kept.** A document read stays read; a part not reached stays owed and is read at the next map.
-- **The Wiki is still written.** A stopped map writes the pages it can with their facts, each page whose overview waits saying the map was stopped first, and ends saying how many of the planned pages are written.
+- **The Wiki is still written**: the pages it can, with their facts, a page whose overview waits saying the map was stopped, and how many of those planned are written.
 
 ## Budgets and caps
 
 - **The month's budget** (ADR 0113) holds the extraction a map the app starts on its own may spend: 2,000,000 tokens a month for each project until the person sets another figure in Settings (`assumption`); 0 reads nothing unasked. Parsing, embedding and the skim are outside it, and a map the person starts counts against nothing. Once it is reached, the document being read is finished and the rest wait, listed with "Map them now".
-- **Caps on each step** (`assumption`s): causes are read from 200,000 characters a map, and who, when and where from 400,000; focus looks at 24 passages a map; joining judges 200 pairs a map, and so does the step across projects; the categories' request takes 12 passages, admits 6 new categories a map and 24 in all; the Wiki writes at most 20 pages for things. What a cap leaves waits for the next map, and the map says so.
+- **Caps on each step** (`assumption`s): causes are read from 200,000 characters a map, and who, when and where from 400,000; focus looks at 24 passages a map; joining judges 200 pairs a map, and so does the step across projects; the categories' request takes 12 passages, admits 6 new categories a map and 24 in all; the Wiki writes at most 20 pages for things. What a cap leaves waits for the next map, said.
 - **Call limits**: a chat call is given up after 30 minutes, a System One request after 60 seconds. A call given up is listed, and the map goes on.
 
 ## Failures
