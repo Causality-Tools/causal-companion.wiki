@@ -25,7 +25,7 @@ embedded (steps 1 to 3 below), the map:
 4. **The living Wiki** (S477): pages written by code from the cards ([Project Wiki](Project-Wiki)).
 
 The report gives each step's time; with no System One the cards stand unlabelled, said. A question's
-documents are then read in depth by System One while its answer is written, and stop when it is done (S479);
+documents are read in depth by System One beside its answer, never delaying it, and marked only once read through (S479);
 what is found joins the graph and the Wiki's pages (S480); with nothing asked, `harness deepen` reads the most
 linked documents in depth, a batch at a time, any question stopping it (S481).
 

@@ -57,9 +57,9 @@ flowchart TD
         Q2[Question] --> K2[System One: what kind, is a file wanted]
         K2 --> FW[Where to look: search, plus the names and dates in the question through the graph]
         FW --> CH2[System One chooses from the cards]
-        CH2 --> DR[Depth on the chosen only: causes, facts, summaries, read in parallel]
-        DR --> WR2[The chat model writes]
-        WR2 --> WB[Written back: what was read and found joins the graph and the living Wiki]
+        CH2 --> WR2[The chat model writes, from the chosen documents read whole]
+        CH2 --> DR[Beside it: System One reads the chosen in depth, facts, causes, who and when; dropped once the answer is done]
+        DR --> WB[Kept: what depth found joins the graph and the living Wiki]
     end
     Map --> Ask
     WB -. the next question starts from it .-> FW
