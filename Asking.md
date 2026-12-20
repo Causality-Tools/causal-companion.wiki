@@ -143,7 +143,7 @@ A closed set, bound to the project when the run starts. Arguments are checked by
 | `search_extensions`, `inspect`, `call` | Find and call an add-on's tools and skills ([Extending](Extending)) | By the add-on tool's class |
 | `run_command` | Run a command in the sandbox | Only from the `harness` command, when asked for; parked with coding (ADR 0102) |
 
-The window offers the file tools to every kind; where System One reads that no file was asked for, the changing ones are withdrawn before the run (S464). A Private project is never offered the web tools. See [Privacy and Security](Privacy-and-Security) for approval classes.
+The window offers the file tools to every kind; where System One reads that no file was asked for, the changing ones are withdrawn before the run (ADR 0152). A Private project is never offered the web tools. See [Privacy and Security](Privacy-and-Security) for approval classes.
 
 ## Looking up and writing
 

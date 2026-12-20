@@ -1,11 +1,11 @@
-The architecture decisions in force, by area and number, then those still open. An ADR records one decision that is hard to reverse or not obvious; code and commits cite its number.
+The architecture decisions in force, by area and number, then those still open. An ADR records one decision hard to reverse or not obvious; commits cite it.
 
 ## How to read this
 
-- **ADR 0043 onward set the current direction.** ADR 0100 to 0109 set what the product is and ADR 0144 its aim; ADR 0125 sets how it works: code first, then System One, then the chat model, made binding as an inversion by the directive of 14 December 2026.
-- **ADR 0001 to 0042 come from the earlier design.** Those still true are listed; where one names a detail of it (Node, a hosted provider), the later ADR wins.
+- **ADR 0043 onward set the current direction.** ADR 0100 to 0109 set what the product is and ADR 0144 its aim; ADR 0125 sets how it works: code first, then System One, then the chat model, made binding by the directive of 14 December 2026.
+- **ADR 0001 to 0042 come from the earlier design.** Those still true are listed; where one names a detail of it, the later wins.
 - **Superseded ADRs are left out.** An ADR's line says what it supersedes or amends; where two disagree, the later wins.
-- **Every ADR is open to review.** A change lands as a new ADR; the old one is never edited to say something new.
+- **Every ADR is open to review.** A change lands as a new ADR, never an edit.
 
 ## Models and System One
 
@@ -25,7 +25,7 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0129 · Decider v1.3 is served on the chat model's hosts**, with first claim on them. The app sets decision and chat roles independently and never changes what a host serves; a decision service that stops answering pauses the step, never replaced unseen by the chat model. Amends 0125.
 - **ADR 0130 · System One first's last arc makes the results better from where they stand**: measured on made-up folders with the models served, a change kept when the same folders read better, nothing older compared. Amends 0125.
 - **ADR 0131 · A saved reply is found by the request and the model alone**: the request as sent, the model with its digest and quantisation, the kind of call and the cache's version. Amends 0081.
-- **The System One first directive, v2.3 (14 December 2026) · An inversion, not an addition.** Code executes, System One directs, the causal graph remembers, the chat model invents only where needed ([its rules](System-One-First#the-rules-the-work-follows)). Judged by path tests F01 to F20. Amends 0125 and 0126; where an earlier wording disagrees, it wins ([The inversion](The-Inversion)).
+- **The System One first directive, v2.3 (14 December 2026) · An inversion, not an addition.** Code executes, System One directs, the causal graph remembers, the chat model invents only where needed ([its rules](System-One-First#the-rules-the-work-follows)). Judged by path tests F01 to F20. Amends 0125 and 0126 and wins over earlier wording ([The inversion](The-Inversion)).
 - **ADR 0145 · The inversion's rule yields to the aim** (the product owner, 19 December 2026): the chat model may do what code or System One could wherever a measure shows a better or quicker result; first, a folder that fits one reading is written from at once (S450). Amends 0125 and the directive v2.3.
 - **ADR 0146 · Nearness to the frontier is measured against a frontier model's answers**, made once, outside the app, on invented tasks (the product owner, 19 December 2026); the app never calls one. Amends 0130; extends 0120.
 - **ADR 0135 · An unsure route asks System One again before the planner** (the product owner, 15 December 2026): a narrower choice between the kind given and its own leading kind; only if still unsure does the planner choose, with that reason.
@@ -86,6 +86,7 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0149 · Where a chat model is set up it writes every answer, from as little as answers it** (S457; the product owner, 19 December 2026): a plain fact or stated cause the map answers is written from the links System One judged to answer it and their quotes; code writes it only with no chat model or behind a lever. Amends 0125 and 0133 under 0145.
 - **ADR 0150 · System One's start judgement closes the writer's further look** (S458; the product owner, 19 December 2026): where it judges at the start that the Wiki and the map answer, the writing is offered no look-ups: a smaller call, the answers no worse on the scoreboard. A lever, `start-closes-look`. Amends 0089.
 - **ADR 0151 · The writer thinks only where it pays** (S459; the product owner, 19 December 2026): not at all where System One judged what was found enough, at the start or the gate; at low effort elsewhere. A lever, `write-think`.
+- **ADR 0152 · No tool that changes a file where none was asked for** (S464; the product owner, 20 December 2026): where System One is sure a task asks for no file, such tools are withdrawn.
 
 ## The product, the app and documents
 
@@ -113,7 +114,7 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0097 · Scans are not read** until a reader of our own renders their pages; "Read with a model" stays specified. Supersedes 0092; amended by 0098.
 - **ADR 0098 · The OCR code is kept behind the cargo feature `ocr`, left off**: the default build reads no scans. Amends 0097.
 - **ADR 0100 · The product is a sovereign local office harness**: documents, spreadsheets, presentations, PDFs, folders and web research on local models, made stronger by the graph and the Wiki; tenders its first example; not for coding. Amends 0046; amended by 0144.
-- **ADR 0102 · Coding is parked behind a feature left off**: the command tool, a change's proof, repositories and coding tasks; the file tools and the sandbox stay. The move behind `coding` is S213, not yet built. Amends 0046.
+- **ADR 0102 · Coding is parked behind a feature left off**: the command tool, a change's proof, repositories and coding tasks; the file tools and the sandbox stay. Amends 0046.
 - **ADR 0103 · The centre opens any file in the Working Folder, one at a time**: Word in the editor, other kinds previewed. The Companion works on the open file, its Word changes tracked by default, one backup at its first change. Amends 0084 and 0085; amended by 0108.
 - **ADR 0104 · Office files are made and changed by native typed tools in Rust** (Word, workbooks, decks, PDFs). A skill is written know-how, its scripts never run; skills ship in the box. Amends 0034 and 0079.
 - **ADR 0107 · Angles and the code-carrying module tiers are parked**; skills and add-on servers lead; data-only modules and document types stay. Amends 0002, 0004 and 0041.
@@ -122,7 +123,7 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0115 · The graph opens in 3D and is seen growing**, on a stage that follows the theme, as a map stores each thing and link from an ordered record the core keeps. Amends 0051; amended by 0117.
 - **ADR 0116 · A first map takes over the window** with the build view; a map names what it is doing; the Wiki is written page by page, each finished page revealed at reading pace. Amends 0084 and 0111.
 - **ADR 0118 · The Word editor's source lives in the app's repository**, with its history, not as a submodule. Amends 0087.
-- **ADR 0144 · The aim is near frontier levels of intelligence and speed with sovereign AI** (the product owner, 19 December 2026). Intelligence and speed on the person's own hardware come first; System One first, the graph, the Wiki and source-checking are means to it. Source-checking may be relaxed a little for it, each change by a later ADR. Amends 0100 and 0101.
+- **ADR 0144 · The aim is near frontier levels of intelligence and speed with sovereign AI** (the product owner, 19 December 2026). On the person's own hardware they come first; System One first, the graph, the Wiki and source-checking are means to it. Source-checking may be relaxed a little for it, each change by a later ADR. Amends 0100 and 0101.
 
 ## Privacy, safety and security
 
