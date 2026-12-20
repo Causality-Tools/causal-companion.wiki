@@ -28,16 +28,16 @@ says what was done, so that a question is quick and still right.
   `question-cards=off`: a cold first word under 10 s, key lines made not below arc F1's 18.7 of 30.
 
 ### S483 · A claim cited to the passage that states it
-**MoSCoW-Must** · Needs: S456 · Active
+**MoSCoW-Must** · Needs: S456 · Built (`c3d6bfa6`); owed: its measure, with the arc
 
 As a person relying on a checked answer, I want a true claim cited to the passage that states it, so that a fact from a
 second document is not marked unsupported for citing the first.
 
 **Acceptance criteria**
-- [ ] Where the check finds a claim's fact not stated by the passages it cites, it looks in the other passages the run
+- [x] Where the check finds a claim's fact not stated by the passages it cites, it looks in the other passages the run
   was shown, as the check does, and cites the one that states it; the claim is then stated, with both sources.
-- [ ] Nothing the run was not shown is cited; a fact no shown passage states is marked as now.
-- [ ] A path test: an action from minutes and its doing from a log, cited only to the minutes, ends cited to both and
+- [x] Nothing the run was not shown is cited; a fact no shown passage states is marked as now.
+- [x] A path test: an action from minutes and its doing from a log, cited only to the minutes, ends cited to both and
   stated, the chat model refusing every call.
 
 ### S484 · The command says what the fast map has read
