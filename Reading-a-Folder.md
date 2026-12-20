@@ -2,14 +2,34 @@ How Causal Companion reads a project's folders into a [causal graph](Causal-Grap
 
 ## In short
 
-- **A map runs end to end on its own** (ADR 0063): find and parse the files, cut them into passages, embed them, skim them, read them, summarise them, link and join what they say, and write the Wiki. It shows its progress and can be stopped.
+- **A map does only what is quick, and depth comes at question time** (ADR 0153, arc F1, on the code's `fast_prep` branch): it reads the files, indexes the passages, makes a card for each document and writes the graph and the Wiki from the cards ([below](#the-fast-map)). The deep map, every document read in depth, is parked behind the `deep-map` lever; the steps below are its. A map shows its progress and can be stopped.
 - **Each step goes to the lowest tier that can do it** (ADR 0125). Code parses, chunks, finds candidate things, plans, checks and writes. System One makes the bounded decisions: the skim, document types, what each candidate is, focus, Locate and joining. The chat model does the open-ended work: reading what code and System One leave over, summaries, category proposals, chapter digests and Wiki overviews.
 - **Where System One is set up but does not answer, nothing goes to the chat model in its place.**
 - **A map never changes a source file.** What it learns goes into the project's own file and the Wiki's folder.
 - **A later map reads only what changed**, and a call asked before is answered from the response cache (ADR 0131).
 - **Nothing is set aside for good** (ADR 0126). What a cap or Stop leaves is kept and taken up by the next map.
 
-## The steps of a map
+## The fast map
+
+The default since arc F1 (ADR 0153; built, not yet measured). After the files are read, cut into passages and
+embedded (steps 1 to 3 below), the map:
+
+1. **Cards** (S473): a card for each document, by code, with no model: its kind and title, headings, an email's
+   sender, recipients and subject, the dates, names, amounts and files it names, its key phrases and its key
+   sentences, quoted. Made again only when a document of the folder changes.
+2. **Labels, beside the topics** (S474, S475): System One says, eight cards at once, whether each holds
+   decisions, actions, dates, causes and problems, and what each name on it is; meanwhile code groups the
+   documents into topics by meaning and finds those near each other, and an email the one it replies to.
+3. **The graph** (S476): each person, organisation and place System One typed, and each date and amount, with its
+   place in the document as evidence, under the card's own part.
+4. **The living Wiki** (S477): pages written by code from the cards ([Project Wiki](Project-Wiki)).
+
+The report gives each step's time; with no System One the cards stand unlabelled, said. A question's
+documents are then read in depth by System One while its answer is written, and stop when it is done (S479);
+what is found joins the graph and the Wiki's pages (S480); with nothing asked, `harness deepen` reads the most
+linked documents in depth, a batch at a time, any question stopping it (S481).
+
+## The steps of the deep map
 
 Each step waits for the one before, but two (S426): in a map the person starts, steps 10 and 11, which are the chat model's, run beside step 13, which is System One's. Steps 4, 6, 7 and 13 ask System One about up to eight passages side by side (`assumption`), and what they find is written in the passages' order. A Stop gives up the requests still out; none that was answered is asked again. The window's progress line and `harness map` name the step being worked.
 
@@ -40,7 +60,7 @@ Some maps run fewer steps:
 - **Neither a chat model nor System One set up**: the map ends after step 3, before the skim.
 - **System One with no chat model**: the map runs; what is left over for reading, the summaries, the categories and the Wiki's prose wait for a chat model, said.
 - **A chat model with no System One**: nothing is skimmed and the chat model reads every part, as step 9 describes.
-- **A map the app starts on its own**, when a mapped project is opened, reads new and changed files (steps 1 to 10, things and causes among them), classifies their links (step 13) and writes the pages. It summarises no folder and skips categories, joining and the step across projects, and its chat reading is held to the month's budget ([below](#budgets-and-caps)). Where parts are put off or wait, it takes up a share of them, so they move on with each opening until none is left; with nothing new and nothing put off or waiting, it asks no model and shows nothing.
+- **A map the app starts on its own**, when a mapped project is opened, reads new and changed files (steps 1 to 10 and 13) and writes the pages, its chat reading held to the month's budget ([below](#budgets-and-caps)); it takes up a share of what is put off or waiting, and with nothing new asks no model.
 - **System One first switched off**: the chat model reads every part, and things, causes, categories, focus and joining are skipped.
 
 ## Finding and parsing files
@@ -77,7 +97,7 @@ Some maps run fewer steps:
 
 ## Embedding
 
-- **Each passage is embedded** in the app's model worker: a sandboxed process with no network. The model is Qwen3-Embedding-0.6B, run on the CPU, downloaded once with the person's yes ([Models and hosts](Models-and-Hosts)).
+- **Each passage is embedded** in the app's model worker: a sandboxed process with no network. The model is Qwen3-Embedding-0.6B, run on every core of the CPU (S472), downloaded once with the person's yes ([Models and hosts](Models-and-Hosts)).
 - **Vectors are kept by the passage's text and the model**, so a folder mapped twice is not embedded twice.
 - **With no embedding model downloaded** the step is skipped, and search works by words alone.
 
@@ -85,13 +105,13 @@ Some maps run fewer steps:
 
 System One reads every passage once and keeps a **skim card** for it (ADR 0126).
 
-- **One request a passage**, holding a bundle of yes-or-no and level questions, each answerable from the passage alone: is it worth the graph; does it state an event or a cause; how important is it (four levels); is it on its document's subject; does it need its neighbours; does it describe a kind of relationship no link type names; does it need a slow, careful reading; and, for each link type, does it record such a relationship. On a later map, where the graph already holds facts the passage names, three more: is it new, might it contradict, does it close a gap.
-- **By default the skim puts low parts off** (the reader `defer`). A part the skim scores low throughout gets no things, focus or reading in that map. It stays indexed by words and meaning, so a question still finds it, and is kept for a later map. Floors are kept: each document's opening and closing, the start of each top-level section, a fixed 1-in-20 sample of the low parts, and a tenth of each reading for what was put off before. `harness map --reader order` looks at every part, the low ones last. `assumption`: the lines a card is read at.
+- **One request a passage**, a bundle of yes-or-no and level questions answerable from the passage alone: is it worth the graph, does it state an event or a cause, how important is it, is it on its document's subject, does it need its neighbours or a careful reading, and does it record each link type. On a later map, where the graph holds facts it names: is it new, might it contradict, does it close a gap.
+- **By default the skim puts low parts off** (the reader `defer`). A part the skim scores low throughout gets no things, focus or reading in that map. It stays indexed by words and meaning, so a question still finds it, and is kept for a later map. Floors are kept: each document's opening and closing, each top-level section's start, a 1-in-20 sample of the low parts, a tenth of each reading for what was put off. `harness map --reader order` looks at every part, the low ones last. `assumption`: the lines a card is read at.
 - **The cards also choose** which passages the focus step looks at and which go to the categories' request.
 - **A card is kept** under the model, the questions and the form of what it was asked about, never the extraction prompt or the lines. A new line re-reads the kept cards and asks nothing (S396).
 - **No System One set up**: nothing is skimmed and the folder is read in its own order. **System One set up but not answering**: what it has not skimmed is put off, said, and read at a later map. Nothing goes to the chat model in its place.
 
-**Where the reading stands** is one statement, made by the same code wherever it shows: `harness project reading <project>`, the end of a map that read the folder (in the window, one that ran to its end), and under every answer. Every count has its unit: documents read, read only in part, and not readable; passages indexed, embedded by the meaning model, skimmed and read closely; and those not read, each counted once as put off (with why), failed at every try, or waiting. A passage is read closely once the decision model has looked at it for things and read it for causes, or the chat model has read its part; one not read is never counted as read, and the count agrees with the map's own report. With no meaning model, 0 are embedded and search is by words alone; with no System One, none is skimmed; both are said. `assumption`: a passage a different build of the decision model read still counts as read, as what it found still stands, while the map's own report counts under the build it ran with.
+**Where the reading stands** is one statement wherever it shows (`harness project reading`, the end of a map, under every answer), each count with its unit: documents read, in part and unreadable; passages indexed, embedded, skimmed and read closely; and those not read, once each as put off (with why), failed or waiting. A passage is read closely once System One has looked at it for things and causes, or the chat model has read its part. `assumption`: a passage another build of the decision model read still counts as read.
 
 ## Document types
 
@@ -221,8 +241,8 @@ Each failure is named to the person, never silent (ADR 0042).
 
 ## Built, not built and parked
 
-- **Built**: every step above, from the window and from `harness map`.
-- **Not built**: a type's summary instructions used by the map; candidates from the graph's aliases; CSV.
+- **Built**: every step above, from the window and `harness map`; the fast map and question-time depth on `fast_prep`, not yet the window's idle depth (S481).
+- **Not built**: a type's summary instructions in the map; candidates from aliases; CSV.
 - **Parked**: scans (the `ocr` feature); source code and repositories as projects (ADR 0102).
 
 Next: [Causal graph](Causal-Graph) for what a map writes, [Project Wiki](Project-Wiki) for the pages it leaves, [Asking](Asking) for how a question reads the result.

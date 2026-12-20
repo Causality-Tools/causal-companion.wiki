@@ -1,4 +1,4 @@
-Where a map's and a question's time goes, how the work on Causal Companion runs, and the rules that slow both, with what changes. Written on 20 December 2026, when the product owner stopped a map of a 71-document invented folder at half an hour as unusable and set the target: **a usable map in under 5 minutes, depth at question time** (ADR 0153). The arc that builds it is F1 "Fast prep" ([Backlog](Backlog#then-a-folder-useful-at-once-e29)), on the code's `fast_prep` branch; nothing is measured until it is all built, then a phase of refinement.
+Where a map's and a question's time goes, how the work on Causal Companion runs, and the rules that slow both, with what changes. Written on 20 December 2026, when the product owner stopped a map of a 71-document invented folder at half an hour as unusable and set the target: **a usable map in under 5 minutes, depth at question time** (ADR 0153). The arc that builds it is F1 "Fast prep" ([Backlog](Backlog#then-a-folder-useful-at-once-e29)), built on the code's `fast_prep` branch (S470 to S481) and not yet measured; a phase of refinement follows.
 
 ## A map today
 
@@ -17,7 +17,7 @@ flowchart TD
 
 | Step | 71 invented documents, 20 December | Kind of work |
 |---|---|---|
-| Files and passages, indexed by meaning | 29 min (should be about one: the cause is found in arc F1, S472) | Code, and the in-app embedding model on four processor threads |
+| Files and passages, indexed by meaning | 29 min (should be about one: S472 gives it every core and optimised parsers, not yet measured) | Code, and the in-app embedding model on four processor threads |
 | Choosing, reading, summarising, joining, Wiki | Stopped after 10 min; arc N3's map of the same folder took about 25 min in all | System One and the chat model, on every document |
 
 ## A question today
@@ -66,7 +66,7 @@ flowchart TD
     Idle[When nobody asks: the most linked documents read in depth, stopped by any question] -.-> G
 ```
 
-What leaves the map is switched off behind one setting, never deleted: the readers of every document, the chat model's summaries, joining, chapters and the written Wiki. The same readers run at question time on the documents chosen, and in the background when the app is idle.
+What leaves the map is switched off behind one setting, never deleted: the readers of every document, the chat model's summaries, joining, chapters and the written Wiki. The same readers run at question time on the documents chosen, and when nothing is asked: `harness deepen` does it now, the window not yet (S481).
 
 ## How we work
 

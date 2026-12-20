@@ -216,6 +216,7 @@ Each can be switched for arm B. A lever's default follows its measurement, and e
 | `list-by-item` | A question after several things and the state of each is written item by item, each with its state and source. `on`, the default (S462) |
 | `short-scores` | System One scores each document for a question past one reading from its summary's first 600 characters, not the whole summary. `on`, the default (S467, `assumption`) |
 | `packet-alone` | Where System One judged what was found enough, the writer is sent the evidence packet alone, not the run's material beside it. `on`, the default (S469, `assumption`) |
+| `deep-map` | The project is mapped in depth, every document read by System One and the chat model, as before arc F1; `off`, the default, the fast map of cards, labels, topics, graph and Wiki (ADR 0153). An arm kept before arc F1 reads `on` |
 | `lessons` | A review after each delivered run may write one lesson; off by default. A lesson with no step of the run behind it is refused, and one learned beside a document waits for the person ([Asking](Asking#learning)) |
 
 ## Making results better

@@ -29,7 +29,15 @@ Each project has a Wiki: a folder of Markdown pages that say what the project ho
 
 ## What a map writes
 
-Facts on a page come from the graph's rows, never from a model's reply. Where a page has an overview, the chat model writes it from the page's facts.
+**The fast map** (ADR 0153, arc F1, the default on the code's `fast_prep` branch) writes the living Wiki by code
+alone, every line a document's own words or a link to it: `overview.md`, the folder at a glance, its topics, people
+and organisations, and where System One says the decisions, actions and problems are; `themes/<topic>.md`, the
+documents of a topic grouped by meaning; `entities/<name>.md`, each person or organisation named in two
+documents or on an email's headers; `timeline.md`, every dated sentence in date order; and
+`documents/<id>/card.md`, each document's card. What a question's reading in depth finds is written back to the
+card, the people and the topics it names, and the overview (S480).
+
+**The deep map**, parked behind the `deep-map` lever, writes the pages below. Facts on a page come from the graph's rows, never from a model's reply. Where a page has an overview, the chat model writes it from the page's facts.
 
 | Path | Page | Holds |
 |---|---|---|
