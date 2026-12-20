@@ -237,9 +237,10 @@ the words naming what was refused.
 
 ## When the milestone is met
 
-**Met, 20 December 2026** (S465). The tip was pinned; the live smoke ran on the model hosts from the command and the
-window; the report, kept with the product owner, gives the matrix of implemented, tested and remaining, the commits,
-the [Call-site ledger](Call-Site-Ledger) and the paths that still need the chat model. Two findings of the smoke were
+**Met, 20 December 2026** (S465). The live smoke ran on the model hosts from the command and the window; the report,
+kept with the product owner, gives the matrix of implemented, tested and remaining, the final commits, the files and
+symbols changed, the [Call-site ledger](Call-Site-Ledger), the trace assertions, the paths that still need the chat
+model, and the limits left. Two findings of the smoke were
 fixed in it (S464): the window offered a writer that writes once the tools that change files, so it wrote twice; and a
 map beside an ask could lock the project's file. What is left is the final step, the benchmark and calibration.
 

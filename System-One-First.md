@@ -98,8 +98,9 @@ The review named seven deviations, all now corrected. Their numbers are kept, si
 - **5. New categories came after generative reading** (arc I2). They are proposed before focus, and used in the same map
   ([Categories](Causal-Graph#categories-that-grow-with-the-folder)).
 - **3. An ordinary question needed the chat model** (arcs I3, I5). A run starts with no chat model; a fact or a "why"
-  the map states is answered from it, and prose it cannot write is the passages found, quoted (F08).
-- **6. Verification leaned on the chat model** (arc I4, S456). Code and System One check each fact; the chat model judges
+  the map states is answered from it, and prose it cannot write is the passages found, quoted (F08). The planner plans only where System One hands a task
+  up, as the [Call-site ledger](Call-Site-Ledger) says.
+- **6. Verification leaned on the chat model** (S435, S441; the default since S456, ADR 0148). Code and System One check each fact; the chat model judges
   only what they leave open (F18).
 - **7. Narrow, fixed candidates** (arc I4, S448). The first offer joins what search finds to what the question names;
   the rest stay visible, offered a round at a time (F09).
