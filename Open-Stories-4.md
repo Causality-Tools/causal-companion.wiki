@@ -41,16 +41,28 @@ second document is not marked unsupported for citing the first.
   stated, the chat model refusing every call.
 
 ### S484 · The command says what the fast map has read
-**MoSCoW-Should** · Needs: S471, S479 · Active
+**MoSCoW-Should** · Needs: S471, S479 · Built (`2acff18b`)
 
 As a person mapping from the command line, I want its help and its reading statement to say what the fast map and depth
 have done, so that I am not told every passage waits to be read.
 
 **Acceptance criteria**
-- [ ] `harness map --help` says what the fast map does and that depth comes with a question; the deep map is named as
+- [x] `harness map --help` says what the fast map does and that depth comes with a question; the deep map is named as
   the `deep-map` lever's.
-- [ ] On a fast-mapped project, where the reading is stated (an ask's end, `harness project reading`), it says how many
+- [x] On a fast-mapped project, where the reading is stated (an ask's end, `harness project reading`), it says how many
   documents are carded and how many read in depth, the rest waiting for a question.
+
+### S485 · The deep map as an option
+**MoSCoW-Could** · `assumption` · Needs: S471 · Proposed
+
+As a person who wants a folder read through before asking, I want to choose the deep map, so that every document is
+read for its things and causes before the first question, knowing how long that takes. Not for now (the product owner,
+20 December 2026): the deep map stays parked behind the `deep-map` lever until this is taken up.
+
+**Acceptance criteria**
+- [ ] The deep map is one choice beside the map, off by default; the fast map stays the map a person gets (ADR 0153).
+- [ ] Before it starts, the choice says how long the folder's deep map is likely to take.
+- [ ] Measured against the fast map on the scoreboard's questions before it is offered.
 
 ## E30 Near the frontier
 
