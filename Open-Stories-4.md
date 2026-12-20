@@ -9,7 +9,7 @@ Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping an
 
 ## E30 Near the frontier
 
-Arcs N1 to N3 are built ([Backlog](Backlog#first-near-the-frontier-e30)). Arc N4, lists without the wait, is agreed (the product owner, 20 December 2026), S466 built: on a folder past one reading a cold list question waited 21 s for its first word, about 15 s of it System One scoring every document's summary, one call each.
+Arcs N1 to N3 are built ([Backlog](Backlog#first-near-the-frontier-e30)). Arc N4, lists without the wait, is agreed (the product owner, 20 December 2026), S466 and S468 built: on a folder past one reading a cold list question waited 21 s for its first word, about 15 s of it System One scoring every document's summary, one call each.
 
 ### S467 · A shorter state to score
 **MoSCoW-Should** · `assumption` · Needs: S466 · Active
@@ -19,15 +19,6 @@ As a person asking about a large folder, I want each document scored from less t
 **Acceptance criteria**
 - [ ] Each summary is cut to its first 600 characters for scoring (`assumption`), the question first, so the host keeps what repeats.
 - [ ] Kept only where the arc's measure shows it quicker and the nearness not clearly lower.
-
-### S468 · The checks before the run, together
-**MoSCoW-Must** · Needs: S461, S464 · Active
-
-As a person asking, I want what System One reads before the run read at once, so that none waits on another.
-
-**Acceptance criteria**
-- [ ] The task's kind, whether a file was asked for, and the documents' scores are asked together, not one after another; the trace shows them overlapping.
-- [ ] Every path test passes unchanged.
 
 ### S469 · The evidence packet alone
 **MoSCoW-Should** · `assumption` · Needs: S460 · Active
