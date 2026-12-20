@@ -26,14 +26,13 @@ harness is kept or dropped by it. Where it shows a better or a quicker result, t
 | N2 The chat model writes, from little | The direct path is the default (S455); only what System One leaves open goes to the chat model's check, and a claim whose check was not finished has a state of its own; the chat model writes every answer where one is set up; what goes into the chat model is measured and kept small | Each has its path tests; on three asks a task the scoreboard shows the waits no longer and the nearness no lower than before | None: S455 to S458 built |
 | N3 Lists answered quickly | A list across a folder answered with a short wait: the writer thinks only where System One has not judged the material enough; it is sent one copy of what was found; a folder past one reading is answered from documents System One chooses, whole; a list is written item by item | Each has its path tests; on three asks a task, list questions over a large folder included, the first word comes sooner and the nearness is not clearly lower | S459 to S462 built; the measure owed |
 
-### Next: the inversion (E28)
+### Done: the inversion (E28)
 
-System One first (E27, arcs D1 to D8) is built, but an external review found the main paths still
-generative-first. Mapping is now inverted; asking is in part, and checking is not yet
-([where the code falls short](System-One-First#where-the-code-falls-short)). **The inversion, E28, comes
-before every other arc but those the product owner puts first for the aim** (ADR 0145), in the directive's order ([The inversion](The-Inversion#the-order-of-work)); its tests
-F01 to F20 say when it is done. Its open stories are on [Open Stories 4](Open-Stories-4); each later arc's
-are proposed to the product owner as it comes up.
+System One first (E27, arcs D1 to D8) was built, but an external review found the main paths still
+generative-first. The inversion, E28, put them in the directive's order ([The inversion](The-Inversion#the-order-of-work)):
+mapping, asking and checking are inverted, and every one of its tests, F01 to F20, passes on the shipping defaults
+(20 December 2026; [where things stand](System-One-First#where-things-stand)). Its rule yields where a measure shows a
+better or quicker result (ADR 0145). Only its final benchmark and calibration are left.
 
 | Arc | Aim | Done when | Open stories |
 |---|---|---|---|
@@ -41,7 +40,7 @@ are proposed to the product owner as it comes up.
 | I2 Mapping and reading inverted | Candidates from parsers, the graph and Locate, classified by System One, before any chat extraction; deferring low-ranked parts made the normal reader; early, bounded category discovery; enrichment that resumes, with its backlog shown | F02 to F07, F16, F19 | None: built (S405 to S410, S426 to S428), each F a path test |
 | I3 System One owns the loop | No planner needed to start a run; enough evidence judged before writing; the actions on offer rebuilt after each observation; wider candidates | F08 to F10, F17, F20 | None: built (S411 to S421, S431 to S436) |
 | I4 Checks and caches | Routine claims checked by code and System One; cache identity; batching; Stop reaching the support check, a contradiction answer kept, the question embedded once | F11 to F15, F18 | None: built (S397, S440 to S449) |
-| I5 Proven | Every F test passing on the normal defaults; the command and the window alike, live; the report the directive asks for | F01 to F20 | S465; S463, S464 built |
+| I5 Proven | Every F test passing on the normal defaults; the command and the window alike, live; the report the directive asks for | F01 to F20 | None: built (S463 to S465) |
 
 ### Then: a folder useful at once (E29)
 
@@ -222,9 +221,9 @@ Proposed: S221 Respond to a tender: the questions as a checklist with weights, a
 Must · Built: 5 verified, 31 built. A map and an answer quick enough to work with, each step at the lowest tier that can do it: the decision interface, Decider v1.3, the reader, categories that grow, links as proposals, and a last arc that makes the results better.
 
 ### E28 The inversion
-Must · Active: 38 built. System One takes over the thinking the chat model does on the main paths, instead of running beside it, in the directive's order: trace and check, mapping and reading, the agent's loop, checks and caches, then proof by tests F01 to F20 ([The inversion](The-Inversion)).
+Must · Done: 41 built. System One takes over the thinking the chat model does on the main paths, instead of running beside it, in the directive's order: trace and check, mapping and reading, the agent's loop, checks and caches, then proof by tests F01 to F20 ([The inversion](The-Inversion)).
 
-Arcs I1 to I4 are built (S397 to S421, S426 to S428, S431 to S436, S440 to S449): System One finds the causes, then who, when and where (ADR 0137), answers from the Wiki first (ADR 0141), and owns the loop; code checks, caches and fits the writer's room. S415 and S416, the gate before writing and a plan's return to it, await the product owner's agreement as built.
+Arcs I1 to I5 are built (S397 to S421, S426 to S428, S431 to S436, S440 to S449, S463 to S465): System One finds the causes, then who, when and where (ADR 0137), answers from the Wiki first (ADR 0141), and owns the loop; code checks, caches and fits the writer's room; every F test passes on the shipping defaults. S415 and S416, the gate before writing and a plan's return to it, await the product owner's agreement as built.
 
 ### E29 A folder useful at once
 Must · Proposed: four arcs, their stories to propose. A new folder answers questions while it is still being read, what a question finds is kept for the next, and a correction changes both. Cheap discovery (words, vectors, groups) says where to look; only the causal graph says what a source states ([the arcs](#then-a-folder-useful-at-once-e29)).

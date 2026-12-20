@@ -14,8 +14,8 @@ adopted. Read what follows as requirements, not ideas. The rule and the deviatio
   runs on the approved model hosts, with the full Decider where it is served.
 - **Checked against the code first.** The review's findings were checked at the tip it read and held. One found fixed
   later is shown by a functional path test, never built twice. Existing modules are extended, not written again.
-- **Where it stands**: steps 1 to 3 below are built (arcs I1 to I3), steps 4 and 5 not
-  yet ([Backlog](Backlog#next-the-inversion-e28)).
+- **Where it stands**: complete. Arcs I1 to I5 are built, every F test passes on the shipping defaults, and the
+  milestone's report is made (20 December 2026, [below](#when-the-milestone-is-met)).
 
 ## The order of work
 
@@ -236,6 +236,13 @@ must not and the person refuses or is not there: the test reads the file's bytes
 the words naming what was refused.
 
 ## When the milestone is met
+
+**Met, 20 December 2026** (S465). The tip was pinned; the live smoke ran on the model hosts from the command and the
+window; the report, kept with the product owner, gives the matrix of implemented, tested and remaining, the commits,
+the [Call-site ledger](Call-Site-Ledger) and the paths that still need the chat model. Two findings of the smoke were
+fixed in it (S464): the window offered a writer that writes once the tools that change files, so it wrote twice; and a
+map beside an ask could lock the project's file. What is left is the final step, the benchmark and calibration.
+
 
 1. **Pin the local tip** and report where it differs from the review.
 2. **A minimal functional smoke** of the present build to establish the wiring; fix blockers; then the inversion

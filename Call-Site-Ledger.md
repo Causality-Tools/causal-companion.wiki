@@ -4,7 +4,7 @@ Every place the chat model is called, by its purpose: the source symbol that mak
 
 - **Replacement** says who takes the work: **code**; **System One**, for a bounded decision; or **System Two, justified**, where prose must be written or something new invented, which no smaller model does as well. A row that stays with the chat model says why.
 - **Normal path** is how the call is made, or not made, once its arc is built: what an ordinary map or ask does by default.
-- **Arc** is the arc of E28 that moves it ([Backlog](Backlog#next-the-inversion-e28)): I2 mapping and reading, I3 the agent's loop, I4 checks and caches. "Stays" marks a justified call; "Done" one already off the normal path.
+- **Arc** is the arc of E28 that moves it ([Backlog](Backlog#done-the-inversion-e28)): I2 mapping and reading, I3 the agent's loop, I4 checks and caches. "Stays" marks a justified call; "Done" one already off the normal path.
 - **Roles and fallbacks.** A purpose is made by a role's model: the extractor and the summariser in a map, the planner, the part reader and the drafter in an ask, the checker in the support check. A role's fallback model makes the same purposes, and a map's and an answer's report name both ([Cited answers](Cited-Answers)). Where System One gives no answer, a step falls back to code's rule or to the chat model's path named in its row (the plan, a look further, the reading of every part); a fallback adds no purpose of its own.
 
 ## Mapping

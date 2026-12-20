@@ -8,15 +8,21 @@ where the code falls short of it today, and says how the work will be judged. Th
 
 ## Where things stand
 
-- **A map meets the rule.** Code and System One find the things, the causes, and who, when and where; the chat model
-  reads only what they leave over ([Reading a folder](Reading-a-Folder)).
-- **An ask partly does.** It starts with no chat model, a "why" the map states a cause for is answered from the map, and System
-  One judges whether enough was found before anything is written ([Asking](Asking)). A follow-up in a chat is still
-  planned by the chat model.
-- **The checks and the caches do not yet**: the chat model still judges most facts of a checked answer.
-- **What is left** is [below](#where-the-code-falls-short), and the work is arcs I3 to I5 on the
-  [Backlog](Backlog#next-the-inversion-e28). An external review of the code (the directive v2.3, 14 December 2026)
-  found the seven deviations.
+**The inversion is complete** (arcs I1 to I5, 20 December 2026). Every one of its tests, F01 to F20, passes on the
+product's shipping defaults (S463), and a live smoke on the model hosts took the same path from the `harness`
+command and the window, writing each answer once (S464). The seven deviations are corrected, below.
+
+- **A map**: code and System One find the things, the causes, and who, when and where; the chat model reads only what
+  they leave over, and writes the summaries ([Reading a folder](Reading-a-Folder)).
+- **An ask**: System One reads the kind, a follow-up and whether a file was asked for; with no chat model a fact or a
+  "why" the map states is answered from it. A question over a folder that fits one reading, or over the documents
+  System One chooses, is written by the chat model in one call from all of it (ADR 0145, measured quicker and nearer
+  the reference); System One's own loop (pick, look-ups, judging what was found) serves the rest
+  ([Asking](Asking)).
+- **The checks**: code checks figures, dates and names and System One settles the facts it is sure of; the chat model
+  judges only what they leave open.
+- **Where the chat model is still called**, and why, is the [Call-site ledger](Call-Site-Ledger): writing prose, a
+  plan where System One hands a task up, reading a long document in parts, and the facts System One is unsure of.
 
 ## The rule
 
@@ -78,15 +84,7 @@ One interface serves every use, in `crates/models/src/systemone.rs`.
 
 ## Where the code falls short
 
-The review named seven deviations. Their numbers are kept, since stories and commits cite them.
-
-### Still open
-
-| Deviation | Today | Correction | Proof |
-|---|---|---|---|
-| **3. An ordinary question needs the chat model** (in part) | With System One on, a run starts with no chat model; a plain fact or a "why" the map states is answered from it, and prose it cannot write is the passages found, quoted (`unwritten` in `crates/core/src/run.rs`). The planner still plans where the pick cannot act (`planner_must_plan`), a follow-up System One is unsure how to read among them | No planner needed for questions code and System One can answer; generative capability is bound only at a justified escalation | With the chat model unreachable or refusing, a known graph question returns the fact and its source, not an error or an invented answer |
-| **6. Verification still leans on the chat model** | The support check (`crates/app/src/support.rs`) has code check figures, dates and names and System One settle the facts it is sure of (S435, S441); the chat model splits only a claim of more than one sentence and judges the facts System One is unsure of | Typed claims where possible, exact checks, and System One classifying support for routine cases; the chat model only for nuanced or ambiguous claims, or splitting free text | Known supported and contradicted atomic claims are checked with the chat checker off; uncertain claims are never marked verified |
-| **7. Narrow, fixed candidates** (in part) | The first offer holds at most three things and three documents (`task_candidates`): the things the question names, by a name, another name or its links' words, then those the map holds in the first five passages search found (S448); the rest are kept, said as not yet looked at, and offered a round at a time. The rounds before writing offer what the findings name. Focus takes 24 passages a map, 16 things and 10 pairs a passage, within 400 characters | Graph walks, aliases, hybrid search and resumable candidates; the actions allowed are rebuilt from what was observed | A paraphrased multi-hop question finds an action that was not on offer before; unfinished candidates stay visible, never counted as examined |
+The review named seven deviations, all now corrected. Their numbers are kept, since stories and commits cite them.
 
 ### Corrected
 
@@ -99,13 +97,19 @@ The review named seven deviations. Their numbers are kept, since stories and com
   judgement is not asked or fails.
 - **5. New categories came after generative reading** (arc I2). They are proposed before focus, and used in the same map
   ([Categories](Causal-Graph#categories-that-grow-with-the-folder)).
+- **3. An ordinary question needed the chat model** (arcs I3, I5). A run starts with no chat model; a fact or a "why"
+  the map states is answered from it, and prose it cannot write is the passages found, quoted (F08).
+- **6. Verification leaned on the chat model** (arc I4, S456). Code and System One check each fact; the chat model judges
+  only what they leave open (F18).
+- **7. Narrow, fixed candidates** (arc I4, S448). The first offer joins what search finds to what the question names;
+  the rest stay visible, offered a round at a time (F09).
 
 **The common root is addition, not substitution.** The design is not complete because decision models exist, are
 called or appear in a trace. It is complete when they have taken over the thinking that generative inference did,
 except where an explicit specialist is needed.
 
-One more finding holds: **the skim's relevance cache**, where it is used, is keyed by passage and question only
-(`relevance_for` in `crates/extract/src/reader.rs`), so a change of model does not invalidate it (arc I4).
+**The skim's relevance cache** (`relevance_for` in `crates/extract/src/reader.rs`) is keyed by passage and question
+only, but no normal path reads it any more.
 
 ## The target, in five traces
 
