@@ -41,7 +41,7 @@ are proposed to the product owner as it comes up.
 | I2 Mapping and reading inverted | Candidates from parsers, the graph and Locate, classified by System One, before any chat extraction; deferring low-ranked parts made the normal reader; early, bounded category discovery; enrichment that resumes, with its backlog shown | F02 to F07, F16, F19 | None: built (S405 to S410, S426 to S428), each F a path test |
 | I3 System One owns the loop | No planner needed to start a run; enough evidence judged before writing; the actions on offer rebuilt after each observation; wider candidates | F08 to F10, F17, F20 | None: built (S411 to S421, S431 to S436) |
 | I4 Checks and caches | Routine claims checked by code and System One; cache identity; batching; Stop reaching the support check, a contradiction answer kept, the question embedded once | F11 to F15, F18 | None: built (S397, S440 to S449) |
-| I5 Proven | Every F test passing on the normal defaults; the command and the window alike, live; the report the directive asks for | F01 to F20 | S464, S465; S463 built |
+| I5 Proven | Every F test passing on the normal defaults; the command and the window alike, live; the report the directive asks for | F01 to F20 | S465; S463, S464 built |
 
 ### Then: a folder useful at once (E29)
 

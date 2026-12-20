@@ -4,16 +4,7 @@ Each story gives its MoSCoW tag, `assumption` where it rests on a guess not yet 
 
 ## E28 The inversion
 
-Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is built (S397, S440 to S449). Arc I5, proven, is agreed (the product owner, 20 December 2026): S463 is built; S464 and S465 are open.
-
-### S464 · The command and the window alike, live
-**MoSCoW-Must** · Needs: S463 · Active
-
-As a person asking in the window, I want the same path the command takes, so that an answer is written once and as quickly.
-
-**Acceptance criteria**
-- [ ] One live smoke on the approved hosts: the same question from the command and from the window takes the same decision-led path, with one writing call each (F15, F20).
-- [ ] The window's repeated writing calls are found and fixed; a map resumed beside an ask does not fail the project's file.
+Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping and reading inverted (S405 to S410, S426 to S428). Arc I3, System One owns the loop, is built (S411 to S421, S431 to S436). Arc I4, checks and caches, is built (S397, S440 to S449). Arc I5, proven, is agreed (the product owner, 20 December 2026): S463 and S464 are built; S465 is open.
 
 ### S465 · The directive's report, and the milestone
 **MoSCoW-Must** · Needs: S463, S464 · Active
