@@ -9,16 +9,7 @@ Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping an
 
 ## E30 Near the frontier
 
-Arcs N1 to N3 are built ([Backlog](Backlog#first-near-the-frontier-e30)). Arc N4, lists without the wait, is agreed (the product owner, 20 December 2026): on a folder past one reading a cold list question waited 21 s for its first word, about 15 s of it System One scoring every document's summary, one call each.
-
-### S466 · Score fewer documents
-**MoSCoW-Must** · `assumption` · Needs: S461 · Active
-
-As a person asking about a large folder, I want the documents that may answer chosen quickly, so that the first word comes soon.
-
-**Acceptance criteria**
-- [ ] Code ranks the folder's documents by their best passage in the search the question already makes, by words and meaning; System One scores only the first 24 (`assumption`); the rest are said as not scored, and a document with no summary is still read.
-- [ ] On the large invented folder a cold list question's first word comes in under 10 s, and on three asks the nearness is not clearly lower.
+Arcs N1 to N3 are built ([Backlog](Backlog#first-near-the-frontier-e30)). Arc N4, lists without the wait, is agreed (the product owner, 20 December 2026), S466 built: on a folder past one reading a cold list question waited 21 s for its first word, about 15 s of it System One scoring every document's summary, one call each.
 
 ### S467 · A shorter state to score
 **MoSCoW-Should** · `assumption` · Needs: S466 · Active
