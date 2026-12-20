@@ -214,6 +214,7 @@ Each can be switched for arm B. A lever's default follows its measurement, and e
 | `material-once` | A line of the writer's material the evidence packet repeats, by its handle or its quote, is left out of it, so what was found is sent once. `on`, the default (S460) |
 | `chosen-whole` | A folder past one reading is written from the documents System One chooses for the question, each whole, where they fit. `on`, the default (S461) |
 | `list-by-item` | A question after several things and the state of each is written item by item, each with its state and source. `on`, the default (S462) |
+| `short-scores` | System One scores each document for a question past one reading from its summary's first 600 characters, not the whole summary. `on`, the default (S467, `assumption`) |
 | `lessons` | A review after each delivered run may write one lesson; off by default. A lesson with no step of the run behind it is refused, and one learned beside a document waits for the person ([Asking](Asking#learning)) |
 
 ## Making results better
