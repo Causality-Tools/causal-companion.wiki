@@ -9,7 +9,43 @@ Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping an
 
 ## E30 Near the frontier
 
-Arc N1, straight to the answer, is built (S450, S451, S452, S454). Arcs N1, straight to the answer, and N2, the chat model writes from little, are built. Arc N3, lists answered quickly, is under way ([Backlog](Backlog#first-near-the-frontier-e30)): on the usual path a list across the folder waited 111 s for its first word, 81 s of it the writer thinking over three times the folder's text; on the direct path, under a second. S459, the writer thinks only where it pays, S460, what was found sent once, S461, a large folder answered from its chosen documents, and S462, a list written item by item, are built; the arc's measure is owed.
+Arcs N1 to N3 are built ([Backlog](Backlog#first-near-the-frontier-e30)). Arc N4, lists without the wait, is agreed (the product owner, 20 December 2026): on a folder past one reading a cold list question waited 21 s for its first word, about 15 s of it System One scoring every document's summary, one call each.
+
+### S466 · Score fewer documents
+**MoSCoW-Must** · `assumption` · Needs: S461 · Active
+
+As a person asking about a large folder, I want the documents that may answer chosen quickly, so that the first word comes soon.
+
+**Acceptance criteria**
+- [ ] Code ranks the folder's documents by their best passage in the search the question already makes, by words and meaning; System One scores only the first 24 (`assumption`); the rest are said as not scored, and a document with no summary is still read.
+- [ ] On the large invented folder a cold list question's first word comes in under 10 s, and on three asks the nearness is not clearly lower.
+
+### S467 · A shorter state to score
+**MoSCoW-Should** · `assumption` · Needs: S466 · Active
+
+As a person asking about a large folder, I want each document scored from less text, so that scoring is quicker still.
+
+**Acceptance criteria**
+- [ ] Each summary is cut to its first 600 characters for scoring (`assumption`), the question first, so the host keeps what repeats.
+- [ ] Kept only where the arc's measure shows it quicker and the nearness not clearly lower.
+
+### S468 · The checks before the run, together
+**MoSCoW-Must** · Needs: S461, S464 · Active
+
+As a person asking, I want what System One reads before the run read at once, so that none waits on another.
+
+**Acceptance criteria**
+- [ ] The task's kind, whether a file was asked for, and the documents' scores are asked together, not one after another; the trace shows them overlapping.
+- [ ] Every path test passes unchanged.
+
+### S469 · The evidence packet alone
+**MoSCoW-Should** · `assumption` · Needs: S460 · Active
+
+As a person asking on the usual path, I want the writer sent only what answers, so that it writes sooner.
+
+**Acceptance criteria**
+- [ ] Where System One judged what was found enough, the writer is sent the evidence packet alone, not the run's material beside it.
+- [ ] The writing call is measurably smaller, and on three asks the nearness is not clearly lower.
 
 ### S453 · "Check sources": the full check asked for from an answer
 **MoSCoW-Should** · `assumption` · Needs: S456 · Proposed
