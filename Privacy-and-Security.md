@@ -187,8 +187,9 @@ allowlist** (ADR 0050).
 - **Tool output is triaged.** Before a model reads what a tool returned, a System One choice judges whether it
   addresses an AI with instructions. At 0.5 or more, a provisional line (`assumption`), the text is marked: it is
   kept whole, and the answer says so. A change asked for after it is put to the person with the warning that
-  such text was read. The passages a search hands the writer with the question are the project's own documents
-  and are not triaged; a change they lead to is asked like any other.
+  such text was read. A folder written from whole (the direct path) is triaged too, a document at a time, where
+  code finds words that speak to an assistant (S463). The passages a search hands the writer with the question
+  are not triaged; a change they lead to is asked like any other.
 - **Lessons learned** while a document, a web page or a tool's output was in view wait for the person's Keep or
   Discard before they steer anything.
 

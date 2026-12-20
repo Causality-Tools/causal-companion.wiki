@@ -231,7 +231,7 @@ approved hosts checks the wiring. A case that asserts a real model's ability is 
 | F19 | Category reuse | A new category proposed and checked once, then reused by System One on later examples |
 | F20 | System One owns the default path | The trace shows a decision-led normal path in both the command and the window; no hidden planner, no silent chat fallback |
 
-**Path tests built so far**: F01 to F20 (F20 for an ordinary question). In F14 the model makes the call it
+**Path tests built so far**: F01 to F20 (F20 for an ordinary question), each on the product's shipping defaults (S463); those of System One's loop with the direct path off, as the loop serves a question not written from the folder at once. In F14 the model makes the call it
 must not and the person refuses or is not there: the test reads the file's bytes, what reached each host, and
 the words naming what was refused.
 
