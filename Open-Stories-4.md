@@ -8,16 +8,7 @@ Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping an
 
 ## E29 A folder useful at once
 
-Arc F1, fast prep, is agreed (the product owner, 20 December 2026; ADR 0153): a usable map of a folder in under 5 minutes, depth at question time. Built on the code's `fast_prep` branch, all of it before anything is measured, then a phase of refinement ([Where the time goes](Where-the-Time-Goes)). What leaves the map is switched off behind one setting, never deleted.
-
-### S470 · Where the time goes: the page and its diagrams
-**MoSCoW-Must** · Proposed
-
-As the product owner, I want to see how a map, a question and our way of working run, and which rules slow them, so that nothing about the work is invisible to me.
-
-**Acceptance criteria**
-- [ ] A page holds mermaid flows of a map and a question today and with fast prep, and of how we work, with the times measured so far.
-- [ ] It lists the rules that slowed us, each with what it cost and what changes.
+Arc F1, fast prep, is agreed (the product owner, 20 December 2026; ADR 0153): a usable map of a folder in under 5 minutes, depth at question time. Built on the code's `fast_prep` branch, all of it before anything is measured, then a phase of refinement ([Where the time goes](Where-the-Time-Goes)). What leaves the map is switched off behind one setting, never deleted. S470, the page, is built.
 
 ### S471 · The map's steps timed, and side by side where they can be
 **MoSCoW-Must** · Needs: S473 · Proposed

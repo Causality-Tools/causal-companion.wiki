@@ -1,0 +1,101 @@
+Where a map's and a question's time goes, how the work on Causal Companion runs, and the rules that slow both, with what changes. Written on 20 December 2026, when the product owner stopped a map of a 71-document invented folder at half an hour as unusable and set the target: **a usable map in under 5 minutes, depth at question time** (ADR 0153). The arc that builds it is F1 "Fast prep" ([Backlog](Backlog#then-a-folder-useful-at-once-e29)), on the code's `fast_prep` branch; nothing is measured until it is all built, then a phase of refinement.
+
+## A map today
+
+Every step waits for the whole of the step before it, and most of them send every document to a model before anyone has asked anything.
+
+```mermaid
+flowchart TD
+    F[Read the files: text, headings, pages by OCR] --> P[Passages, indexed by words and by meaning]
+    P --> C[Choosing: System One sets passages aside, suggests each document's type]
+    C --> R[Reading: System One, and the chat model where it must, reads every document into the graph]
+    R --> S[Summarising: the chat model writes each document's summary, then each folder's]
+    S --> J[Joining: kinds of link, links by decision, the same events across documents]
+    J --> W[Wiki: sources, chapters, digests, overviews, the pages, written by the chat model]
+    W --> Q([First question can use all of it])
+```
+
+| Step | 71 invented documents, 20 December | Kind of work |
+|---|---|---|
+| Files and passages, indexed by meaning | 29 min (should be about one: the cause is found in arc F1, S472) | Code, and the in-app embedding model on four processor threads |
+| Choosing, reading, summarising, joining, Wiki | Stopped after 10 min; arc N3's map of the same folder took about 25 min in all | System One and the chat model, on every document |
+
+## A question today
+
+```mermaid
+flowchart TD
+    Q[Question] --> K[System One: what kind, is a file wanted]
+    K --> D{Fits one reading?}
+    D -- yes --> DW[Direct: the chat model reads every document whole]
+    D -- no --> CW[Chosen: System One scores each document's summary, the chosen given whole]
+    CW -- none chosen --> U[Usual: one search, the graph's walks, System One judges what was found enough]
+    U --> PK[The evidence packet]
+    DW --> WR[The chat model writes, the first word streamed]
+    CW --> WR
+    PK --> WR
+    WR --> CH[Checked against the sources]
+```
+
+A list question on the same folder, cold, in arc N3: the first word at 21 s, done at 41 s on the chosen path, of which about 15 s was System One scoring 69 summaries; 82 s and 130 s on the usual path. Arc N4 cut the scoring; its measure was dropped for this arc.
+
+## Fast prep
+
+The map does only what is quick and says where to look; depth comes once a question says where, and what it finds is kept.
+
+```mermaid
+flowchart TD
+    subgraph Map[The map, under 5 minutes]
+        F2[Read the files] --> P2[Passages, by words and by meaning, on every core]
+        P2 --> CD[A card for each document, by code: kind, dates, people, organisations, amounts, files named, headings, key phrases, key sentences]
+        CD --> L[System One labels each card: topic; holds decisions, actions, dates, causes. Eight at once]
+        CD --> T[Topics: documents grouped by meaning, named by their key phrases]
+        L --> G[The graph from the cards: documents to people, dates and topics; similar documents; replies; date order]
+        T --> G
+        G --> LW[The living Wiki, extracted: home, topics, people, timeline, a card for each document. Every line quoted and linked]
+    end
+    subgraph Ask[A question]
+        Q2[Question] --> K2[System One: what kind, is a file wanted]
+        K2 --> FW[Where to look: search, plus the names and dates in the question through the graph]
+        FW --> CH2[System One chooses from the cards]
+        CH2 --> DR[Depth on the chosen only: causes, facts, summaries, read in parallel]
+        DR --> WR2[The chat model writes]
+        WR2 --> WB[Written back: what was read and found joins the graph and the living Wiki]
+    end
+    Map --> Ask
+    WB -. the next question starts from it .-> FW
+    Idle[When nobody asks: the most linked documents read in depth, stopped by any question] -.-> G
+```
+
+What leaves the map is switched off behind one setting, never deleted: the readers of every document, the chat model's summaries, joining, chapters and the written Wiki. The same readers run at question time on the documents chosen, and in the background when the app is idle.
+
+## How we work
+
+```mermaid
+flowchart TD
+    A[The product owner sets the aim] --> P[An arc proposed on screen]
+    P --> Y{Agreed?}
+    Y -- no --> P
+    Y -- yes --> WS[Its stories written in the Wiki]
+    WS --> B[A story built: code, its own tests, one commit]
+    B --> N{Stories left?}
+    N -- yes --> B
+    N -- no --> G[Format, then the gate: about 9 min]
+    G --> RV[An independent review; its fixes committed]
+    RV --> M[The measure: a fresh data folder, a full map, cold asks, the scoreboard]
+    M --> RP[A report, the Wiki brought up to date, two privacy checks]
+    RP --> PO[The product owner reads, decides, pushes]
+    PO --> A
+```
+
+Where the waiting was, until now: the measure. Every cold timing needed a fresh data folder, so a full map of 25 to 30 minutes came before each measure, and a scoreboard of three asks per arm another half hour or more. The reports the product owner reads were in a local folder, out of sight; pages like this one are where the state shows from now on.
+
+## The rules that slowed us
+
+| Rule | Where it came from | What it cost | From now on |
+|---|---|---|---|
+| The whole folder read into the graph at map time | Never decided as such: the inversion moved each map-time model call to System One, but kept every call | Most of a map's 25 to 30 minutes | Dropped: depth at question time (ADR 0153) |
+| Measure every change on three asks before it is a default | ADR 0088, 0096, 0144 | An hour or more per arc, each behind a full map | Build the whole arc, then measure once, then refine |
+| A cold timing needs a fresh data folder | The response cache is never cleared | A full map before every cold measure | Unchanged, and cheap once a map is under 5 minutes |
+| Every choice an ADR, a proposal and a page | ADR 0077, How we work | Slow decisions that the product owner could not see | Kept, with a page like this one per arc, its diagrams first |
+| Tests only at an arc's end | ADR 0128 | Little | Kept |
+| A bounded decision never goes to the chat model | ADR 0125 | Little: System One is the quick tier | Kept: the labels and the choosing are System One's |

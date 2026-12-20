@@ -28,6 +28,7 @@
 - [Extending](Extending)
 
 **Building it**
+- [Where the time goes](Where-the-Time-Goes)
 - [Architecture](Architecture)
 - [Testing and evaluation](Testing-and-Evaluation)
 - [How we work](How-We-Work)
@@ -36,5 +37,5 @@
 - [Open stories, E01 to E08](Open-Stories)
 - [Open stories, E09 to E14](Open-Stories-2)
 - [Open stories, E15 to E26](Open-Stories-3)
-- [Open stories, E28](Open-Stories-4)
+- [Open stories, E28 to E30](Open-Stories-4)
 - [Decisions](Decisions)
