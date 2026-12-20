@@ -135,7 +135,7 @@ The data folder's layout is set in `crates/store/src/lib.rs`:
   eval-log/                  results of `harness eval`
 ```
 
-- **Three kinds of SQLite file**, all behind `store`: the person's, a project's, and the shared cache. Each is encrypted by SQLCipher under its own key, derived from the data key (ADR 0052). A transaction on a file that can be written begins by taking the write lock, so a map and an ask on one project wait their turns rather than fail (S464).
+- **Three kinds of SQLite file**, all behind `store`: the person's, a project's, and the shared cache. Each is encrypted by SQLCipher under its own key, derived from the data key (ADR 0052). A transaction on a file that can be written begins by taking the write lock, so a map and an ask on one project wait their turns rather than fail; an ask's graph walks read in a snapshot beside a map's writes (S464).
 - **The outbound log is a JSON-lines file**, owned by `egress`. It is append-only, and each entry carries an HMAC that names the entry before it, so a changed or removed entry shows as a break. It never holds a body, a path or a query. It is not yet encrypted at rest.
 - **Every project is Shared unless the person marks it Private** (ADR 0083, ADR 0090). A Private project's saved replies stay in its own file (ADR 0082).
 - **Sources are read where they are.** The store keeps text, passages, spans and the graph, not copies of the files.
