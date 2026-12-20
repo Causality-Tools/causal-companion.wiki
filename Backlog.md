@@ -227,7 +227,7 @@ Must · Done: 41 built. System One takes over the thinking the chat model does o
 Arcs I1 to I5 are built (S397 to S421, S426 to S428, S431 to S436, S440 to S449, S463 to S465): System One finds the causes, then who, when and where (ADR 0137), answers from the Wiki first (ADR 0141), and owns the loop; code checks, caches and fits the writer's room; every F test passes on the shipping defaults. S415 and S416, the gate before writing and a plan's return to it, await the product owner's agreement as built.
 
 ### E29 A folder useful at once
-Must · Active: arc F1 built (S470 to S481), measured (82 s), choosing from cards proposed; four arcs after it to propose. A new folder answers questions while it is still being read, what a question finds is kept for the next, and a correction changes both. Cheap discovery (words, vectors, groups) says where to look; only the causal graph says what a source states ([the arcs](#then-a-folder-useful-at-once-e29)).
+Must · Active: arc F1 built (S470 to S481), measured (82 s), choosing from cards refined; four arcs after it to propose. A new folder answers questions while it is still being read, what a question finds is kept for the next, and a correction changes both. Cheap discovery (words, vectors, groups) says where to look; only the causal graph says what a source states ([the arcs](#then-a-folder-useful-at-once-e29)).
 
 ### E30 Near the frontier
 Must · Active: 16 built, 1 open; N1 to N4 built. Results as near a frontier model's as open-weights models on the person's own hardware can give, with the shortest wait: measured on a scoreboard, and worked towards one change at a time ([the arc](#first-near-the-frontier-e30)).

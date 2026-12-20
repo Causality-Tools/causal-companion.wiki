@@ -44,7 +44,9 @@ A list question on the same folder, cold, in arc N3: the first word at 21 s, don
 On the fast map the same question was done at 40 s cold, but from one document: the one that says what was done
 ranked 38th in search, so it was never scored, and with every card scored, cards cleared System One's line far less
 often than summaries had. Three asks covered fewer of the reference's rows than arc N3's (4 of 8 against 6.3).
-Choosing from cards is proposed.
+Built since, behind `question-cards` (on): up to 96 cards scored, each led by the sentences that share the question's
+words. On ten questions over the same folder, three asks each against it off, key lines made rose from 14.7 to 18.7 of
+30, but a cold ask's first word came at 14.5 s against 4.7 s, and the list question's rows only part way back (5.0).
 
 ## Fast prep
 
