@@ -1,4 +1,4 @@
-Where a map's and a question's time goes, how the work on Causal Companion runs, and the rules that slow both, with what changes. Written on 20 December 2026, when the product owner stopped a map of a 71-document invented folder at half an hour as unusable and set the target: **a usable map in under 5 minutes, depth at question time** (ADR 0153). The arc that builds it is F1 "Fast prep" ([Backlog](Backlog#then-a-folder-useful-at-once-e29)), built on the code's `fast_prep` branch (S470 to S481); measured, the same folder maps in 82 s; refinement follows.
+Where a map's and a question's time goes, how the work on Causal Companion runs, and the rules that slow both, with what changes. Written on 20 December 2026, when the product owner stopped a map of a 71-document invented folder at half an hour as unusable and set the target: **a usable map in under 5 minutes, depth at question time** (ADR 0153). The arc that builds it is F1 "Fast prep" ([Backlog](Backlog#then-a-folder-useful-at-once-e29)), built (S470 to S481), measured (the same folder maps in 82 s), refined, and merged into `dev`.
 
 ## A map today
 

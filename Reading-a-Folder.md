@@ -2,7 +2,7 @@ How Causal Companion reads a project's folders into a [causal graph](Causal-Grap
 
 ## In short
 
-- **A map does only what is quick, and depth comes at question time** (ADR 0153, arc F1, on the code's `fast_prep` branch): the files read and indexed, a card for each document, the graph and the Wiki from the cards ([below](#the-fast-map)). The deep map, every document read in depth, is parked behind the `deep-map` lever; the steps below are its. A map shows its progress and can be stopped.
+- **A map does only what is quick, and depth comes at question time** (ADR 0153, arc F1): the files read and indexed, a card for each document, the graph and the Wiki from the cards ([below](#the-fast-map)). The deep map, every document read in depth, is parked behind the `deep-map` lever; the steps below are its. A map shows its progress and can be stopped.
 - **Each step goes to the lowest tier that can do it** (ADR 0125). Code parses, chunks, finds candidate things, plans, checks and writes. System One makes the bounded decisions: the skim, document types, what each candidate is, focus, Locate and joining. The chat model does the open-ended work: reading what code and System One leave over, summaries, category proposals, chapter digests and Wiki overviews.
 - **Where System One is set up but does not answer, nothing goes to the chat model in its place.**
 - **A map never changes a source file.** What it learns goes into the project's own file and the Wiki's folder.
@@ -243,7 +243,7 @@ Each failure is named to the person, never silent (ADR 0042).
 
 ## Built, not built and parked
 
-- **Built**: every step above, from the window and `harness map`; the fast map and question-time depth on `fast_prep`, not yet the window's idle depth (S481).
+- **Built**: every step above, from the window and `harness map`; the fast map and question-time depth, not yet the window's idle depth (S481).
 - **Not built**: a type's summary instructions in the map; candidates from aliases; CSV.
 - **Parked**: scans (the `ocr` feature); source code and repositories as projects (ADR 0102).
 

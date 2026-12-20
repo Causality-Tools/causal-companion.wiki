@@ -31,7 +31,8 @@ harness is kept or dropped by it. Where it shows a better or a quicker result, t
 
 System One first (E27, arcs D1 to D8) was built, but an external review found the main paths still
 generative-first. The inversion, E28, put them in the directive's order ([The inversion](The-Inversion#the-order-of-work)):
-mapping, asking and checking are inverted, and every one of its tests, F01 to F20, passes on the shipping defaults
+mapping, asking and checking are inverted, and every one of its tests, F01 to F20, passes (those of map-time reading on
+the parked deep map, each with a fast version at question time)
 (20 December 2026; [where things stand](System-One-First#where-things-stand)). Its rule yields where a measure shows a
 better or quicker result (ADR 0145). Only its final benchmark and calibration are left.
 
@@ -46,7 +47,7 @@ better or quicker result (ADR 0145). Only its final benchmark and calibration ar
 ### Then: a folder useful at once (E29)
 
 Arc F1 comes first (the product owner, 20 December 2026; ADR 0153): a map in under 5 minutes, depth at question
-time, on the code's `fast_prep` branch, measured once built ([Where the time goes](Where-the-Time-Goes)). The
+time, built, measured and merged into `dev` ([Where the time goes](Where-the-Time-Goes)). The
 app stays as it is: one encrypted file a project, no server, no new model, no other database. Each arc's stories
 are proposed to the product owner as it comes up.
 

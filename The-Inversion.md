@@ -14,7 +14,7 @@ adopted. Read what follows as requirements, not ideas. The rule and the deviatio
   runs on the approved model hosts, with the full Decider where it is served.
 - **Checked against the code first.** The review's findings were checked at the tip it read and held. One found fixed
   later is shown by a functional path test, never built twice. Existing modules are extended, not written again.
-- **Where it stands**: complete. Arcs I1 to I5 are built, every F test passes on the shipping defaults, and the
+- **Where it stands**: complete. Arcs I1 to I5 are built, every F test passes (since arc F1, those of map-time reading on the parked deep map, each with a fast version), and the
   milestone's report is made (20 December 2026, [below](#when-the-milestone-is-met)).
 
 ## The order of work
@@ -231,7 +231,7 @@ approved hosts checks the wiring. A case that asserts a real model's ability is 
 | F19 | Category reuse | A new category proposed and checked once, then reused by System One on later examples |
 | F20 | System One owns the default path | The trace shows a decision-led normal path in both the command and the window; no hidden planner, no silent chat fallback |
 
-**Path tests built so far**: F01 to F20 (F20 for an ordinary question), each on the product's shipping defaults (S463); those of System One's loop with the direct path off, as the loop serves a question not written from the folder at once. In F14 the model makes the call it
+**Path tests built so far**: F01 to F20 (F20 for an ordinary question), each on the product's shipping defaults (S463), but the eleven of the readers' work at map time, which since arc F1 drive the parked deep map, each with a fast version at question time; those of System One's loop with the direct path off, as the loop serves a question not written from the folder at once. In F14 the model makes the call it
 must not and the person refuses or is not there: the test reads the file's bytes, what reached each host, and
 the words naming what was refused.
 
