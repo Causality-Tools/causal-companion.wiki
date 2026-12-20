@@ -25,7 +25,7 @@ harness is kept or dropped by it. Where it shows a better or a quicker result, t
 | N1 Straight to the answer | A question about a folder that fits one reading is written from all of it at once; a quick check by code and System One alone, behind a switch; a scoreboard of ten invented tasks with a first set of reference answers | Each has its path tests; the scoreboard runs on the tested hosts and reports nearness, the wait to the first word and the wait to done | None: built (S450, S451, S452, S454); S453 proposed |
 | N2 The chat model writes, from little | The direct path is the default (S455); only what System One leaves open goes to the chat model's check, and a claim whose check was not finished has a state of its own; the chat model writes every answer where one is set up; what goes into the chat model is measured and kept small | Each has its path tests; on three asks a task the scoreboard shows the waits no longer and the nearness no lower than before | None: S455 to S458 built |
 | N3 Lists answered quickly | A list across a folder answered with a short wait: the writer thinks only where System One has not judged the material enough; it is sent one copy of what was found; a folder past one reading is answered from documents System One chooses, whole; a list is written item by item | Each has its path tests; on three asks a task, list questions over a large folder included, the first word comes sooner and the nearness is not clearly lower | S459 to S462 built |
-| N4 Lists without the wait | Fewer documents scored, from less text; what System One reads before the run read together; the evidence packet alone where judged enough | Each has its path tests; on the large folder a cold list question's first word under 10 s, nearness on three asks not clearly lower | S466 to S469 built; the measure owed |
+| N4 Lists without the wait | Fewer documents scored, from less text; what System One reads before the run read together; the evidence packet alone where judged enough | Each has its path tests; on the large folder a cold list question's first word under 10 s, nearness on three asks not clearly lower | S466 to S469 built; the measure dropped for arc F1 |
 
 ### Done: the inversion (E28)
 
@@ -45,14 +45,16 @@ better or quicker result (ADR 0145). Only its final benchmark and calibration ar
 
 ### Then: a folder useful at once (E29)
 
-Once the inversion is proven, and before the office arcs (the product owner, 19 December 2026). A new folder is
-useful while it is still being read, a second question gains from the first, and a correction changes both. The
+Arc F1 comes first (the product owner, 20 December 2026; ADR 0153): a map in under 5 minutes, depth at question
+time, built on the code's `fast_prep` branch and measured once built ([Where the time goes](Where-the-Time-Goes)).
+A new folder is useful while it is still being read, a second question gains from the first, and a correction
+changes both. The
 app stays as it is: one encrypted file a project, no server, no new model, no other database. Each arc's stories
-are proposed to the product owner as it comes up; its groupings and limits are `assumption`s until measured, and
-measuring waits for the inversion's final benchmark.
+are proposed to the product owner as it comes up.
 
 | Arc | Aim | Done when |
 |---|---|---|
+| F1 Fast prep | The map reads, indexes, makes a card for each document by code, has System One label it, groups topics, builds the graph from the cards and extracts a living Wiki; depth only on what a question chooses, written back | A 71-document folder mapped in under 5 minutes; a list question answered from cards and depth (S470 to S481) |
 | R1 The right sentence, cheap search | The sentence that answers is the one quoted, chosen by code, and by Locate where code is unsure; search by meaning keeps only its best and loads the text of those alone | A question worded unlike its source quotes the answering sentence; the search matches an exhaustive one on every fixture |
 | R2 Ask while it maps | A question asked mid-map is answered from what is read so far and says what was and was not read; it sends the put-off passages it needs through the map's own steps (ADR 0143) | An ask during a held map answers from a passage already kept and shows the coverage statement (S446); a put-off fact is recovered and kept |
 | R3 Leads in groups | Related passages are grouped in an index that can be rebuilt and is never evidence; a broad question draws on distinct groups, with copies folded and differences kept; a look left unfinished resumes | A correction among twenty copies is found; dropping the index loses no source, link or page |
@@ -227,10 +229,10 @@ Must · Done: 41 built. System One takes over the thinking the chat model does o
 Arcs I1 to I5 are built (S397 to S421, S426 to S428, S431 to S436, S440 to S449, S463 to S465): System One finds the causes, then who, when and where (ADR 0137), answers from the Wiki first (ADR 0141), and owns the loop; code checks, caches and fits the writer's room; every F test passes on the shipping defaults. S415 and S416, the gate before writing and a plan's return to it, await the product owner's agreement as built.
 
 ### E29 A folder useful at once
-Must · Proposed: four arcs, their stories to propose. A new folder answers questions while it is still being read, what a question finds is kept for the next, and a correction changes both. Cheap discovery (words, vectors, groups) says where to look; only the causal graph says what a source states ([the arcs](#then-a-folder-useful-at-once-e29)).
+Must · Active: arc F1 agreed (S470 to S481), four arcs after it to propose. A new folder answers questions while it is still being read, what a question finds is kept for the next, and a correction changes both. Cheap discovery (words, vectors, groups) says where to look; only the causal graph says what a source states ([the arcs](#then-a-folder-useful-at-once-e29)).
 
 ### E30 Near the frontier
-Must · Active: 12 built, 1 open; arcs N1 and N2 built, N3 built with its measure owed. Results as near a frontier model's as open-weights models on the person's own hardware can give, with the shortest wait: measured on a scoreboard, and worked towards one change at a time ([the arc](#first-near-the-frontier-e30)).
+Must · Active: 16 built, 1 open; arcs N1 to N4 built. Results as near a frontier model's as open-weights models on the person's own hardware can give, with the shortest wait: measured on a scoreboard, and worked towards one change at a time ([the arc](#first-near-the-frontier-e30)).
 
 Proposed: S453 "Check sources": the full check asked for from an answer.
 

@@ -2,8 +2,8 @@ The architecture decisions in force, by area and number, then those still open. 
 
 ## How to read this
 
-- **ADR 0043 onward set the current direction.** ADR 0100 to 0109 set what the product is and ADR 0144 its aim; ADR 0125 sets how it works: code first, then System One, then the chat model, made binding by the directive of 14 December 2026.
-- **ADR 0001 to 0042 come from the earlier design.** Those still true are listed; where one names a detail of it, the later wins.
+- **ADR 0043 onward set the current direction.** ADR 0100 to 0109 set what the product is, ADR 0144 its aim, ADR 0125 how it works.
+- **ADR 0001 to 0042 come from the earlier design.** Those still true are listed.
 - **Superseded ADRs are left out.** An ADR's line says what it supersedes or amends; where two disagree, the later wins.
 - **Every ADR is open to review.** A change lands as a new ADR, never an edit.
 
@@ -38,8 +38,8 @@ The architecture decisions in force, by area and number, then those still open. 
 
 - **ADR 0003 · A base ontology with module overlays**: ten base types (document, person, organisation, event, claim, amount, date, issue, task, place), each under a fixed apex; modules add namespaced overlays. Amended by 0127.
 - **ADR 0012 · Document types are a table**, copied into each project from the person's own library. A type carries no level of its own (ADR 0090).
-- **ADR 0016 · Three graph layers**: a module's vocabulary, a practice layer per person, kept local, and each project's own graph. Amended by 0052 (Shared projects feed the person-wide layer) and 0059 (promotion in closed form).
-- **ADR 0052 · The store is SQLite**: one encrypted file per project and one for the person. Learning travels between projects; facts only from Shared projects. Supersedes 0039; amends 0016; amended by 0059 and 0083.
+- **ADR 0016 · Three graph layers**: a module's vocabulary, a practice layer per person, kept local, and each project's own graph. Amended by 0052 and 0059.
+- **ADR 0052 · The store is SQLite**: one encrypted file per project and one for the person. Supersedes 0039; amends 0016; amended by 0059 and 0083.
 - **ADR 0063 · Mapping runs end to end on its own**, with no yes to wait for. Amended by 0101 (work can start before anything is mapped) and 0126 (a folder is read by priority, with deferred work).
 - **ADR 0065 · System One reads each part before extraction.** That read is now the reader's skim (ADR 0126): it orders and defers, and a part not read closely stays searchable.
 - **ADR 0067 · Folders are summarised bottom up** from their documents' summaries, and a question reads them first. Amends 0061; amended by 0141.
@@ -56,6 +56,7 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0127 · Relation categories grow with the folder**: proposed by the chat model, checked in code, versioned per project. A link is a proposal before it is committed, and cause is never inferred along a path. Amends 0003.
 - **ADR 0137 · System One finds the causes by itself** (the product owner, 15 December 2026): code cuts a document into statements; System One says what came of each, then how the text puts it. No chat model; a cause found is a proposal for the person. Amends 0126.
 - **ADR 0143 · A question may send put-off passages through the map's own steps** (the product owner, 19 December 2026), kept under the map's rules, a cause still a proposal; an ask writes the graph no other way. Amends 0126.
+- **ADR 0153 · A map does only what is quick; depth comes at question time** (arc F1; the product owner, 20 December 2026): a usable map in under 5 minutes: passages, cards by code, System One's labels, topics, a graph from the cards, a Wiki extracted. Causes, summaries, joining and chapters come on the documents a question chooses, and when idle. Amends 0063, 0126 and 0143.
 
 ## Answers and runs
 
@@ -147,7 +148,7 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0112 · The app's own tailnet connection is in every build**, the app's and `harness`'s, before its live check; nothing starts until the person joins, and the Private warning stays. Amends 0068.
 - **ADR 0117 · The window is guarded in proportion**: no text from content ever runs as script (the script policy and Trusted Types are kept); libraries may inject their own styles. Amends 0044, 0080 and 0115.
 - **ADR 0124 · A file the task names is changed with no ask**; any other change to files asks once, in the takeover, showing what changes; every change is shown under the answer. Amends 0033 and 0108; amended by 0132.
-- **ADR 0132 · Only the person's own words grant a change to a file with no ask**: the task names exactly one file and ties a change to it in a clause, with no question, negation, condition or ask for leave about it; System One may withhold that yes, never give it; deleting always asks (the directive's "a classifier may suggest intent, never grant authority"). Amends 0124; built by S402.
+- **ADR 0132 · Only the person's own words grant a change to a file with no ask**: the task names exactly one file and ties a change to it in a clause, with no question, negation, condition or ask for leave about it; System One may withhold that yes, never give it; deleting always asks. Amends 0124; built by S402.
 
 ## Delivery
 
@@ -183,4 +184,4 @@ Each closes as an ADR or a story.
 - **Whether the final benchmark compares a pinned earlier build**, as the directive's last step does; ADR 0130 compares nothing older.
 - **Whether functional path tests count as the three asks an answer-quality change gets** (ADR 0130's rule): the directive runs each scenario once and leaves quality to the final benchmark.
 
-Open questions from the epics: whether a hidden window may pause its page (S004); the macOS sandbox's trampoline, the product owner's to confirm (S063); whether a page a run writes under `wiki` waits "to review" like one written beside untrusted text (S338); a git implementation through the gateway, so a pinned commit can be fetched (S074); the add-on server library as a new dependency, after its supply-chain review (S075); Typst, and a renderer for chart pictures, as new dependencies (S091); whether a file over 8 MB can be moved or copied (S210); whether a workbook holding macros may be changed (S205); the name of the switch for angles and module tiers (S235); whether reading turns go by document or by part across documents (S390); whether summaries are written alongside the reading (S380).
+Open questions from the epics: whether a hidden window may pause its page (S004); the macOS sandbox's trampoline, the product owner's to confirm (S063); whether a page a run writes under `wiki` waits "to review" like one written beside untrusted text (S338); a git implementation through the gateway, so a pinned commit can be fetched (S074); the add-on server library as a new dependency, after its supply-chain review (S075); Typst, and a renderer for chart pictures, as new dependencies (S091); whether a file over 8 MB can be moved or copied (S210); whether a workbook holding macros may be changed (S205); the name of the switch for angles and module tiers (S235); whether reading turns go by document or by part across documents (S390).
