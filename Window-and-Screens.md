@@ -24,7 +24,7 @@ The window lives in `apps/ui` (React and TypeScript, its views in `apps/ui/src/v
 | Project pane, left | **Sources**: the project's folders with the Working Folder marked, the projects it draws on, and files it could not read, each with "Try again". **Files**: the Working Folder's files, every folder opened and closed by a click and closed at first, the one holding the project's Wiki among them; a page's file opens the page in the Wiki (S438, S439). **Search chats**. **Checklist**, when a skill gave the project one. **Outline**: the open Word document's headings. **What it knows**: Graph and Wiki, each opening at the centre |
 | Centre | The Working Document in the Word editor, a full page wide. Or the project's graph or its Wiki, each with a Close button. With no Working Document, "Choose or create a Working Document" above the graph |
 | Companion pane, right | The chat: each turn with its kind, its step list and its result. A pack suggestion card when one is offered. The composer below |
-| Status bar | The cog that opens Settings (bottom left); mapping and other long jobs, each with Stop; a passing notice; the project's level |
+| Status bar | The cog that opens Settings (bottom left); mapping and other long jobs, each with Stop; Update map, Map again, Fast and Deep; a passing notice; the project's level |
 
 - **A source opens over the Companion pane**, never over the document. A citation opens its document read only at
   the passage used, with "Back to the chat", "Open the file" and "Its Wiki page". A file chosen in the project pane
@@ -145,6 +145,16 @@ Everything a run does is in view, in the chat, as it happens.
 
 A running map says its step in plain words, how far it has got, the document being read and the things and links
 found so far, with Stop and Watch. It ends with one short line, the full account behind Details.
+
+With no map running, the status bar offers four ways to map (ADR 0154, S485 to S487):
+
+- **Update map** reads only what changed; a project not yet mapped offers **Map this folder**.
+- **Map again…** asks first, then takes away what the map made (the graph, the map's Wiki pages, the cards and what
+  depth found) and maps the folder from scratch. The person's own pages, answers and saved replies stay. On Deep with
+  no model that may read the project it is refused, and nothing is taken away.
+- **Fast** and **Deep**, the project's own choice: Fast is the quick map ([Reading a folder](Reading-a-Folder#the-fast-map)),
+  Deep reads every document in depth as it maps. A choice steers the next map; questions read the project as its
+  last whole map ran.
 
 ### Causes to check
 

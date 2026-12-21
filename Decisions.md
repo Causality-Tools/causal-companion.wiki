@@ -9,14 +9,14 @@ The architecture decisions in force, by area and number, then those still open. 
 
 ## Models and System One
 
-- **ADR 0023 · Prompt order and a response cache.** Prompts keep a fixed order so that what repeats is cached, and repeated calls are answered from a response cache. Amended by 0081: every call is cached, not pipeline calls only.
-- **ADR 0043 · Local open-weights models only.** In every build the app runs local open-weights models only: it never calls a hosted model and has no cloud fallback. Supersedes 0029 and 0031.
-- **ADR 0045 · Where the models run.** The chat model runs on a model host (Ollama, or an OpenAI-compatible server by ADR 0064); embeddings run inside the app; System One runs on a model host (ADR 0125, 0129). Amends 0030.
-- **ADR 0053 · Models are measured, not trusted.** All hosts form one pool; each model's abilities and parallel slots are measured on connect, and roles are routed by the measurements. Amended by 0064.
+- **ADR 0023 · Prompt order and a response cache.** Prompts keep a fixed order so that what repeats is cached; repeated calls are answered from a response cache. Amended by 0081: every call is cached, not pipeline calls only.
+- **ADR 0043 · Local open-weights models only.** In every build the app never calls a hosted model and has no cloud fallback. Supersedes 0029 and 0031.
+- **ADR 0045 · Where the models run.** The chat model runs on a model host (Ollama, or an OpenAI-compatible server by ADR 0064); embeddings run inside the app; System One on a model host too (ADR 0125, 0129). Amends 0030.
+- **ADR 0053 · Models are measured, not trusted.** All hosts form one pool; each model's abilities and parallel slots are measured on connect; roles are routed by the measurements. Amended by 0064.
 - **ADR 0054 · Every typed step is a structured output**; System One triages, routes and pre-checks. Amended by 0101 (the verifier on a checked delivery) and 0125 (a provisional line, calibrated at the end).
-- **ADR 0055 · In-app models run in a model worker**: the embedding model, on ONNX Runtime. The decision model runs on a host (ADR 0125); a spike for it in the worker is parked. Amends 0044.
+- **ADR 0055 · In-app models run in a model worker**: the embedding model, on ONNX Runtime; the decision model's spike in it is parked. Amends 0044.
 - **ADR 0062 · Qwen3-Embedding-0.6B is the default embedding model**, its precision chosen by measurement. Amended by 0066.
-- **ADR 0064 · Parts run side by side; OpenAI-compatible servers join Ollama.** Parts of a reading run in parallel up to each host's measured slots, and SGLang and vLLM servers are a host kind beside Ollama. Amends 0045 and 0053.
+- **ADR 0064 · Parts run side by side; OpenAI-compatible servers join Ollama.** Parts of a reading run in parallel up to each host's measured slots; SGLang and vLLM servers are a host kind. Amends 0045 and 0053.
 - **ADR 0066 · Embeddings run in fp32 on the CPU**, from Qdrant's export of Qwen3-Embedding-0.6B; Core ML measured slower or refused. Amends 0062.
 - **ADR 0081 · Every model call is answered once from a response cache**, kept 60 days by default and clearable; an evaluation re-samples only the roles it tests. Amends 0023; amended by 0082 and 0131.
 - **ADR 0082 · Saved replies are shared across projects, except a Private project's**: replies and embeddings in their own encrypted file, each entry knowing its projects; a Private project keeps its own. Amends 0081.
@@ -29,7 +29,6 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0145 · The inversion's rule yields to the aim** (the product owner, 19 December 2026): the chat model may do what code or System One could wherever a measure shows a better or quicker result; first, a folder that fits one reading is written from at once (S450). Amends 0125 and the directive v2.3.
 - **ADR 0146 · Nearness to the frontier is measured against a frontier model's answers**, made once, outside the app, on invented tasks (the product owner, 19 December 2026); the app never calls one. Amends 0130; extends 0120.
 - **ADR 0135 · An unsure route asks System One again before the planner** (the product owner, 15 December 2026): a narrower choice between the kind given and its own leading kind; only if still unsure does the planner choose, with that reason.
-
 - **ADR 0138 · Built, for now, for two model hosts of 128 GB each** (the product owner, 16 December 2026): one serves Decider v1.3 in 8-bit, the other the chat model; two DGX Sparks are the only hosts tested ([What to run it on](Models-and-Hosts#what-to-run-it-on)). Amends 0129; amended by 0139.
 - **ADR 0139 · The app is for Mac and Windows desktops; the models run on DGX Sparks** (the product owner, 16 December 2026): a Mac or Windows computer runs the app, never the models; both are being tested. Windows' sandbox, keychain and package next, Linux after (`assumption`). Amends 0138 and 0047.
 - **ADR 0140 · Our decision service is published in the code repository**, as `services/decider` (the product owner, 16 December 2026), sharing one request format with the app; it may move out if others use it alone.
@@ -56,7 +55,8 @@ The architecture decisions in force, by area and number, then those still open. 
 - **ADR 0127 · Relation categories grow with the folder**: proposed by the chat model, checked in code, versioned per project. A link is a proposal before it is committed, and cause is never inferred along a path. Amends 0003.
 - **ADR 0137 · System One finds the causes by itself** (the product owner, 15 December 2026): code cuts a document into statements; System One says what came of each, then how the text puts it. No chat model; a cause found is a proposal for the person. Amends 0126.
 - **ADR 0143 · A question may send put-off passages through the map's own steps** (the product owner, 19 December 2026), kept under the map's rules, a cause still a proposal; an ask writes the graph no other way. Amends 0126.
-- **ADR 0153 · A map does only what is quick; depth comes at question time** (arc F1; the product owner, 20 December 2026): a usable map in under 5 minutes: passages, cards by code, System One's labels, topics, a graph from the cards, a Wiki extracted. Causes, summaries, joining and chapters come on the documents a question chooses, and when idle. Amends 0063, 0126 and 0143.
+- **ADR 0153 · A map does only what is quick; depth comes at question time** (arc F1; the product owner, 20 December 2026): a usable map in under 5 minutes: passages, cards by code, System One's labels, topics, a graph from the cards, a Wiki extracted. Causes, summaries, joining and chapters come on the documents a question chooses, and when idle. Amends 0063, 0126 and 0143; amended by 0154.
+- **ADR 0154 · Fast or Deep, each project's own** (arc F3; the product owner, 21 December 2026): Fast, 0153's map, by default, or Deep, every document read in depth when mapped; questions read it as its last whole map ran. Map again clears the map's work, not the person's. Amends 0153.
 
 ## Answers and runs
 
@@ -184,4 +184,4 @@ Each closes as an ADR or a story.
 - **Whether the final benchmark compares a pinned earlier build**, as the directive's last step does; ADR 0130 compares nothing older.
 - **Whether functional path tests count as the three asks an answer-quality change gets** (ADR 0130's rule): the directive runs each scenario once and leaves quality to the final benchmark.
 
-Open questions from the epics: whether a hidden window may pause its page (S004); the macOS sandbox's trampoline, the product owner's to confirm (S063); whether a page a run writes under `wiki` waits "to review" like one written beside untrusted text (S338); a git implementation through the gateway, so a pinned commit can be fetched (S074); the add-on server library as a new dependency, after its supply-chain review (S075); Typst, and a renderer for chart pictures, as new dependencies (S091); whether a file over 8 MB can be moved or copied (S210); whether a workbook holding macros may be changed (S205); the name of the switch for angles and module tiers (S235); whether reading turns go by document or by part across documents (S390).
+Open questions from the epics: whether a hidden window may pause its page (S004); whether a page a run writes under `wiki` waits "to review" like one written beside untrusted text (S338); a git implementation through the gateway, for a pinned commit (S074); the add-on server library as a dependency (S075); Typst and a chart renderer as dependencies (S091); whether a file over 8 MB can be moved or copied (S210); whether a workbook holding macros may be changed (S205); the switch's name for angles and module tiers (S235); whether reading turns go by document or by part across documents (S390).

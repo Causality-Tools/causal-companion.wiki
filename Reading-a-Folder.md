@@ -2,7 +2,7 @@ How Causal Companion reads a project's folders into a [causal graph](Causal-Grap
 
 ## In short
 
-- **A map does only what is quick, and depth comes at question time** (ADR 0153, arc F1): the files read and indexed, a card for each document, the graph and the Wiki from the cards ([below](#the-fast-map)). The deep map, every document read in depth, is parked behind the `deep-map` lever; the steps below are its. A map shows its progress and can be stopped.
+- **A map does only what is quick, and depth comes at question time** (ADR 0153, arc F1): the files read and indexed, a card for each document, the graph and the Wiki from the cards ([below](#the-fast-map)). The deep map, every document read in depth, is each project's choice of Fast or Deep (ADR 0154); the steps below are its. A map shows its progress and can be stopped.
 - **Each step goes to the lowest tier that can do it** (ADR 0125). Code parses, chunks, finds candidate things, plans, checks and writes. System One makes the bounded decisions: the skim, document types, what each candidate is, focus, Locate and joining. The chat model does the open-ended work: reading what code and System One leave over, summaries, category proposals, chapter digests and Wiki overviews.
 - **Where System One is set up but does not answer, nothing goes to the chat model in its place.**
 - **A map never changes a source file.** What it learns goes into the project's own file and the Wiki's folder.
@@ -11,7 +11,7 @@ How Causal Companion reads a project's folders into a [causal graph](Causal-Grap
 
 ## The fast map
 
-The default since arc F1 (ADR 0153): a 71-document invented folder in 82 s. After the files are read, cut into passages and
+The default (ADR 0153): a 71-document invented folder in 82 s. After the files are read, cut into passages and
 embedded (steps 1 to 3 below), the map:
 
 1. **Cards** (S473): a card for each document, by code, with no model: its kind and title, headings, an email's
@@ -53,9 +53,6 @@ Each step waits for the one before, but in a map the person starts steps 10 and 
 | 14 | Join events | System One | The same event told in two documents becomes one ([Causal graph](Causal-Graph#joining-the-same-events)) |
 | 15 | Across projects | System One | The same person or organisation in two Shared projects ([Causal graph](Causal-Graph#across-shared-projects)) |
 | 16 | Write the Wiki | Code, with the chat model for digests and overviews | Each document's pages as it is read, then chapters' digests, the Wiki's pages, the front page and the index ([Project Wiki](Project-Wiki#what-a-map-writes)) |
-
-The map's report ends with how far the passages have come: how many are indexed, skimmed, looked at for things
-and links, put off, waiting and failed.
 
 Some maps run fewer steps:
 
@@ -177,7 +174,7 @@ The chat model reads only what code and System One leave over: the parts holding
 After the things, the causes, what is left over and the categories' step, System One looks closely at the passages the skim marked as stating a relationship: up to 24 passages a map (`assumption`). It links what stands between two named things and the project's own categories, never a cause: those are [found first](#causes), and who, when and where with them.
 
 - **Code offers the candidates**: pairs of things named near each other in the passage; two happenings only where a word of time stands between them.
-- **System One answers bounded questions**: is a relationship stated, absent, not clear or denied; which one link the pair's kinds allow; which way it runs; how the source puts it; who says it. **All of a passage's pairs are asked together**, about three requests a passage. Nothing is written until every pair is answered, so a failed request leaves the passage whole for another try. A request that got no answer at all (the host unreachable, silent, failing or cut off), in a map where the decision model answered nothing, is an outage, no try of the passage's own: it waits, and the step says the model did not answer (S445).
+- **System One answers bounded questions**: is a relationship stated, absent, not clear or denied; which one link the pair's kinds allow; which way it runs; how the source puts it; who says it. **All of a passage's pairs are asked together**, about three requests a passage. Nothing is written until every pair is answered, so a failed request leaves the passage whole for another try. A request that got no answer at all (unreachable, silent, failing or cut off), in a map where the decision model answered nothing, is an outage, no try of the passage's own: it waits, and the step says the model did not answer (S445).
 - **Locate** (System One) finds the words that state it, and code checks them against the source. Where no host serves Locate, a reading's span naming both ends stands in, or else the one sentence of the passage that names both, found by code.
 - **Code's link policy** writes a link or keeps a proposal.
 
@@ -240,10 +237,11 @@ Each failure is named to the person, never silent (ADR 0042).
 | A part fails extraction | The document is "mapped in part", with which parts and why |
 | A model host stops answering | The steps on that host stop; what was stored is kept, and the next map goes on |
 | A file vanishes or the folder moves | The document is marked missing and its evidence kept |
+| What the map made | Map again: the graph, its Wiki pages, cards and depth go; passages, saved replies and the person's work stay |
 
 ## Built, not built and parked
 
-- **Built**: every step above, from the window and `harness map`; the fast map and question-time depth, not yet the window's idle depth (S481).
+- **Built**: every step above, from the window and `harness map`; the fast map, Fast or Deep and Map again (S485, S486), question-time depth, not yet the window's idle depth (S481).
 - **Not built**: a type's summary instructions in the map; candidates from aliases; CSV.
 - **Parked**: scans (the `ocr` feature); source code and repositories as projects (ADR 0102).
 

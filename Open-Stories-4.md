@@ -13,6 +13,9 @@ Arc F1, fast prep, is agreed (the product owner, 20 December 2026; ADR 0153): a 
 Arc F2, chosen quickly and cited right, is built and measured (21 December 2026): S483 and S484 are done, and S482
 met its key lines but left a cold first word just over its line.
 
+Arc F3, Fast or Deep, is built (S485 to S487; the product owner, 21 December 2026; ADR 0154): each project mapped Fast
+or Deep as chosen beside the map, Update map, and Map again from scratch.
+
 ### S482 · Cards chosen quickly: two rankings in turn
 **MoSCoW-Must** · `assumption` · Needs: S478 · Built (`b4d203d9`), measured; left: a cold first word under 10 s
 
@@ -27,18 +30,6 @@ says what was done, so that a question is quick and still right.
 - [ ] Measured with the arc: the ten scoreboard questions over the 71-document invented folder, three asks against
   `question-cards=off`: a cold first word under 10 s, key lines made not below arc F1's 18.7 of 30. Measured on
   21 December 2026: key lines 20.7 (met); the first word 10.7 s on average, 7 of 10 under 10 s (not yet).
-
-### S485 · The deep map as an option
-**MoSCoW-Could** · `assumption` · Needs: S471 · Proposed
-
-As a person who wants a folder read through before asking, I want to choose the deep map, so that every document is
-read for its things and causes before the first question, knowing how long that takes. Not for now (the product owner,
-20 December 2026): the deep map stays parked behind the `deep-map` lever until this is taken up.
-
-**Acceptance criteria**
-- [ ] The deep map is one choice beside the map, off by default; the fast map stays the map a person gets (ADR 0153).
-- [ ] Before it starts, the choice says how long the folder's deep map is likely to take.
-- [ ] Measured against the fast map on the scoreboard's questions before it is offered.
 
 ## E30 Near the frontier
 
