@@ -150,8 +150,9 @@ With no map running, the status bar offers four ways to map (ADR 0154, S485 to S
 
 - **Update map** reads only what changed; a project not yet mapped offers **Map this folder**.
 - **Map again…** asks first, then takes away what the map made (the graph, the map's Wiki pages, the cards and what
-  depth found) and maps the folder from scratch. The person's own pages, answers and saved replies stay. On Deep with
-  no model that may read the project it is refused, and nothing is taken away.
+  depth found) and maps the folder from scratch. The person's own pages, answers and saved replies stay. It is
+  refused, with nothing taken away and headed "Map again was not started", on Deep with no model that may read the
+  project, and while a question is being answered, as its reading in depth writes into the map.
 - **Fast** and **Deep**, the project's own choice: Fast is the quick map ([Reading a folder](Reading-a-Folder#the-fast-map)),
   Deep reads every document in depth as it maps. A choice steers the next map the person starts; questions, and the
   app's own map as the project opens, read the project as its last whole map ran.
