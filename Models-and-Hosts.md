@@ -163,9 +163,13 @@ never a turn to the chat model, and the command exits 1.
   of a person's, so mapping is never starved (both `assumption`). A request given up by Stop or a deadline
   leaves the queue and is never sent.
 - **A decision service of its own is sent as many requests at once as it says it takes** (`at_once` at its
-  health address, asked once, eight at most), and two where it does not say (`assumption`). One that reads the
-  requests waiting together in one pass over its model gains by it. One refused as busy is sent again after a
-  short wait, four times at most.
+  health address, eight at most), and two where it answers without saying (`assumption`). The first request
+  asks, waiting 5 seconds at most; the rest go on meanwhile. Where the ask fails, eight stands and it is asked
+  again after 30 seconds. One that reads the requests waiting together in one pass over its model gains by it.
+- **One refused as busy** is sent again after a short wait, four times at most, and the queue sends one fewer at
+  once; it sends one more again after each 5 seconds with no refusal (`assumption`). A request that finds the
+  queue full, with no place taken or given back for three minutes, gives up and says the queue is jammed, beside
+  the answer, never a hang.
 - **After three requests in a row with no answer**, a model is not asked for 30 seconds, so requests fail at
   once; then one is let through, and an answer clears the record (both `assumption`).
 - **A decision model must be on a host trusted with the project's level.** Otherwise each use takes its slower
