@@ -33,7 +33,7 @@ linked documents in depth, a batch at a time, any question stopping it (S481).
 
 ## The steps of the deep map
 
-Each step waits for the one before, but two (S426): in a map the person starts, steps 10 and 11, which are the chat model's, run beside step 13, which is System One's. Steps 4, 6, 7 and 13 ask System One about up to eight passages side by side (`assumption`), and what they find is written in the passages' order. A Stop gives up the requests still out; none that was answered is asked again. The window's progress line and `harness map` name the step being worked.
+Each step waits for the one before, but in a map the person starts steps 10 and 11, the chat model's, run beside step 13, System One's (S426). Steps 4, 6, 7 and 13 ask System One about up to eight passages side by side (`assumption`), and what they find is written in the passages' order. A Stop gives up the requests still out; none that was answered is asked again. The window's progress line and `harness map` name the step being worked.
 
 | # | Step | Tier | What it does |
 |---|---|---|---|
@@ -71,7 +71,7 @@ Some maps run fewer steps:
 - **Links**: in the Working Folder a link to a file or folder kept elsewhere is followed one level. A link inside a linked folder is never followed, nor one that leads back into the folder.
 - **Each file is hashed** (SHA-256). An unchanged file is skipped unless its format's reader is newer than the one that read it.
 - **The parser worker**: every file is parsed in a worker process, the app's own program started under a sandbox policy that lets it read that one file, write nothing and reach no network. It is ended after 30 seconds or when its answer passes its cap, and the next file is read. Where the worker fails its own check, files are read in the app, and the map says so ([Privacy and security](Privacy-and-Security)).
-- **Caps**: 100 MB a file, 200 pages, 1,000,000 characters and 4,000 passages a document. A file over a cap is read in part or not at all, and the map's report says so. Nothing is cut silently.
+- **Caps**: 100 MB a file, 200 pages, 1,000,000 characters and 4,000 passages a document. A file over a cap is read in part or not at all, and the map's report says so.
 - **The document's own date and status** are read where it gives them: a `Date`, `Last updated` or `Modified` field near its top, an email's date, a `Status:` field in its first lines.
 - **The Working Document**, the Word file the project names as the person's draft, is read as their draft and never mapped as a source.
 
@@ -89,7 +89,7 @@ Some maps run fewer steps:
 | Text (`.txt`, `.text`, `.md`, `.markdown`, `.log`) | The standard library | As written |
 
 - **Each format's reader has a version**, stored with each document it reads. A newer reader reads its files again at the next map, and the map says so.
-- **Not read**: scans (pages with no text layer), source code, CSV, Outlook `.msg`, legacy Office files (`.doc`, `.ppt`, `.xls`) and picture files. A file not read is listed with why. Reading scans is parked behind the `ocr` feature, which only a macOS build can switch on and no default build does. Coding is parked (ADR 0102).
+- **Not read**: scans (pages with no text layer), source code, CSV, Outlook `.msg`, legacy Office files (`.doc`, `.ppt`, `.xls`) and picture files. A file not read is listed with why. Reading scans is parked behind the `ocr` feature, off in every default build and on macOS only. Coding is parked (ADR 0102).
 
 ## Passages
 
@@ -100,20 +100,20 @@ Some maps run fewer steps:
 ## Embedding
 
 - **Each passage is embedded** in the app's model worker: a sandboxed process with no network. The model is Qwen3-Embedding-0.6B, run on every core of the CPU (S472), downloaded once with the person's yes ([Models and hosts](Models-and-Hosts)).
-- **Vectors are kept by the passage's text and the model**, so a folder mapped twice is not embedded twice.
 - **With no embedding model downloaded** the step is skipped, and search works by words alone.
 
 ## The skim
 
 System One reads every passage once and keeps a **skim card** for it (ADR 0126).
 
-- **One request a passage**, a bundle of yes-or-no and level questions answerable from the passage alone: is it worth the graph, does it state an event or a cause, how important is it, is it on its document's subject, does it need its neighbours or a careful reading, and does it record each link type. On a later map, where the graph holds facts it names: is it new, might it contradict, does it close a gap.
+- **One request a passage**, yes-or-no and level questions the passage alone answers: is it worth the graph, does it state an event or a cause, how important is it, is it on its document's subject, does it need its neighbours or a careful reading, and does it record each link type. On a later map, where the graph holds facts it names: is it new, might it contradict, does it close a gap. Depth at a question asks these of no card that stands.
 - **By default the skim puts low parts off** (the reader `defer`). A part the skim scores low throughout gets no things, focus or reading in that map. It stays indexed by words and meaning, so a question still finds it, and is kept for a later map. Floors are kept: each document's opening and closing, each top-level section's start, a 1-in-20 sample of the low parts, a tenth of each reading for what was put off. `harness map --reader order` looks at every part, the low ones last. `assumption`: the lines a card is read at.
 - **The cards also choose** which passages the focus step looks at and which go to the categories' request.
 - **A card is kept** under the model, the questions and the form of what it was asked about, never the extraction prompt or the lines. A new line re-reads the kept cards and asks nothing (S396).
+- **A passage whose skim fails three times is given up**, at a map or in depth, until its text changes, and counted apart. A failure where System One went away or a Stop came does not count.
 - **No System One set up**: nothing is skimmed and the folder is read in its own order. **System One set up but not answering**: what it has not skimmed is put off, said, and read at a later map, never by the chat model.
 
-**Where the reading stands** is one statement (`harness project reading`, a map's end, under every answer), each count with its unit: documents read, in part and unreadable; passages indexed and embedded; on the fast map, documents carded and read in depth, the rest read when a question chooses them (S484); on the deep map, passages skimmed and read closely, and those not read, once each as put off (with why), failed or waiting. A passage is read closely once System One or the chat model has read it for things and causes. `assumption`: a passage another build of the decision model read still counts as read.
+**Where the reading stands** is one statement (`harness project reading`, a map's end, under every answer): documents read, in part and unreadable; passages indexed and embedded; on the fast map, documents carded and read in depth, the rest read when a question chooses them (S484); on the deep map, passages skimmed and read closely, and those not read, once each as put off (with why), failed or waiting. A passage is read closely once System One or the chat model has read it for things and causes. `assumption`: a passage another build of the decision model read still counts as read.
 
 ## Document types
 
@@ -223,7 +223,7 @@ A map does no work twice that it can keep.
 ## Budgets and caps
 
 - **The month's budget** (ADR 0113) holds the extraction a map the app starts on its own may spend: 2,000,000 tokens a month for each project until the person sets another figure in Settings (`assumption`); 0 reads nothing unasked. Parsing, embedding and the skim are outside it, and a map the person starts counts against nothing. Once it is reached, the document being read is finished and the rest wait, listed with "Map them now".
-- **Caps on each step** (`assumption`s): causes are read from 200,000 characters a map, and who, when and where from 400,000; focus looks at 24 passages a map; joining judges 200 pairs a map, and so does the step across projects; the categories' request takes 12 passages, admits 6 new categories a map and 24 in all; the Wiki writes at most 20 pages for things. What a cap leaves waits for the next map, said.
+- **Caps on each step** (`assumption`s), besides those of causes, who and focus above: joining judges 200 pairs a map, and so does the step across projects; the categories' request takes 12 passages, admits 6 new categories a map and 24 in all; the Wiki writes at most 20 pages for things. What a cap leaves waits for the next map, said.
 - **Call limits**: a chat call is given up after 30 minutes, a System One request after 60 seconds. A call given up is listed, and the map goes on.
 
 ## Failures
