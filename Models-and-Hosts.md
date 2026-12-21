@@ -172,6 +172,10 @@ never a turn to the chat model, and the command exits 1.
   the answer, never a hang.
 - **After three requests in a row with no answer**, a model is not asked for 30 seconds, so requests fail at
   once; then one is let through, and an answer clears the record (both `assumption`).
+- **A decision goes on a kept connection**, spared a name lookup and a connect: one is kept 3 seconds idle, under
+  the 5 after which SGLang's and vLLM's servers close it. So does every other short model call answered whole. One
+  the host closes or resets before answering is sent once more, on a connection opened for it (`assumption`). A
+  streamed chat always opens its own, since it is never sent twice.
 - **A decision model must be on a host trusted with the project's level.** Otherwise each use takes its slower
   path and says why.
 
