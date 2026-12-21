@@ -47,6 +47,11 @@ often than summaries had. Three asks covered fewer of the reference's rows than 
 Built since, behind `question-cards` (on): first up to 96 cards scored, each led by the sentences that share the
 question's words; now 40, taken in turn from search and the question's words (S482). With 96, on ten questions over the same folder, three asks each against it off, key lines made rose from 14.7 to 18.7 of
 30, but a cold ask's first word came at 14.5 s against 4.7 s, and the list question's rows only part way back (5.0).
+With 40 (arc F2), key lines made rose to 20.7, unsupported claims fell from 4.7 to 2.3 a set, the list question
+covered 6.7 of 8 rows, and a cold first word came at 10.7 s on average (7 of 10 questions under 10 s): System One's
+five rounds of scoring take about 5.4 s of it. Depth, handed its documents as the run begins, shares System One with
+the question's own decisions; on a busy host it slowed the first word of two questions and the check of four asks
+in sixty, one to 50 s.
 
 ## Fast prep
 

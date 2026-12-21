@@ -10,11 +10,11 @@ Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping an
 
 Arc F1, fast prep, is agreed (the product owner, 20 December 2026; ADR 0153): a usable map of a folder in under 5 minutes, depth at question time. Built in full, then measured and refined, and merged into `dev` ([Where the time goes](Where-the-Time-Goes)). What leaves the map is switched off behind one setting, never deleted. All twelve stories are built (S470 to S481) and measured; S481 leaves the window's idle trigger, which needs a thread of its own, as the window's other work waits behind its map jobs.
 
-Arc F2, chosen quickly and cited right, is agreed (the product owner, 20 December 2026): what arc F1's measure left, its
-three stories built in one go and measured at its end.
+Arc F2, chosen quickly and cited right, is built and measured (21 December 2026): S483 and S484 are done, and S482
+made more key lines but left a cold first word just over its line.
 
 ### S482 · Cards chosen quickly: two rankings in turn
-**MoSCoW-Must** · `assumption` · Needs: S478 · Built (`b4d203d9`); owed: its measure, with the arc
+**MoSCoW-Must** · `assumption` · Needs: S478 · Built (`b4d203d9`), measured; left: a cold first word under 10 s
 
 As a person asking a large folder, I want a cold answer's first word within 10 seconds without losing the document that
 says what was done, so that a question is quick and still right.
@@ -25,32 +25,8 @@ says what was done, so that a question is quick and still right.
   names first; 40 at most (`assumption`: five rounds of eight), not 96.
 - [x] A document search ranks past the cut, whose sentence shares the question's words, is scored (a path test).
 - [ ] Measured with the arc: the ten scoreboard questions over the 71-document invented folder, three asks against
-  `question-cards=off`: a cold first word under 10 s, key lines made not below arc F1's 18.7 of 30.
-
-### S483 · A claim cited to the passage that states it
-**MoSCoW-Must** · Needs: S456 · Built (`c3d6bfa6`); owed: its measure, with the arc
-
-As a person relying on a checked answer, I want a true claim cited to the passage that states it, so that a fact from a
-second document is not marked unsupported for citing the first.
-
-**Acceptance criteria**
-- [x] Where the check finds a claim's fact not stated by the passages it cites, it looks in the other passages the run
-  was shown, as the check does, and cites the one that states it; the claim is then stated, with both sources.
-- [x] Nothing the run was not shown is cited; a fact no shown passage states is marked as now.
-- [x] A path test: an action from minutes and its doing from a log, cited only to the minutes, ends cited to both and
-  stated, the chat model refusing every call.
-
-### S484 · The command says what the fast map has read
-**MoSCoW-Should** · Needs: S471, S479 · Built (`2acff18b`)
-
-As a person mapping from the command line, I want its help and its reading statement to say what the fast map and depth
-have done, so that I am not told every passage waits to be read.
-
-**Acceptance criteria**
-- [x] `harness map --help` says what the fast map does and that depth comes with a question; the deep map is named as
-  the `deep-map` lever's.
-- [x] On a fast-mapped project, where the reading is stated (an ask's end, `harness project reading`), it says how many
-  documents are carded and how many read in depth, the rest waiting for a question.
+  `question-cards=off`: a cold first word under 10 s, key lines made not below arc F1's 18.7 of 30. Measured on
+  21 December 2026: key lines 20.7 (met); the first word 10.7 s on average, 7 of 10 under 10 s (not yet).
 
 ### S485 · The deep map as an option
 **MoSCoW-Could** · `assumption` · Needs: S471 · Proposed

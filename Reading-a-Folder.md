@@ -25,7 +25,7 @@ embedded (steps 1 to 3 below), the map:
 4. **The living Wiki** (S477): pages written by code from the cards ([Project Wiki](Project-Wiki)).
 
 The report gives each step's time; with no System One the cards stand unlabelled, said. A question's
-documents are read in depth by System One beside its answer, never delaying it: things, causes, who, then a skim of
+documents are read in depth by System One beside its answer, which never waits for it but shares System One with it: things, causes, who, then a skim of
 those documents and what each pair is (an order in time is no cause); marked once read through, under the decision
 model's build and the ontology (S479);
 what is found joins the graph and the Wiki's pages (S480); with nothing asked, `harness deepen` reads the most
