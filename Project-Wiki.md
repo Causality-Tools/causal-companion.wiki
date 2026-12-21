@@ -37,7 +37,7 @@ documents or on an email's headers; `timeline.md`, every dated sentence in date 
 `documents/<id>/card.md`, each document's card. What a question's reading in depth finds is written back to the
 card, the people and the topics it names, and the overview (S480).
 
-**The deep map**, parked behind the `deep-map` lever, writes the pages below. Facts on a page come from the graph's rows, never from a model's reply. Where a page has an overview, the chat model writes it from the page's facts.
+**The deep map**, for a project mapped Deep (ADR 0154), writes the pages below. Facts on a page come from the graph's rows, never from a model's reply. Where a page has an overview, the chat model writes it from the page's facts.
 
 | Path | Page | Holds |
 |---|---|---|

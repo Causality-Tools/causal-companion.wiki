@@ -32,7 +32,7 @@ harness is kept or dropped by it. Where it shows a better or a quicker result, t
 System One first (E27, arcs D1 to D8) was built, but an external review found the main paths still
 generative-first. The inversion, E28, put them in the directive's order ([The inversion](The-Inversion#the-order-of-work)):
 mapping, asking and checking are inverted, and every one of its tests, F01 to F20, passes (those of map-time reading on
-the parked deep map, each with a fast version at question time)
+the deep map, each with a fast version at question time)
 (20 December 2026; [where things stand](System-One-First#where-things-stand)). Its rule yields where a measure shows a
 better or quicker result (ADR 0145). Only its final benchmark and calibration are left.
 
