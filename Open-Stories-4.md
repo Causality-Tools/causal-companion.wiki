@@ -11,7 +11,7 @@ Arc I1, trace, check and ledger, is built (S398 to S404), and arc I2, mapping an
 Arc F1, fast prep, is agreed (the product owner, 20 December 2026; ADR 0153): a usable map of a folder in under 5 minutes, depth at question time. Built in full, then measured and refined, and merged into `dev` ([Where the time goes](Where-the-Time-Goes)). What leaves the map is switched off behind one setting, never deleted. All twelve stories are built (S470 to S481) and measured; S481 leaves the window's idle trigger, which needs a thread of its own, as the window's other work waits behind its map jobs.
 
 Arc F2, chosen quickly and cited right, is built and measured (21 December 2026): S483 and S484 are done, and S482
-made more key lines but left a cold first word just over its line.
+met its key lines but left a cold first word just over its line.
 
 ### S482 · Cards chosen quickly: two rankings in turn
 **MoSCoW-Must** · `assumption` · Needs: S478 · Built (`b4d203d9`), measured; left: a cold first word under 10 s
